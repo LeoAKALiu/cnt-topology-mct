@@ -4,7 +4,7 @@ Generated mechanically by `paper/build_manuscript.py` from `paper/draft/*.md` an
 
 ## Journal Compliance Summary
 - **Layout**: Elsevier Model 5p two-column (`final,5p,times,twocolumn,numbers,sort&compress` in `elsarticle`, single-anonymized)
-- **Main-text length**: `9530` prose words (`s1..s9` excluding tables & HTML comments; AiC limit `5,000-10,000` words)
+- **Main-text length**: `9533` prose words (`s1..s9` excluding tables & HTML comments; AiC limit `5,000-10,000` words)
 - **Abstract length**: `149` words (AiC limit `<= 150` words)
 - **Keywords**: `6` terms (AiC limit `<= 6` terms)
 - **Highlights**: `5` items (`highlights.txt` / `highlights.tex`, max length `84` chars <= 85)

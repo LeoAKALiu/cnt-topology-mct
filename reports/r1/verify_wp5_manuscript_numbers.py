@@ -206,6 +206,15 @@ def main() -> None:
     assert '17 December 2024' in sd_txt and 'Section 1(c)' in sd_txt, 'Missing MTMMC Section 1(c) backfill'
     assert 'retrospective, non-interventional observations' in sd_txt, 'Missing finalized ethics statement in sd.md'
 
+    for pat in (r'Round-1', r'Disposition in Revision'):
+        for chk_p in [
+            *(os.path.join(DRAFT_DIR, f's{i}.md') for i in range(1, 10)),
+            os.path.join(DRAFT_DIR, 'sd.md'),
+            os.path.join(DRAFT_DIR, 'appendices.md'),
+            os.path.join(PAPER_DIR, 'supplementary.md'),
+        ]:
+            ctxt = open(chk_p, encoding='utf-8').read()
+            assert not re.search(pat, ctxt, flags=re.I), f'Internal review wording {pat!r} left in {chk_p}'
     print(f'WP5 numeric & structural verification passed (4a3f458 freeze=0, prose_wc={prose_wc}, 3/3 empirical + 4/4 archival/ethics WP4 slots resolved, 0 remaining, Fig 1-16, Table 1-9, Appendix A-B).')
     if args.check_latex_logs:
         check_latex_logs()

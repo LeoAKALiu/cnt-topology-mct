@@ -609,7 +609,7 @@ def convert_markdown_blocks(
         is_single = fig_num in SINGLE_COL_FIGS
         env = 'figure' if is_single else 'figure*'
         width = r'\columnwidth' if is_single else r'\textwidth'
-        gfx = rf'\includegraphics[width={width}]{{figures/{fname}}}'
+        gfx = rf'\includegraphics[width={width}]{{{fname}}}'
         return '\n'.join([
             rf'\begin{{{env}}}[tbp]',
             r'\centering',
@@ -1263,7 +1263,7 @@ def build_tracked_changes_tex(main_tex: str) -> str:
     for heading in (
         r'\subsection{Predicted tracklet front-end diagnostics',
         r'\section{Exploratory three-site construction-site study}',
-        r'\section{Terminology Crosswalk, Predicted-Front-End Diagnostics, and Post-Hoc Review Controls}',
+        r'\section{Terminology Crosswalk, Predicted-Front-End Diagnostics, and Post-Hoc Robustness Controls}',
         r'\section*{Ethics statement}',
     ):
         if heading in tracked:
@@ -1370,6 +1370,7 @@ def main(check: bool = False) -> None:
         r'\usepackage{caption}',
         r'\usepackage{adjustbox}',
         r'\usepackage{graphicx}',
+        r'\graphicspath{{figures/}{./}}',
         r'\usepackage{placeins}',
         r'\usepackage{chngcntr}',
         r'\usepackage{xcolor}',

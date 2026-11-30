@@ -19,6 +19,7 @@ _cache/
 
 # Compiled LaTeX intermediates & human-containing frame montages
 paper/latex/*.pdf
+paper/submission_package/
 paper/latex/*.aux
 paper/latex/*.bbl
 paper/latex/*.blg

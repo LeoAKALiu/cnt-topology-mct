@@ -1,10 +1,10 @@
 # Appendices
 
-These in-text appendices summarize terminology mappings (`Appendix A`), predicted-front-end diagnostics (`Tier T`), Round-1 post-hoc test controls (`Tier R`), and external construction-site transfer equations, diagnostics, and unblinded checks (`Appendix B`, `Tier L`). Detailed archival tables appear in `Supplementary Material S1–S8`.
+These in-text appendices summarize terminology mappings (`Appendix A`), predicted-front-end diagnostics (`Tier T`), post-hoc robustness test controls (`Tier R`), and external construction-site transfer equations, diagnostics, and unblinded checks (`Appendix B`, `Tier L`). Detailed archival tables appear in `Supplementary Material S1–S8`.
 
-## Appendix A. Terminology Crosswalk, Predicted-Front-End Diagnostics, and Post-Hoc Review Controls
+## Appendix A. Terminology Crosswalk, Predicted-Front-End Diagnostics, and Post-Hoc Robustness Controls
 
-> **Evidence levels**: Tables A.1 provides archive code mapping; Tables A.2–A.3 report Tier T predicted-front-end diagnostics (`YOLO11l + ByteTrack`, six MTMMC tune scenes); Table A.4 summarizes Tier R Round-1 post-hoc test controls (evaluated on the frozen MTMMC GT front end). None modifies the Tier C verdicts in Section 5.
+> **Evidence levels**: Tables A.1 provides archive code mapping; Tables A.2–A.3 report Tier T predicted-front-end diagnostics (`YOLO11l + ByteTrack`, six MTMMC tune scenes); Table A.4 summarizes Tier R post-hoc robustness test controls (evaluated on the frozen MTMMC GT front end). None modifies the Tier C verdicts in Section 5.
 
 ### Table A.1. Manuscript-to-archive method and protocol crosswalk
 
@@ -73,7 +73,7 @@ These in-text appendices summarize terminology mappings (`Appendix A`), predicte
 | cams11 | GT tracklets (tune mean) | 0.8928 | 0.8097 / — | 1.000 / 0.000 / 0.000 | 0.012 | — | Baseline reference |
 | cams11 | Predicted tracklets (tune mean) | 0.8822 | 0.7527 / 0.7780 | 0.155 / 0.512 / 0.334 | 0.009 (pure) / 0.033 (mixed) | 0.222 (0.580) | −0.0128 / −0.0133 |
 
-### Table A.4. Summary of Round-1 post-hoc test controls on MTMMC (GT tracklets; Tier R)
+### Table A.4. Summary of post-hoc robustness test controls on MTMMC (GT tracklets; Tier R)
 
 | Control family | Cell | Comparison | Point diff (`30 s` `95%` BCa CI) | Scenes pos (`B = 10,000` / `LOSO-10`) | Reading |
 |---|---|---|---:|---:|---|
@@ -177,7 +177,7 @@ These in-text appendices summarize terminology mappings (`Appendix A`), predicte
 | `site-XA` | `Regime S / CF2` (2-fold split) | Learned + tuned gate (α = 0.90, full) | — | 0 | see `Supplementary S8` |
 | `site-XA` | Post-hoc crop pruning (`0` tr, `0` crops) | Learned `full` / `plain` (`after`) | 0.000 / 1.000 (`plain`: 0.333 / 0.800) | `A01/Add/Gate` = 1/0/0 | pooled `known_only` ΔTP/ΔFP = `+21 / −8` (`Add−A01`), `+28 / +4` (`Gate−A01`), `−7 / −12` (`Add−Gate`; `0` unseen) |
 
-*Note (post-hoc crop pruning)*: Re-running after deleting `77` background-contaminated crops from `29` tracklets spotted during blinded review changes `site-SH` learned `plain` undirected F1 from `0.667` to `0.600`. With all `35`, `41`, and `34` newly induced disagreements resolved in the Round-1 supplement (`0` unseen), pooled `known_only` differences stand at `+21 / −8` (`Add−A01`, `p_TP = 0.0170`), `+28 / +4` (`Gate−A01`, `p_TP = 0.0018`), and `−7 / −12` (`Add−Gate`, `p_FP = 0.0576`; strict `−7 / −18`, `p_FP = 0.0096`; Table B.4).
+*Note (post-hoc crop pruning)*: Re-running after deleting `77` background-contaminated crops from `29` tracklets spotted during blinded review changes `site-SH` learned `plain` undirected F1 from `0.667` to `0.600`. With all `35`, `41`, and `34` newly induced disagreements resolved in the supplementary blinded audit (`0` unseen), pooled `known_only` differences stand at `+21 / −8` (`Add−A01`, `p_TP = 0.0170`), `+28 / +4` (`Gate−A01`, `p_TP = 0.0018`), and `−7 / −12` (`Add−Gate`, `p_FP = 0.0576`; strict `−7 / −18`, `p_FP = 0.0096`; Table B.4).
 
 ### Table B.4. Stage-3 `2×2` discordant McNemar tests, `K`-matched / threshold-matched controls, and post-pruning blinded resolutions
 
@@ -202,6 +202,6 @@ These in-text appendices summarize terminology mappings (`Appendix A`), predicte
 | Pooled: Post-pruning `Add − Gate` | `em_bonus_full` − `em_gatea_full` | Stage-3 post-pruning (`strict`) | 18 / 43 (0) | −7 ([−10.0, −4.0]; SE 3.47) | −18 ([−31.0, −5.0]; SE 4.42) | 0.1435 / 0.0096 |
 | Pooled: Post-pruning `Add_K(Gate) − Gate` | `em_bonus_k_gate_full` − `em_gatea_full` | Stage-3 `K`-matched (`125 vs 125`) | 32 / 32 (0) | +0 ([−4.0, +4.0]; SE 1.35) | +4 ([−3.0, +12.0]; SE 3.10) | 1.0000 / 0.6076 |
 
-- **Blinded Round-1 supplementary verification summary (`285` new pairs + `30` re-test)**: Resolved `55/55` `postclean_triad_disc` (`17` same, `35` different, `3` unsure), `85/85` `kmatched_disc` (`6` same, `52` different, `27` unsure; yielding `0` unseen in both `K`-matched pooled contrasts), `112` `new_arm_disc` (`12` same, `76` different, `24` unsure), `3/3` remaining `agreed_triad` (`2` same, `1` different; total unanimous triad precision `10/11` Stage-2 and `15/16` post-pruning), and `30` stratified `unlinked_high_cos` candidates out of $N = 7,261$ (`1` same, `19` different, `10` unsure; Horvitz–Thompson $\widehat{N}_{\mathrm{same}} = 205.8$, `2.83%`, SE `205.3`, 95% CI `[0.0, 608.2]`).
+- **Blinded supplementary verification summary (`285` new pairs + `30` re-test)**: Resolved `55/55` `postclean_triad_disc` (`17` same, `35` different, `3` unsure), `85/85` `kmatched_disc` (`6` same, `52` different, `27` unsure; yielding `0` unseen in both `K`-matched pooled contrasts), `112` `new_arm_disc` (`12` same, `76` different, `24` unsure), `3/3` remaining `agreed_triad` (`2` same, `1` different; total unanimous triad precision `10/11` Stage-2 and `15/16` post-pruning), and `30` stratified `unlinked_high_cos` candidates out of $N = 7,261$ (`1` same, `19` different, `10` unsure; Horvitz–Thompson $\widehat{N}_{\mathrm{same}} = 205.8$, `2.83%`, SE `205.3`, 95% CI `[0.0, 608.2]`).
 - **Intra-rater repeatability audit**: Across `30` blinded re-sampled pairs (`15` prior-same, `15` prior-different), exact agreement was `96.7%` (`29/30`; Cohen’s $\kappa = 0.933$; `15/15` prior-same and `14/15` prior-different reproduced).
 - **Face-redaction 120-crop human visual audit (`precise_face_ensemble_v4`)**: Across `120` stratified crops (`40` per site), identifiable face leaks were `0/120` (`0.00%`, Wilson `95%` CI `[0.00%, 3.10%]`; `0/30` visible-face leaks = `[0.00%, 11.35%]`), misplaced non-face blurs were `0/120` (`0.00%`, CI `[0.00%, 3.10%]`), with `21` fully masked (`12 / 4 / 5` on `site-SH / site-JN / site-XA`), `9` minor non-identifiable edge exposure (`5 / 3 / 1`), and `90` rear/no-visible-face crops left unblurred (`23 / 33 / 34`).

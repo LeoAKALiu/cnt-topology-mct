@@ -254,9 +254,9 @@ def build_in_text_app_a():
     lo = pd.read_csv(os.path.join(R1_DIR, 'r1_loso10_summary_ci.csv'))
 
     L = [
-        '## Appendix A. Terminology Crosswalk, Predicted-Front-End Diagnostics, and Post-Hoc Review Controls',
+        '## Appendix A. Terminology Crosswalk, Predicted-Front-End Diagnostics, and Post-Hoc Robustness Controls',
         '',
-        '> **Evidence levels**: Tables A.1 provides archive code mapping; Tables A.2–A.3 report Tier T predicted-front-end diagnostics (`YOLO11l + ByteTrack`, six MTMMC tune scenes); Table A.4 summarizes Tier R Round-1 post-hoc test controls (evaluated on the frozen MTMMC GT front end). None modifies the Tier C verdicts in Section 5.',
+        '> **Evidence levels**: Tables A.1 provides archive code mapping; Tables A.2–A.3 report Tier T predicted-front-end diagnostics (`YOLO11l + ByteTrack`, six MTMMC tune scenes); Table A.4 summarizes Tier R post-hoc robustness test controls (evaluated on the frozen MTMMC GT front end). None modifies the Tier C verdicts in Section 5.',
         '',
         '### Table A.1. Manuscript-to-archive method and protocol crosswalk',
         '',
@@ -345,7 +345,7 @@ def build_in_text_app_a():
         )
     L += [
         '',
-        '### Table A.4. Summary of Round-1 post-hoc test controls on MTMMC (GT tracklets; Tier R)',
+        '### Table A.4. Summary of post-hoc robustness test controls on MTMMC (GT tracklets; Tier R)',
         '',
         '| Control family | Cell | Comparison | Point diff (`30 s` `95%` BCa CI) | Scenes pos (`B = 10,000` / `LOSO-10`) | Reading |',
         '|---|---|---|---:|---:|---|',
@@ -521,7 +521,7 @@ def build_in_text_app_b():
         )
     L += [
         '',
-        '*Note (post-hoc crop pruning)*: Re-running after deleting `77` background-contaminated crops from `29` tracklets spotted during blinded review changes `site-SH` learned `plain` undirected F1 from `0.667` to `0.600`. With all `35`, `41`, and `34` newly induced disagreements resolved in the Round-1 supplement (`0` unseen), pooled `known_only` differences stand at `+21 / −8` (`Add−A01`, `p_TP = 0.0170`), `+28 / +4` (`Gate−A01`, `p_TP = 0.0018`), and `−7 / −12` (`Add−Gate`, `p_FP = 0.0576`; strict `−7 / −18`, `p_FP = 0.0096`; Table B.4).',
+        '*Note (post-hoc crop pruning)*: Re-running after deleting `77` background-contaminated crops from `29` tracklets spotted during blinded review changes `site-SH` learned `plain` undirected F1 from `0.667` to `0.600`. With all `35`, `41`, and `34` newly induced disagreements resolved in the supplementary blinded audit (`0` unseen), pooled `known_only` differences stand at `+21 / −8` (`Add−A01`, `p_TP = 0.0170`), `+28 / +4` (`Gate−A01`, `p_TP = 0.0018`), and `−7 / −12` (`Add−Gate`, `p_FP = 0.0576`; strict `−7 / −18`, `p_FP = 0.0096`; Table B.4).',
         '',
         '### Table B.4. Stage-3 `2×2` discordant McNemar tests, `K`-matched / threshold-matched controls, and post-pruning blinded resolutions',
         '',
@@ -568,7 +568,7 @@ def build_in_text_app_b():
     u3 = wp4_sum['unanimous_triad']['stage3_postclean']
     L += [
         '',
-        f'- **Blinded Round-1 supplementary verification summary (`285` new pairs + `30` re-test)**: Resolved `55/55` `postclean_triad_disc` (`17` same, `35` different, `3` unsure), `85/85` `kmatched_disc` (`6` same, `52` different, `27` unsure; yielding `0` unseen in both `K`-matched pooled contrasts), `112` `new_arm_disc` (`12` same, `76` different, `24` unsure), `3/3` remaining `agreed_triad` (`2` same, `1` different; total unanimous triad precision `{u2["same"]}/{u2["total"]}` Stage-2 and `{u3["same"]}/{u3["total"]}` post-pruning), and `30` stratified `unlinked_high_cos` candidates out of $N = {ht_s["n_pop_total"]:,d}$ (`1` same, `19` different, `10` unsure; Horvitz–Thompson $\\widehat{{N}}_{{\\mathrm{{same}}}} = {ht_s["ht_total"]:.1f}$, `{ht_s["ht_pct"]:.2f}%`, SE `{ht_s["ht_se"]:.1f}`, 95% CI `[{ht_s["ht_ci95_lo"]:.1f}, {ht_s["ht_ci95_hi"]:.1f}]`).',
+        f'- **Blinded supplementary verification summary (`285` new pairs + `30` re-test)**: Resolved `55/55` `postclean_triad_disc` (`17` same, `35` different, `3` unsure), `85/85` `kmatched_disc` (`6` same, `52` different, `27` unsure; yielding `0` unseen in both `K`-matched pooled contrasts), `112` `new_arm_disc` (`12` same, `76` different, `24` unsure), `3/3` remaining `agreed_triad` (`2` same, `1` different; total unanimous triad precision `{u2["same"]}/{u2["total"]}` Stage-2 and `{u3["same"]}/{u3["total"]}` post-pruning), and `30` stratified `unlinked_high_cos` candidates out of $N = {ht_s["n_pop_total"]:,d}$ (`1` same, `19` different, `10` unsure; Horvitz–Thompson $\\widehat{{N}}_{{\\mathrm{{same}}}} = {ht_s["ht_total"]:.1f}$, `{ht_s["ht_pct"]:.2f}%`, SE `{ht_s["ht_se"]:.1f}`, 95% CI `[{ht_s["ht_ci95_lo"]:.1f}, {ht_s["ht_ci95_hi"]:.1f}]`).',
         f'- **Intra-rater repeatability audit**: Across `{rt_d["n"]}` blinded re-sampled pairs (`15` prior-same, `15` prior-different), exact agreement was `{rt_d["pct"]:.1f}%` (`{rt_d["agree"]}/{rt_d["n"]}`; Cohen’s $\\kappa = {rt_d["kappa"]:.3f}$; `15/15` prior-same and `14/15` prior-different reproduced).',
         f'- **Face-redaction 120-crop human visual audit (`precise_face_ensemble_v4`)**: Across `120` stratified crops (`40` per site), identifiable face leaks were `{dd_p["miss_identifiable"]}/120` (`{dd_p["miss_pct_all"]:.2f}%`, Wilson `95%` CI `[{dd_p["miss_wilson95_all"][0]:.2f}%, {dd_p["miss_wilson95_all"][1]:.2f}%]`; `0/{dd_p["visible_faces_n"]}` visible-face leaks = `[0.00%, {dd_p["miss_wilson95_visible"][1]:.2f}%]`), misplaced non-face blurs were `{dd_p["misplaced_nonface"]}/120` (`0.00%`, CI `[0.00%, 3.10%]`), with `{dd_p["pass_masked"]}` fully masked (`{dd_sh["pass_masked"]} / {dd_jn["pass_masked"]} / {dd_xa["pass_masked"]}` on `site-SH / site-JN / site-XA`), `{dd_p["minor_edge_nonidentifiable"]}` minor non-identifiable edge exposure (`{dd_sh["minor_edge_nonidentifiable"]} / {dd_jn["minor_edge_nonidentifiable"]} / {dd_xa["minor_edge_nonidentifiable"]}`), and `{dd_p["no_visible_head"]}` rear/no-visible-face crops left unblurred (`{dd_sh["no_visible_head"]} / {dd_jn["no_visible_head"]} / {dd_xa["no_visible_head"]}`).',
         '',
@@ -589,13 +589,14 @@ def build_supp_s1(t1a_md):
         '',
         '### Table S1.1. Database search and archival verification log',
         '',
-        '| Database / Platform | Search Date | Query Scope | Venue Targets | Key Hits Verified | Disposition in Revision |',
+        '| Database / Platform | Search Date | Query Scope | Venue Targets | Key Hits Verified | Synthesis Scope and Notes |',
         '|---|---|---|---|---|---|',
     ]
     for r in slog.itertuples():
+        disp = str(r.disposition_for_r1).replace('in lit notes', 'in Section 2')
         L.append(
             f'| {r.database} | {r.search_date} | {r.query_scope} | {r.venue_or_targets} | '
-            f'{r.key_hits_identified} | {r.disposition_for_r1} |'
+            f'{r.key_hits_identified} | {disp} |'
         )
     L += [
         '',
@@ -953,7 +954,7 @@ def build_supp_s6():
     L = [
         '## Supplementary S6. Post-Hoc Test Compilations, Re-Matched IDF1, Multiplicity Adjustments, and Counterfactuals',
         '',
-        '> **Evidence level**: Tier T (`Tables S6.1–S6.2` post-hoc compilations of frozen `m4-v5` outputs) and Tier R (`Tables S6.3–S6.4` Round-1 post-hoc multiplicity `B = 10,000`, re-matched `IDF1`, and `s17` ground-truth cleaning counterfactual). Re-matched IDF1 (`Section 4.3`) recomputes optimal identity matching in every bootstrap resample (`55` of `72` rows at `30 s` blocks had unreliable BCa intervals and fell back to basic intervals; `3` of `40` claim comparisons differed in label on `cams11`: learned + additive minus Cho `3 s` + additive and minus Lin all + additive under `full`, and minus Cho `1.0 s` + additive under `plain`). Neither these sensitivity runs nor interval-type variants override `Table 4` / `Table 5` (`Tier C`).',
+        '> **Evidence level**: Tier T (`Tables S6.1–S6.2` post-hoc compilations of frozen `m4-v5` outputs) and Tier R (`Tables S6.3–S6.4` post-hoc multiplicity `B = 10,000`, re-matched `IDF1`, and `s17` ground-truth cleaning counterfactual). Re-matched IDF1 (`Section 4.3`) recomputes optimal identity matching in every bootstrap resample (`55` of `72` rows at `30 s` blocks had unreliable BCa intervals and fell back to basic intervals; `3` of `40` claim comparisons differed in label on `cams11`: learned + additive minus Cho `3 s` + additive and minus Lin all + additive under `full`, and minus Cho `1.0 s` + additive under `plain`). Neither these sensitivity runs nor interval-type variants override `Table 4` / `Table 5` (`Tier C`).',
         '',
         '### Table S6.1. Per-scene (`s14, s17, s19`) and pooled fixed-match `IDF1` differences, leave-one-scene-out signs, and net `ΔIDTP` (boxes; `Tier T`)',
         '',
@@ -1009,7 +1010,7 @@ def build_supp_s6():
         '',
         '*Note:* A job denotes one `(test scene, history subset)` combination (`18`, `45`, `45`, and `3` jobs over `6`, `15`, `15`, and `1` subsets for `k = 1, 2, 4, 6`). Each cell averages equally over subsets within scene and then across the three test scenes, explaining slight differences from frame-weighted pooled rows in `Table S6.1` (`+0.0281` vs `+0.0272` for `cams16`). Hyperparameters remained frozen across all `k`.',
         '',
-        '### Table S6.3. Round-1 multiplicity (`B = 10,000`), re-matched `IDF1`, and `s17` ground-truth cleaning counterfactual (`Tier R`)',
+        '### Table S6.3. Post-hoc multiplicity (`B = 10,000`), re-matched `IDF1`, and `s17` ground-truth cleaning counterfactual (`Tier R`)',
         '',
         '| Diagnostic item | Scope | Summary result |',
         '|---|---|---|',
@@ -1031,7 +1032,7 @@ def build_supp_s7():
     L = [
         '## Supplementary S7. Pre-Specified Secondary Output Tables (`m4-v5`; Evidence Tier D)',
         '',
-        '> **Evidence level**: Tier D (pre-specified in the analysis specification committed before test execution, third-party timestamped deposit pending per `Section 4.4`; co-reported, decides no confirmatory claim). Four specification items appear below: (1) all `27` test rows per camera set (`Table S7.1`, abridged); (2) point differences vs `A01` for opponents + additive and `α = 0.6` gate (`Table S7.2`); (3) interval-type × block-length sensitivity (`Table S7.4`, pre-specified rule columns; robust/hand-off sensitivity noted post hoc); (4) boundary proximity flags (four pre-specified borderline rows documented in `Section 5.2`; `0` rows flagged in `Table S7.3`). System-level comparisons (`Table S7.3`, e.g., learned + additive vs Cho/Lin native scoring) vary both topology and score rule simultaneously and are not evidence for `Claim 2`.',
+        '> **Evidence level**: Tier D (pre-specified in the analysis specification committed before test execution and publicly archived post-run per `Section 4.4`; co-reported, decides no confirmatory claim). Four specification items appear below: (1) all `27` test rows per camera set (`Table S7.1`, abridged); (2) point differences vs `A01` for opponents + additive and `α = 0.6` gate (`Table S7.2`); (3) interval-type × block-length sensitivity (`Table S7.4`, pre-specified rule columns; robust/hand-off sensitivity noted post hoc); (4) boundary proximity flags (four pre-specified borderline rows documented in `Section 5.2`; `0` rows flagged in `Table S7.3`). System-level comparisons (`Table S7.3`, e.g., learned + additive vs Cho/Lin native scoring) vary both topology and score rule simultaneously and are not evidence for `Claim 2`.',
         '',
         '### Table S7.1. Pre-specified item `(1)`, abridged: per-scene (`s14, s17, s19`) and pooled `IDF1`, with pooled hand-off `P / R / F1` (`27` rows × `2` camera sets)',
         '',
@@ -1123,11 +1124,11 @@ def build_supp_s8():
     site_code = {'suhexi': 'site-SH', 'jinan_ch': 'site-JN', 'xian': 'site-XA'}
 
     L = [
-        '## Supplementary S8. Full Round-1 Controls (`Delta-1..4`, `LOSO-10`, ID-Free Rule, and 25-Camera Site Records)',
+        '## Supplementary S8. Post-Hoc Orthogonal Controls (`Delta-1..4`, `LOSO-10`, ID-Free Rule, and 25-Camera Site Records)',
         '',
         '> **Evidence level**: Tier R (`Tables S8.1–S8.4`, post-hoc MTMMC GT-tracklet controls with $B = 10{,}000$ block bootstrap and 10-scene `LOSO-10`) and Tier L (`Tables S8.5–S8.6`, 25-camera construction-site wall-clock alignment slots and full `Regime F / S` association ledger).',
         '',
-        '### Table S8.1. Complete Round-1 MTMMC controls (`30 s` block BCa, $B = 10{,}000$, fixed-match `IDF1`)',
+        '### Table S8.1. Complete post-hoc MTMMC controls (`30 s` block BCa, $B = 10{,}000$, fixed-match `IDF1`)',
         '',
         '| Camera set | Control group | Comparison | Pooled diff (`95%` CI) | `s14 / s17 / s19` (`pos/3`) |',
         '|---|---|---|---:|---|',
@@ -1283,7 +1284,7 @@ def generate_all(write=True):
     app_lines = [
         '# Appendices',
         '',
-        'These in-text appendices summarize terminology mappings (`Appendix A`), predicted-front-end diagnostics (`Tier T`), Round-1 post-hoc test controls (`Tier R`), and external construction-site transfer equations, diagnostics, and unblinded checks (`Appendix B`, `Tier L`). Detailed archival tables appear in `Supplementary Material S1–S8`.',
+        'These in-text appendices summarize terminology mappings (`Appendix A`), predicted-front-end diagnostics (`Tier T`), post-hoc robustness test controls (`Tier R`), and external construction-site transfer equations, diagnostics, and unblinded checks (`Appendix B`, `Tier L`). Detailed archival tables appear in `Supplementary Material S1–S8`.',
         '',
     ]
     app_lines += build_in_text_app_a()

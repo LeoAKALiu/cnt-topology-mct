@@ -8,12 +8,12 @@ The literature synthesis in `Section 2` covers 54 non-retracted deep-read studie
 
 ### Table S1.1. Database search and archival verification log
 
-| Database / Platform | Search Date | Query Scope | Venue Targets | Key Hits Verified | Disposition in Revision |
+| Database / Platform | Search Date | Query Scope | Venue Targets | Key Hits Verified | Synthesis Scope and Notes |
 |---|---|---|---|---|---|
 | ScienceDirect | 2026-11-28 | AEC worker/resource tracking & cross-camera ReID (2018-2026) | Automation in Construction; Advanced Engineering Informatics; CVIU; Pattern Recognition Letters | Khan et al. 2026 (AiC 181 106610); Wang et al. 2025 (AiC 171 105984); Ahn et al. 2026 (AiC 181 106589); Liu et al. 2026 (AiC 192 107253); Kim & Chi 2020 (AiC 112 103121); Jeon et al. 2024 (AEI 62 102898); Zhao et al. 2026 (AEI 73 104535); Kim Moon & Cho 2026 (CVIU 268 104744) | Verified bibliographic metadata/DOIs; enforced title/abstract claim-scoping on paywalled AiC/AEI items (no prior hard-vs-soft comparison found in accessible text) |
 | ASCE Library | 2026-11-28 | AEC multi-camera worker localization & identity tracking | JCEM; JCCE | Zhang & Wu 2026 (JCEM 152(11) DOI 10.1061/JCEMD4.COENG-18863); Zhang Wang Yang Lei Zhang & Liu 2021 (JCCE 35(6) 04021019 DOI 10.1061/(ASCE)CP.1943-5487.0000975); Konstantinou & Brilakis 2018 (JCEM 144(7)) | Confirmed archival metadata/DOIs for JCEM/JCCE construction ReID and multimodal tracking studies |
 | IEEE Xplore | 2026-11-28 | Unsupervised/self-supervised multi-camera topology & MTMC tracking | IEEE TIP; IEEE TNNLS; IEEE CVPR/WACVW; IEEE Access | Hsu et al. 2021 (IEEE TIP 30 5198-5210); Hsu et al. 2019 (CVPRW 416-424); Cheng et al. 2023 (IEEE TNNLS 34(8) 5099-5111 DOI 10.1109/TNNLS.2021.3125368); Dietlmeier et al. 2022 (WACVW 540-549); Mao et al. 2026 (IEEE TIP 35 6123-6138) | Resolved IEEE TNNLS [29] DOI & pp.; clarified Hsu 2019 CVPRW / 2020 ACM MM / 2021 TIP lineage; logged Mao et al. 2026 language-supervised MTMC as non-overlapping supervision regime |
-| ACM Digital Library | 2026-11-28 | Unsupervised topology/spatio-temporal person & vehicle ReID/MTMC | ACM Multimedia; ACM DL | Jiang et al. 2018 (ACM MM 1457-1465 DOI 10.1145/3240508.3240663 6 authors incl. Wu W.); Hsu et al. 2020 (ACM MM DOI 10.1145/3394171.3413863); Wu et al. 2021 MGH; Zhang et al. 2023 ACM MM | Corrected Jiang2018ACMMM 6th author Wu W. and pp. 1457-1465 in lit notes and removed unsupported DukeMTMC note; verified Hsu 2020 DOI |
+| ACM Digital Library | 2026-11-28 | Unsupervised topology/spatio-temporal person & vehicle ReID/MTMC | ACM Multimedia; ACM DL | Jiang et al. 2018 (ACM MM 1457-1465 DOI 10.1145/3240508.3240663 6 authors incl. Wu W.); Hsu et al. 2020 (ACM MM DOI 10.1145/3394171.3413863); Wu et al. 2021 MGH; Zhang et al. 2023 ACM MM | Corrected Jiang2018ACMMM 6th author Wu W. and pp. 1457-1465 in Section 2 and removed unsupported DukeMTMC note; verified Hsu 2020 DOI |
 | SpringerLink / arXiv | 2026-11-28 | Published versions of Lin 2024/2025 & YuNet & 2026 MTMMC benchmarks | CCIS; Machine Intelligence Research; ECCV/LNCS; IJCV; arXiv | Lin et al. 2025 (CCIS 2323 ICPAMI 2024 pp. 67-76 5 authors incl. Evans & Zarbock DOI 10.1007/978-981-96-3349-4_9); Wu Peng & Yu 2023 (MIR 20(5) 656-665 YuNet DOI 10.1007/s11633-023-1423-y); Lin et al. EASE-MCVT (arXiv:2511.13904v1 Nov 2025 v2 May 2026); Wu et al. 2026 ReWorld-Track (arXiv:2609.36677) | Completed full 5-author list & Springer CCIS 2323 metadata for [3]; added archival YuNet citation; corrected [30] arXiv v1/v2 date; documented ReWorld-Track (language-guided MTMMC) boundary in Sec. 2.4 |
 
 ### Table S1.2. Method classification ledger (verbatim match to `Table 1`, Panel `(a)` of main manuscript)
@@ -248,7 +248,7 @@ The literature synthesis in `Section 2` covers 54 non-retracted deep-read studie
 
 ## Supplementary S6. Post-Hoc Test Compilations, Re-Matched IDF1, Multiplicity Adjustments, and Counterfactuals
 
-> **Evidence level**: Tier T (`Tables S6.1–S6.2` post-hoc compilations of frozen `m4-v5` outputs) and Tier R (`Tables S6.3–S6.4` Round-1 post-hoc multiplicity `B = 10,000`, re-matched `IDF1`, and `s17` ground-truth cleaning counterfactual). Re-matched IDF1 (`Section 4.3`) recomputes optimal identity matching in every bootstrap resample (`55` of `72` rows at `30 s` blocks had unreliable BCa intervals and fell back to basic intervals; `3` of `40` claim comparisons differed in label on `cams11`: learned + additive minus Cho `3 s` + additive and minus Lin all + additive under `full`, and minus Cho `1.0 s` + additive under `plain`). Neither these sensitivity runs nor interval-type variants override `Table 4` / `Table 5` (`Tier C`).
+> **Evidence level**: Tier T (`Tables S6.1–S6.2` post-hoc compilations of frozen `m4-v5` outputs) and Tier R (`Tables S6.3–S6.4` post-hoc multiplicity `B = 10,000`, re-matched `IDF1`, and `s17` ground-truth cleaning counterfactual). Re-matched IDF1 (`Section 4.3`) recomputes optimal identity matching in every bootstrap resample (`55` of `72` rows at `30 s` blocks had unreliable BCa intervals and fell back to basic intervals; `3` of `40` claim comparisons differed in label on `cams11`: learned + additive minus Cho `3 s` + additive and minus Lin all + additive under `full`, and minus Cho `1.0 s` + additive under `plain`). Neither these sensitivity runs nor interval-type variants override `Table 4` / `Table 5` (`Tier C`).
 
 ### Table S6.1. Per-scene (`s14, s17, s19`) and pooled fixed-match `IDF1` differences, leave-one-scene-out signs, and net `ΔIDTP` (boxes; `Tier T`)
 
@@ -298,7 +298,7 @@ The literature synthesis in `Section 2` covers 54 non-retracted deep-read studie
 
 *Note:* A job denotes one `(test scene, history subset)` combination (`18`, `45`, `45`, and `3` jobs over `6`, `15`, `15`, and `1` subsets for `k = 1, 2, 4, 6`). Each cell averages equally over subsets within scene and then across the three test scenes, explaining slight differences from frame-weighted pooled rows in `Table S6.1` (`+0.0281` vs `+0.0272` for `cams16`). Hyperparameters remained frozen across all `k`.
 
-### Table S6.3. Round-1 multiplicity (`B = 10,000`), re-matched `IDF1`, and `s17` ground-truth cleaning counterfactual (`Tier R`)
+### Table S6.3. Post-hoc multiplicity (`B = 10,000`), re-matched `IDF1`, and `s17` ground-truth cleaning counterfactual (`Tier R`)
 
 | Diagnostic item | Scope | Summary result |
 |---|---|---|
@@ -309,7 +309,7 @@ The literature synthesis in `Section 2` covers 54 non-retracted deep-read studie
 
 ## Supplementary S7. Pre-Specified Secondary Output Tables (`m4-v5`; Evidence Tier D)
 
-> **Evidence level**: Tier D (pre-specified in the analysis specification committed before test execution, third-party timestamped deposit pending per `Section 4.4`; co-reported, decides no confirmatory claim). Four specification items appear below: (1) all `27` test rows per camera set (`Table S7.1`, abridged); (2) point differences vs `A01` for opponents + additive and `α = 0.6` gate (`Table S7.2`); (3) interval-type × block-length sensitivity (`Table S7.4`, pre-specified rule columns; robust/hand-off sensitivity noted post hoc); (4) boundary proximity flags (four pre-specified borderline rows documented in `Section 5.2`; `0` rows flagged in `Table S7.3`). System-level comparisons (`Table S7.3`, e.g., learned + additive vs Cho/Lin native scoring) vary both topology and score rule simultaneously and are not evidence for `Claim 2`.
+> **Evidence level**: Tier D (pre-specified in the analysis specification committed before test execution and publicly archived post-run per `Section 4.4`; co-reported, decides no confirmatory claim). Four specification items appear below: (1) all `27` test rows per camera set (`Table S7.1`, abridged); (2) point differences vs `A01` for opponents + additive and `α = 0.6` gate (`Table S7.2`); (3) interval-type × block-length sensitivity (`Table S7.4`, pre-specified rule columns; robust/hand-off sensitivity noted post hoc); (4) boundary proximity flags (four pre-specified borderline rows documented in `Section 5.2`; `0` rows flagged in `Table S7.3`). System-level comparisons (`Table S7.3`, e.g., learned + additive vs Cho/Lin native scoring) vary both topology and score rule simultaneously and are not evidence for `Claim 2`.
 
 ### Table S7.1. Pre-specified item `(1)`, abridged: per-scene (`s14, s17, s19`) and pooled `IDF1`, with pooled hand-off `P / R / F1` (`27` rows × `2` camera sets)
 
@@ -460,11 +460,11 @@ The literature synthesis in `Section 2` covers 54 non-retracted deep-read studie
 
 *Note:* Each row uses its claim’s pre-specified verdict rule (`non-inferiority` for `1a`, `2`, `2w`; `robust` otherwise); `30 s` `BCa` entries match the primary verdicts in `Table 5`. Post-hoc sensitivity of secondary robust tags on non-inferiority claims and hand-off F1 (computed outside item `(3)`): `1a` (`cams11 full`) shifts from `higher` to `not distinguishable` under `30 s` studentized and all `60 s` intervals (`60 s` BCa `[−0.0095, +0.0550]`); `em − cho_bonus` (`cams16 full`) holds `higher` only under `30 s` BCa/percentile, and `em_plain − cho_bonus_plain` (`cams16 plain`) shifts only under `60 s` studentized; for hand-off F1 (`Tier D`), `3/72` robust labels change across the `8` combinations.
 
-## Supplementary S8. Full Round-1 Controls (`Delta-1..4`, `LOSO-10`, ID-Free Rule, and 25-Camera Site Records)
+## Supplementary S8. Post-Hoc Orthogonal Controls (`Delta-1..4`, `LOSO-10`, ID-Free Rule, and 25-Camera Site Records)
 
 > **Evidence level**: Tier R (`Tables S8.1–S8.4`, post-hoc MTMMC GT-tracklet controls with $B = 10{,}000$ block bootstrap and 10-scene `LOSO-10`) and Tier L (`Tables S8.5–S8.6`, 25-camera construction-site wall-clock alignment slots and full `Regime F / S` association ledger).
 
-### Table S8.1. Complete Round-1 MTMMC controls (`30 s` block BCa, $B = 10{,}000$, fixed-match `IDF1`)
+### Table S8.1. Complete post-hoc MTMMC controls (`30 s` block BCa, $B = 10{,}000$, fixed-match `IDF1`)
 
 | Camera set | Control group | Comparison | Pooled diff (`95%` CI) | `s14 / s17 / s19` (`pos/3`) |
 |---|---|---|---:|---|
