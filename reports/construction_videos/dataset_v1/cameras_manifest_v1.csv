@@ -1,0 +1,41 @@
+﻿window_id,site,camera,alias_cXX,cam_name_meta,osd_label,zone_meta,mount_pos_meta,resolution,fps,codec,n_files_in_win,n_window_mins,n_covered_samples,n_decoded,n_osd_read,unique_osd_minutes,median_offset_s,spread_s,drift_s,clusters,osd_verdict,median_frame_diff_l1,frozen_frame_flag,mean_person_conf03,max_person_conf03,mean_person_conf05,max_person_conf05,nonzero_person_mins,selection_status
+suhexi_20231216,suhexi,K98467919,c02,东面围墙1号球机,Camera 01,1号门附近和主通道,1号门人员闸机集装箱左上角,1280x720,25.001,h264,1,30,30,30,29,29,0.0,0.0,0.0,+0s:29,steady,8.054,False,0.03,1,0.03,1,1,selected
+suhexi_20231216,suhexi,K98467934,,项目部附近角落球机,Camera 01,14号楼,项目部附近角落,1280x720,10.001,h264,1,30,30,30,25,25,-3.0,0.0,0.0,-3s:25,steady,4.526,False,0.47,3,0.13,1,11,selected
+suhexi_20231216,suhexi,L32858634,,西面围墙1号球机,Camera 01,14号楼周边,西面围墙西北角,1280x720,10.001,h264,1,30,30,30,30,30,-4.0,0.0,0.0,-4s:30,steady,1.232,False,0.0,0,0.0,0,0,review_low_activity_or_no_osd
+suhexi_20231216,suhexi,L32858653,c06,东面2号门车牌识别,,2号门工地内部车辆进出口,2号门门柱上,1280x720,10.001,h264,1,30,30,30,30,30,-1.0,1.0,0.0,-1s:30,steady,14.341,False,1.77,7,1.47,7,21,selected
+suhexi_20231216,suhexi,L32858679,,西面围墙4号球机,Camera V01,1标段材料加工区域,西面围墙南部,1280x720,10.001,h264,1,30,30,30,18,18,-2.0,0.2,0.0,-2s:18,steady,17.409,False,0.0,0,0.0,0,0,review_low_activity_or_no_osd
+suhexi_20231216,suhexi,L32858681,,西面围墙3号球机,T:34880,9号楼前面,9号楼周边,1280x720,20.001,h264,1,30,30,30,12,10,-30.0,0.0,0.0,-30s:8,steady,6.242,False,0.0,0,0.0,0,0,review_low_activity_or_no_osd
+suhexi_20231216,suhexi,L32858686,c07,东面围墙3号球机,Camera 01,6号楼附近,6号楼附近的泵房上,1280x720,10.001,h264,1,30,30,30,27,24,-4.0,0.1,0.0,-4s:24,steady,6.841,False,0.9,4,0.7,3,18,selected
+suhexi_20231216,suhexi,L32859191,c08,东面1号门车牌识别,202年12月16日,1号门工地内部车辆进出口,1号门门柱上,1920x1080,12.005,h264,1,30,30,30,30,30,-1.0,0.1,0.0,-1s:30,steady,5.194,False,0.47,4,0.43,4,8,selected
+suhexi_20231216,suhexi,L32859255,c09,东面围墙2号球机,Camera 01,2号门工地内部主通道,2号门围挡上,1280x720,10.001,h264,1,30,30,30,16,16,-2.0,0.0,0.0,-2s:16,steady,9.005,False,1.0,4,0.93,3,18,selected
+xian_20231217,xian,AD3361863,,,北侧道路,,,1920x1080,24.884,h264,1,30,30,30,23,23,0.0,1.0,0.0,+0s:23,steady,6.862,False,1.77,6,1.57,5,23,selected
+xian_20231217,xian,AF5939160,,,17日,,,1280x720,24.935,h264,1,30,29,29,28,28,0.0,0.0,0.0,+0s:28,steady,18.002,False,1.48,5,1.17,4,25,selected
+xian_20231217,xian,G64279480,,,17日,,,1280x720,25.0,h264,1,30,30,30,29,28,2.0,0.0,0.0,+2s:20 +8s:8,"NON-MONOTONIC timeline: blocks at +2s, +8s",5.861,False,0.4,3,0.17,1,9,selected_needs_osd_retime
+xian_20231217,xian,J72304606,,,"""me",,,1280x720,25.0,h264,1,30,30,30,21,21,0.0,0.0,0.0,+0s:21,steady,4.849,False,0.13,2,0.1,2,2,selected
+xian_20231217,xian,J72304719,,,,,,1280x720,24.461,h264,1,30,30,30,30,30,-1.0,0.1,0.0,-1s:29,steady,8.485,False,0.5,3,0.5,3,9,selected
+xian_20231217,xian,K13341241,,,,,,1280x720,24.853,h264,1,30,30,30,16,16,1.0,1.0,1.0,+1s:16,steady,18.72,False,0.23,2,0.17,2,6,selected
+xian_20231218,xian,AF5939160,,,QE:20:80,,,1280x720,24.935,h264,1,30,29,29,24,24,-0.0,-0.0,0.0,-0s:24,steady,5.304,False,0.21,2,0.14,1,5,selected
+xian_20231218,xian,AF5939247,,,62600日821202,,,1280x720,24.935,h264,1,30,29,29,18,16,-1.0,0.0,0.0,-1s:16,steady,6.669,False,1.69,4,0.69,3,19,selected
+xian_20231218,xian,G64279480,,,18日:02:34,,,1280x720,25.0,h264,1,30,11,11,6,6,4.0,0.0,0.0,+4s:6,steady,26.608,False,2.64,5,1.64,4,11,selected
+xian_20231218,xian,J72304585,,,08-0F2130 | workfaceD,,,1280x720,25.0,h264,1,30,30,30,12,10,0.0,0.0,0.0,+0s:10,steady,6.137,False,2.77,6,1.37,4,29,selected
+xian_20231218,xian,J72304606,,,污减菌,,,1280x720,25.0,h264,1,30,30,30,16,16,0.0,0.0,0.0,+0s:16,steady,4.763,False,0.03,1,0.03,1,1,selected
+xian_20231218,xian,J72304719,,,年2月18日星,,,1280x720,24.461,h264,1,30,30,30,29,29,-2.0,0.0,0.0,-2s:29,steady,10.278,False,0.83,5,0.7,5,15,selected
+xian_20231218,xian,J72304762,,,,,,1280x720,24.972,h264,1,30,30,30,30,30,-1.0,4.0,0.0,-1s:30,steady,15.917,False,0.5,2,0.23,1,14,selected
+xian_20231224,xian,AD3361863,,,西侧道路,,,1920x1080,24.884,h264,1,30,30,30,30,30,0.0,2.0,0.0,+0s:30,steady,2.223,False,0.1,2,0.1,2,2,selected
+xian_20231224,xian,AF5939160,,,,,,1280x720,24.935,h264,1,30,29,29,29,29,-9.0,0.0,0.0,-9s:29,steady,9.649,False,0.0,0,0.0,0,0,review_low_activity_or_no_osd
+xian_20231224,xian,J72304585,,,JINMNOTEIA,,,1280x720,25.0,h264,1,30,30,30,30,29,0.0,0.0,0.0,+0s:29,steady,5.705,False,0.0,0,0.0,0,0,review_low_activity_or_no_osd
+xian_20231224,xian,J72304762,,,,,,1280x720,24.972,h264,1,30,30,30,30,30,1.0,1.0,0.0,+1s:30,steady,4.312,False,0.0,0,0.0,0,0,review_low_activity_or_no_osd
+xian_20231224,xian,K13341054,,,ay,,,1280x720,16.609,h264,1,30,30,30,21,15,-0.2,4.2,0.2,-0.2s:15,steady,11.639,False,0.03,1,0.0,0,1,selected
+xian_20231224,xian,K13341241,,,09日31,,,1280x720,24.853,h264,1,30,30,30,26,26,1.0,0.0,0.0,+1s:26,steady,20.235,False,2.2,9,1.67,7,23,selected
+jinan_20231031,jinan_ch,ch02,,,济南公司济南中心医,,,1280x720,,hevc,3,60,57,57,53,33,-392.4,1.1,0.0999999999999659,-392.4s:21 +109.1s:14 -17.3s:8,"NON-MONOTONIC timeline: blocks at -392s, +109s, -17s",4.244,False,0.39,8,0.32,6,11,selected_needs_osd_retime
+jinan_20231031,jinan_ch,ch04,,,济南公司-site-JN-3门禁,,,2560x1440,25.0,hevc,5,60,59,59,58,42,-1.0,3.0,0.0,-1s:28 +124s:13 -17.3s:11,"NON-MONOTONIC timeline: blocks at -1s, +124s, -17s",5.374,False,2.03,4,1.88,3,57,selected_needs_osd_retime
+jinan_20231031,jinan_ch,ch11,,,济南公司-site-JN-生活区大门,,,2560x1440,25.0,h264,2,60,60,60,60,40,-185.35,1.0,-1.0,-185.35s:20 +0s:19 +125s:19,"NON-MONOTONIC timeline: blocks at -185s, +0s, +125s",5.559,False,0.55,3,0.48,2,23,selected_needs_osd_retime
+jinan_20231031,jinan_ch,ch12,,,济南公司-site-JN-现场东1,,,2560x1440,25.0,h264,5,60,59,59,21,15,-376.0,3.0,3.0,-376s:5,per-file step 3s,6.582,False,8.19,15,6.12,12,59,selected_needs_osd_retime
+jinan_20231031,jinan_ch,ch13,,,济南公司-site-JN-停车场,,,2560x1440,25.0,hevc,3,60,60,60,8,5,-725.65,,,,reads disagree: check,8.484,False,1.42,8,1.02,7,35,review_low_activity_or_no_osd
+jinan_20231031,jinan_ch,ch14,,,济南公司-site-JN-现场东2,,,2560x1440,,hevc,2,60,60,60,20,16,-403.4,1.5,0.049999999999954525,-403.4s:7 +98.3s:3 +106.6s:3,"NON-MONOTONIC timeline: blocks at -403s, +98s, +107s",22.689,False,3.15,11,1.17,4,52,selected_needs_osd_retime
+jinan_20231031,jinan_ch,ch16,,,济南公司-site-JN-钢筋料场,,,1920x1080,25.0,hevc,3,60,59,59,20,20,-16.2,1.0,0.0,-16.2s:11 +0s:9,"NON-MONOTONIC timeline: blocks at -16s, +0s",17.171,False,0.37,7,0.29,4,12,selected_needs_osd_retime
+jinan_20231031,jinan_ch,ch18,,,安全 | 济南公司-site-JN-西南门内,,,2560x1440,25.0,hevc,2,60,60,60,60,60,-0.0,1.2,0.0,-0s:59,steady,6.733,False,1.42,7,1.05,7,36,selected
+jinan_20231031,jinan_ch,ch22,,,济南公司-site-JN-料场1,,,2560x1440,25.0,h264,4,60,60,60,54,54,-1.0,3.0,-1.0,-1s:54,steady,11.233,False,5.15,10,4.43,9,60,selected
+jinan_20231031,jinan_ch,ch26,,,济南公司-site-JN-办公二楼,,,2560x1440,25.083,hevc,3,60,60,60,60,60,-2.2,3.0,0.4500000000000002,-2.2s:37 -16.7s:20,"NON-MONOTONIC timeline: blocks at -2s, -17s",3.61,False,0.25,2,0.25,2,14,selected_needs_osd_retime
+jinan_20231031,jinan_ch,ch27,,,济南公司-site-JN办公一楼,,,2560x1440,25.083,hevc,4,60,60,60,59,52,-377.0,1.4,0.0,-377s:39 -393s:11,"NON-MONOTONIC timeline: blocks at -377s, -393s",3.807,False,0.5,3,0.47,3,19,selected_needs_osd_retime
+jinan_20231031,jinan_ch,ch32,,,济南公司-site-JN-项目部大门,,,1920x1080,25.0,hevc,2,60,60,60,8,8,-377.0,0.0,0.0,-377s:5 +124.7s:3,"NON-MONOTONIC timeline: blocks at -377s, +125s; only 8/60 reads",14.888,False,2.1,7,1.45,5,47,selected_needs_osd_retime

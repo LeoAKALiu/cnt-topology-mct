@@ -1,0 +1,588 @@
+{
+  "generated_at": "2026-11-28 06:50:24",
+  "spec_sha256": "0fa063eda117bec205da8269eb9e29173ee7f0bec740f29ab764dd4d80c8021d",
+  "sites": {
+    "suhexi": {
+      "meta": {
+        "site": "suhexi",
+        "window_id": "suhexi_20231216",
+        "cameras": [
+          "K98467919",
+          "K98467934",
+          "L32858653",
+          "L32858679",
+          "L32858681",
+          "L32858686",
+          "L32859191",
+          "L32859255"
+        ],
+        "cam_labels": {
+          "K98467919": "c02 | 东面围墙1号球机 | 1号门附近和主通道",
+          "K98467934": "项目部附近角落球机 | 14号楼",
+          "L32858653": "c06 | 东面2号门车牌识别 | 2号门工地内部车辆进出口",
+          "L32858679": "西面围墙4号球机 | 1标段材料加工区域",
+          "L32858681": "西面围墙3号球机 | 9号楼前面",
+          "L32858686": "c07 | 东面围墙3号球机 | 6号楼附近",
+          "L32859191": "c08 | 东面1号门车牌识别 | 1号门工地内部车辆进出口",
+          "L32859255": "c09 | 东面围墙2号球机 | 2号门工地内部主通道"
+        },
+        "resolutions": {
+          "K98467919": [
+            1280,
+            720
+          ],
+          "K98467934": [
+            1280,
+            720
+          ],
+          "L32858653": [
+            1280,
+            720
+          ],
+          "L32858679": [
+            1280,
+            720
+          ],
+          "L32858681": [
+            1280,
+            720
+          ],
+          "L32858686": [
+            1280,
+            720
+          ],
+          "L32859191": [
+            1920,
+            1080
+          ],
+          "L32859255": [
+            1280,
+            720
+          ]
+        },
+        "duration_min": 29.8333,
+        "n_tracks": 505
+      },
+      "calibration_diag": {
+        "n_neg_pairs": 615,
+        "neg_p98": 0.924862,
+        "neg_p99": 0.935114,
+        "neg_max": 0.955892,
+        "tau_site_075": 0.843278,
+        "tau_site_080": 0.881339,
+        "tau_site_085": 0.90982,
+        "delta_full": 0.05982,
+        "delta_plain": 0.081339,
+        "n_min_dur": 2,
+        "min_trans_signed": 3
+      },
+      "regime_S_cho": {
+        "theta_conf": 0.4,
+        "R": 95,
+        "bin_s": 1.0,
+        "n_min": 2,
+        "max_iter": 10,
+        "theta_sim": 0.494305,
+        "T_s": 180.0,
+        "sigma_unit_s": 180.0
+      },
+      "regime_S_lin_all": {
+        "alpha": 0.7,
+        "beta": 0.3,
+        "gamma": 0.1,
+        "eps": 0.5,
+        "rho": 0.001,
+        "n_min": 2,
+        "dur_min_s": 5.0,
+        "disp_min": 0.0,
+        "pre_dist": 0.118661,
+        "kde_bw_s": 5.0,
+        "var_unit_s": 180.0
+      },
+      "regime_S_em": {
+        "full": {
+          "min_trans": 2,
+          "p_min": 0.05,
+          "k": 2,
+          "w_p": 0.5,
+          "w_t": 0.5,
+          "alpha": 0.6,
+          "reentry": true,
+          "overlap": true,
+          "s0": 0.881339,
+          "lam": 0.2,
+          "n_iter": 0,
+          "e0_overlap": false,
+          "signed_share": 0.25,
+          "min_trans_signed": 3,
+          "e0_max_gap_s": 180.0,
+          "e0_min_gap_s": null
+        },
+        "plain": {
+          "min_trans": 2,
+          "p_min": 0.05,
+          "k": 2,
+          "w_p": 0.5,
+          "w_t": 0.5,
+          "alpha": 0.6,
+          "reentry": false,
+          "overlap": false,
+          "s0": 0.843278,
+          "lam": 0.1,
+          "n_iter": 0,
+          "e0_max_gap_s": 180.0,
+          "e0_min_gap_s": null
+        }
+      },
+      "regime_S_min_score": {
+        "cho": 0.494305,
+        "chow": 0.579459,
+        "lin_all": 0.881339,
+        "em_full": 0.95982,
+        "em_plain": 0.931339
+      },
+      "regime_S_controls": {
+        "a01_full": {
+          "min_score": 0.90982
+        },
+        "a01_plain": {
+          "min_score": 0.881339
+        },
+        "em_gate_full": {
+          "alpha": 0.6,
+          "min_score": 0.635892
+        },
+        "em_gate_plain": {
+          "alpha": 0.6,
+          "min_score": 0.698803
+        },
+        "em_gatea_full": {
+          "alpha": 0.9,
+          "min_score": 0.803838
+        },
+        "em_gatea_plain": {
+          "alpha": 0.95,
+          "min_score": 0.827272
+        },
+        "cho_bonus_full": {
+          "lam": 0.1,
+          "min_score": 0.90982
+        },
+        "cho_bonus_plain": {
+          "lam": 0.1,
+          "min_score": 0.881339
+        },
+        "lin_all_bonus_full": {
+          "lam": 0.05,
+          "min_score": 0.90982
+        },
+        "lin_all_bonus_plain": {
+          "lam": 0.05,
+          "min_score": 0.881339
+        },
+        "chow_bonus_full": {
+          "lam": 0.1,
+          "min_score": 0.90982
+        },
+        "chow_bonus_plain": {
+          "lam": 0.02,
+          "min_score": 0.881339
+        },
+        "a01_win180_full": {
+          "min_score": 0.90982,
+          "max_gap_s": 180.0
+        }
+      }
+    },
+    "jinan_ch": {
+      "meta": {
+        "site": "jinan_ch",
+        "window_id": "jinan_20231031",
+        "cameras": [
+          "ch02",
+          "ch04",
+          "ch11",
+          "ch12",
+          "ch13",
+          "ch14",
+          "ch16",
+          "ch18",
+          "ch22",
+          "ch32"
+        ],
+        "cam_labels": {
+          "ch02": "site-JN-cam02-yard",
+          "ch04": "3#门禁",
+          "ch11": "生活区大门",
+          "ch12": "现场东1",
+          "ch13": "停车场",
+          "ch14": "现场东2",
+          "ch16": "钢筋料场",
+          "ch18": "西南门内",
+          "ch22": "料场1",
+          "ch32": "项目部大门"
+        },
+        "resolutions": {
+          "ch02": [
+            1280,
+            720
+          ],
+          "ch04": [
+            2560,
+            1440
+          ],
+          "ch11": [
+            2560,
+            1440
+          ],
+          "ch12": [
+            2560,
+            1440
+          ],
+          "ch13": [
+            2560,
+            1440
+          ],
+          "ch14": [
+            2560,
+            1440
+          ],
+          "ch16": [
+            1920,
+            1080
+          ],
+          "ch18": [
+            2560,
+            1440
+          ],
+          "ch22": [
+            2560,
+            1440
+          ],
+          "ch32": [
+            1920,
+            1080
+          ]
+        },
+        "duration_min": 60.0,
+        "n_tracks": 2330
+      },
+      "calibration_diag": {
+        "n_neg_pairs": 5498,
+        "neg_p98": 0.910307,
+        "neg_p99": 0.933335,
+        "neg_max": 0.977379,
+        "tau_site_075": 0.783676,
+        "tau_site_080": 0.837641,
+        "tau_site_085": 0.886708,
+        "delta_full": 0.036708,
+        "delta_plain": 0.037641,
+        "n_min_dur": 3,
+        "min_trans_signed": 4
+      },
+      "regime_S_cho": {
+        "theta_conf": 0.4,
+        "R": 95,
+        "bin_s": 1.0,
+        "n_min": 3,
+        "max_iter": 10,
+        "theta_sim": 0.460652,
+        "T_s": 180.0,
+        "sigma_unit_s": 180.0
+      },
+      "regime_S_lin_all": {
+        "alpha": 0.7,
+        "beta": 0.3,
+        "gamma": 0.1,
+        "eps": 0.5,
+        "rho": 0.001,
+        "n_min": 3,
+        "dur_min_s": 5.0,
+        "disp_min": 0.0,
+        "pre_dist": 0.162359,
+        "kde_bw_s": 5.0,
+        "var_unit_s": 180.0
+      },
+      "regime_S_em": {
+        "full": {
+          "min_trans": 3,
+          "p_min": 0.05,
+          "k": 2,
+          "w_p": 0.5,
+          "w_t": 0.5,
+          "alpha": 0.6,
+          "reentry": true,
+          "overlap": true,
+          "s0": 0.837641,
+          "lam": 0.2,
+          "n_iter": 0,
+          "e0_overlap": false,
+          "signed_share": 0.25,
+          "min_trans_signed": 4,
+          "e0_max_gap_s": 180.0,
+          "e0_min_gap_s": null
+        },
+        "plain": {
+          "min_trans": 3,
+          "p_min": 0.05,
+          "k": 2,
+          "w_p": 0.5,
+          "w_t": 0.5,
+          "alpha": 0.6,
+          "reentry": false,
+          "overlap": false,
+          "s0": 0.783676,
+          "lam": 0.1,
+          "n_iter": 0,
+          "e0_max_gap_s": 180.0,
+          "e0_min_gap_s": null
+        }
+      },
+      "regime_S_min_score": {
+        "cho": 0.460652,
+        "chow": 0.527492,
+        "lin_all": 0.837641,
+        "em_full": 0.936708,
+        "em_plain": 0.887641
+      },
+      "regime_S_controls": {
+        "a01_full": {
+          "min_score": 0.886708
+        },
+        "a01_plain": {
+          "min_score": 0.837641
+        },
+        "em_gate_full": {
+          "alpha": 0.6,
+          "min_score": 0.622025
+        },
+        "em_gate_plain": {
+          "alpha": 0.6,
+          "min_score": 0.672585
+        },
+        "em_gatea_full": {
+          "alpha": 0.9,
+          "min_score": 0.783038
+        },
+        "em_gatea_plain": {
+          "alpha": 0.95,
+          "min_score": 0.785759
+        },
+        "cho_bonus_full": {
+          "lam": 0.1,
+          "min_score": 0.886708
+        },
+        "cho_bonus_plain": {
+          "lam": 0.1,
+          "min_score": 0.837641
+        },
+        "lin_all_bonus_full": {
+          "lam": 0.05,
+          "min_score": 0.886708
+        },
+        "lin_all_bonus_plain": {
+          "lam": 0.05,
+          "min_score": 0.837641
+        },
+        "chow_bonus_full": {
+          "lam": 0.1,
+          "min_score": 0.886708
+        },
+        "chow_bonus_plain": {
+          "lam": 0.02,
+          "min_score": 0.837641
+        },
+        "a01_win180_full": {
+          "min_score": 0.886708,
+          "max_gap_s": 180.0
+        }
+      }
+    },
+    "xian": {
+      "meta": {
+        "site": "xian",
+        "window_id": "xian_20231218",
+        "cameras": [
+          "AF5939160",
+          "AF5939247",
+          "G64279480",
+          "J72304585",
+          "J72304606",
+          "J72304719",
+          "J72304762"
+        ],
+        "cam_labels": {
+          "AF5939160": "西安-地面点位AF5939160",
+          "AF5939247": "西安-地面点位AF5939247",
+          "G64279480": "西安-地面点位G64279480",
+          "J72304585": "site-XA workface-W1",
+          "J72304606": "西安-门卫车辆出入口",
+          "J72304719": "西安-地面点位J72304719",
+          "J72304762": "西安-地面点位J72304762"
+        },
+        "resolutions": {
+          "AF5939160": [
+            1280,
+            720
+          ],
+          "AF5939247": [
+            1280,
+            720
+          ],
+          "G64279480": [
+            1280,
+            720
+          ],
+          "J72304585": [
+            1280,
+            720
+          ],
+          "J72304606": [
+            1280,
+            720
+          ],
+          "J72304719": [
+            1280,
+            720
+          ],
+          "J72304762": [
+            1280,
+            720
+          ]
+        },
+        "duration_min": 29.8333,
+        "n_tracks": 461
+      },
+      "calibration_diag": {
+        "n_neg_pairs": 467,
+        "neg_p98": 0.931635,
+        "neg_p99": 0.950413,
+        "neg_max": 0.958752,
+        "tau_site_075": 0.799899,
+        "tau_site_080": 0.863127,
+        "tau_site_085": 0.909281,
+        "delta_full": 0.059281,
+        "delta_plain": 0.063127,
+        "n_min_dur": 2,
+        "min_trans_signed": 3
+      },
+      "regime_S_cho": {
+        "theta_conf": 0.4,
+        "R": 95,
+        "bin_s": 1.0,
+        "n_min": 2,
+        "max_iter": 10,
+        "theta_sim": 0.456171,
+        "T_s": 180.0,
+        "sigma_unit_s": 180.0
+      },
+      "regime_S_lin_all": {
+        "alpha": 0.7,
+        "beta": 0.3,
+        "gamma": 0.1,
+        "eps": 0.5,
+        "rho": 0.001,
+        "n_min": 2,
+        "dur_min_s": 5.0,
+        "disp_min": 0.0,
+        "pre_dist": 0.136873,
+        "kde_bw_s": 5.0,
+        "var_unit_s": 180.0
+      },
+      "regime_S_em": {
+        "full": {
+          "min_trans": 2,
+          "p_min": 0.05,
+          "k": 2,
+          "w_p": 0.5,
+          "w_t": 0.5,
+          "alpha": 0.6,
+          "reentry": true,
+          "overlap": true,
+          "s0": 0.863127,
+          "lam": 0.2,
+          "n_iter": 0,
+          "e0_overlap": false,
+          "signed_share": 0.25,
+          "min_trans_signed": 3,
+          "e0_max_gap_s": 180.0,
+          "e0_min_gap_s": null
+        },
+        "plain": {
+          "min_trans": 2,
+          "p_min": 0.05,
+          "k": 2,
+          "w_p": 0.5,
+          "w_t": 0.5,
+          "alpha": 0.6,
+          "reentry": false,
+          "overlap": false,
+          "s0": 0.799899,
+          "lam": 0.1,
+          "n_iter": 0,
+          "e0_max_gap_s": 180.0,
+          "e0_min_gap_s": null
+        }
+      },
+      "regime_S_min_score": {
+        "cho": 0.456171,
+        "chow": 0.545852,
+        "lin_all": 0.863127,
+        "em_full": 0.959281,
+        "em_plain": 0.913127
+      },
+      "regime_S_controls": {
+        "a01_full": {
+          "min_score": 0.909281
+        },
+        "a01_plain": {
+          "min_score": 0.863127
+        },
+        "em_gate_full": {
+          "alpha": 0.6,
+          "min_score": 0.635568
+        },
+        "em_gate_plain": {
+          "alpha": 0.6,
+          "min_score": 0.687876
+        },
+        "em_gatea_full": {
+          "alpha": 0.9,
+          "min_score": 0.803352
+        },
+        "em_gatea_plain": {
+          "alpha": 0.95,
+          "min_score": 0.809971
+        },
+        "cho_bonus_full": {
+          "lam": 0.1,
+          "min_score": 0.909281
+        },
+        "cho_bonus_plain": {
+          "lam": 0.1,
+          "min_score": 0.863127
+        },
+        "lin_all_bonus_full": {
+          "lam": 0.05,
+          "min_score": 0.909281
+        },
+        "lin_all_bonus_plain": {
+          "lam": 0.05,
+          "min_score": 0.863127
+        },
+        "chow_bonus_full": {
+          "lam": 0.1,
+          "min_score": 0.909281
+        },
+        "chow_bonus_plain": {
+          "lam": 0.02,
+          "min_score": 0.863127
+        },
+        "a01_win180_full": {
+          "min_score": 0.909281,
+          "max_gap_s": 180.0
+        }
+      }
+    }
+  }
+}

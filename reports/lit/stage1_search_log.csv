@@ -1,0 +1,28 @@
+date,sq,source,query_or_url,result,used_for
+2026-11-10,SQ2,arXiv,https://arxiv.org/abs/1710.00983,record found (Cho et al. CVIU 2019),bibliography
+2026-11-10,SQ2,ar5iv,https://ar5iv.labs.arxiv.org/html/1710.00983,full text read: method + parameters,Cho parameter table
+2026-11-10,SQ2,arXiv,https://arxiv.org/abs/2405.11345 (PDF v3),full text read (14 pages),Lin parameter table
+2026-11-10,SQ2,arXiv,https://arxiv.org/html/2511.13904v2,full text read (first 100k chars),Gemini table check; EASE-MCVT
+2026-11-10,SQ3,arXiv,https://arxiv.org/html/2403.20225,full text read (first 100k chars),MTMMC protocol
+2026-11-10,SQ3,project page,https://sites.google.com/view/mtmmc,no eval code / server / leaderboard link; access resumed 2026-02-01,MTMMC protocol
+2026-11-10,SQ3,Semantic Scholar API,paper/arXiv:2403.20225/citations (limit 300),13 citing papers listed,MTMMC external results
+2026-11-10,SQ3,arXiv,https://arxiv.org/html/2609.36677,full text read in two parts (ReWorld-Track; reports MTMMC results),MTMMC external results; C3 precedent
+2026-11-10,SQ3,arXiv,https://arxiv.org/html/2610.36785,full text read (first 100k chars): no MTMMC experiments,MTMMC external results
+2026-11-10,SQ3,arXiv,https://arxiv.org/abs/2608.24130,abstract: no MTMMC,MTMMC external results
+2026-11-10,SQ3,arXiv,https://arxiv.org/abs/2604.12762,abstract: person search benchmark; not MTMC,MTMMC external results
+2026-11-10,SQ3,web search (standard),"""Language Supervised Multi-Camera Multi-Object Tracking"" IEEE Transactions on Image Processing 2026 datasets MTMMC",venue and MTMMC use not confirmed,unverified
+2026-11-10,SQ3,web search (extended),"""MTMMC"" multi-camera tracking results 2025 2026 IDF1 ""MTMMC"" dataset evaluated cross-camera association",no 2025-2026 MTMMC results surfaced; DHU-MTMMC is a different dataset,MTMMC external results
+2026-11-10,SQ3,web search (standard),"MTMMC benchmark github evaluation code test server ""MTMMC"" Woo KAIST",no repository or live server found,MTMMC protocol
+2026-11-10,SQ1,MDPI (browser),https://www.mdpi.com/2075-5309/16/4/843,full text read (Kim Lee Lee 2026),construction precedent
+2026-11-10,SQ1,ScienceDirect,https://www.sciencedirect.com/science/article/pii/S0926580525006508,403 / captcha; title confirmed via search only,Khan 2026 unverified
+2026-11-10,SQ1,SSRN,https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5122800,403,Khan 2026 unverified
+2026-11-10,SQ1,web search (extended),"""Automation in Construction"" 2026 181 106610 multi-camera multi-worker tracking re-identification message passing",Khan 2026 title + SSRN preprint + Kim 2026 found,construction precedent
+2026-11-10,SQ4,web search (extended),"conformal prediction ""re-identification"" OR ""multi-camera tracking"" OR ""data association"" coverage guarantee candidate pruning conformal risk control tracking",no direct precedent; MOT-CUP and PAC-MOT nearest,C2 precedent
+2026-11-10,SQ4,arXiv,https://arxiv.org/abs/2204.07482,abstract read (PAC MOT),C2 precedent
+2026-11-10,SQ4,web search (standard),"""Information-Directed Conformal Retrieval""",IDCR = UAI 2026 (PMLR 337); conformal retrieval line (CONFLARE; Conformal Ranked Retrieval; Intrator et al.),C2 precedent
+2026-11-10,SQ4,arXiv,https://arxiv.org/abs/2608.10553,abstract: time-series conformal; not tracking,Gemini check
+2026-11-10,SQ4,web search (extended),"camera network topology ""change detection"" OR ""change point"" OR ""non-stationary"" OR ""concept drift"" transition time distribution update multi-camera tracking re-identification topology changes over time",no explicit change-point method; incremental-update work found,C3 precedent
+2026-11-10,SQ4,web search (extended),"""survival analysis"" OR ""censored"" OR ""hazard"" inter-camera transition time non-overlapping cameras re-identification tracking reappearance time model",no direct precedent,D4 precedent
+2026-11-10,SQ5,arXiv,https://arxiv.org/abs/1812.03282,abstract: st-ReID uses Histogram-Parzen + Logistic Smoothing; label use not stated,bibliography
+2026-11-10,SQ5,arXiv,https://arxiv.org/abs/2105.01213,abstract: Hsu et al. TIP 2021; TCLM 'automatically constructed'; GT use not stated,bibliography
+2026-11-10,SQ5,Semantic Scholar API,"paper/search (TRACTA; Chen et al. adaptive learning; Gilbert & Bowden)",HTTP 429 on all three,unverified

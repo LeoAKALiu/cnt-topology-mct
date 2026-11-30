@@ -1,0 +1,25 @@
+{
+  "version": "site_dataset_v1_roster_v3",
+  "generated_at": "2026-11-28 04:45:14",
+  "n_sites": 3,
+  "n_windows": 3,
+  "n_active_camera_window_streams": 25,
+  "n_active_video_files": 46,
+  "n_excluded_camera_records": 22,
+  "suhexi_tower_disposition": "all_7_excluded_after_30min_scan_max_0.10_person_per_min",
+  "suhexi_wall_excluded": [
+    "L32858634"
+  ],
+  "xian_windows_integrated": [
+    "xian_20231218"
+  ],
+  "xian_disposition": "plan_b_single_window_high_workface_specificity_control",
+  "jinan_ch_cameras_retained": 10,
+  "jinan_ch_indoor_excluded": [
+    "ch26",
+    "ch27"
+  ],
+  "adjacency_method": "human_visual_worker_matching_induced_empirical_transition_graph",
+  "ethics_consent_status": "confirmed_by_author_20261127",
+  "tower_contact_sheet": "D:\\cnt-exp\\reports\\construction_videos\\contact_sheets\\v1_suhexi_tower7_2023-12-16.jpg"
+}

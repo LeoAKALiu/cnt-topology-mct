@@ -1,0 +1,145 @@
+metric,camera_set,comparison,observed,lo,hi,interval,scenes_pos,scenes_neg,robust,noninf,borderline,note
+handoff_f1,cams16,em_full-a01_full,0.1610759345404027,0.1385463876013643,0.1914554922686604,bca,1,0,higher,,False,
+idf1_fixed,cams16,em_full-a01_full,0.0515221275173024,0.0194681488487452,0.0745904636731285,bca,1,0,higher,holds,False,
+handoff_f1,cams16,em_full-oracle_bonus_full,-0.0478695853275684,-0.0661123234413176,-0.0218330101853162,bca,0,1,lower,,False,
+idf1_fixed,cams16,em_full-oracle_bonus_full,-0.0110420339612137,-0.0296578711992161,0.0068613424459191,bca,0,1,undistinguished,,False,"scenes agree, interval contains 0"
+handoff_f1,cams16,em_full-cho_bonus_full,0.0408101878067085,0.0160290540110499,0.0637043796152836,bca,1,0,higher,,False,
+idf1_fixed,cams16,em_full-cho_bonus_full,0.007337790208719,-0.004355089842945,0.0224246531112838,bca,1,0,undistinguished,holds,False,"scenes agree, interval contains 0"
+handoff_f1,cams16,em_full-lin_all_bonus_full,0.1417894856034209,0.1182033716333338,0.1576675140221226,bca,1,0,higher,,False,
+idf1_fixed,cams16,em_full-lin_all_bonus_full,0.0363339917019048,0.0013583521974967,0.0757515314041434,bca,1,0,higher,holds,True,
+handoff_f1,cams16,em_full-lin_gt_bonus_full,0.0967046751498791,0.0732366158426592,0.1253844463853446,bca,1,0,higher,,False,
+idf1_fixed,cams16,em_full-lin_gt_bonus_full,0.047479125886846,0.0357530153958456,0.0604577094903298,bca,1,0,higher,holds,False,
+handoff_f1,cams16,oracle_bonus_full-oracle_gate_full,-0.0086692000568409,-0.0454536720027498,0.0187543160848735,bca,0,1,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams16,oracle_bonus_full-oracle_gate_full,0.0283879101731936,-0.0091676520455046,0.0668510366594686,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+handoff_f1,cams16,em_full-em_gate_full,0.0172443605134264,-0.0090505054561825,0.039627667120965,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams16,em_full-em_gate_full,0.0691522657747024,0.0346671839468541,0.1020056491881721,bca,1,0,higher,,False,
+handoff_f1,cams16,oracle_bonus_full-a01_full,0.2089455198679711,0.1758654204090723,0.2271788347917183,bca,1,0,higher,,False,
+idf1_fixed,cams16,oracle_bonus_full-a01_full,0.0625641614785161,0.0463400175779962,0.0776120411203361,bca,1,0,higher,,False,
+handoff_f1,cams16,oracle_bonus_full-oracle_gatea_full,-0.0536613940966789,-0.0880719213681143,-0.0296976130981728,bca,0,1,lower,,False,
+idf1_fixed,cams16,oracle_bonus_full-oracle_gatea_full,0.0146932547415057,-0.0250715424087416,0.0501679826543284,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+handoff_f1,cams16,em_full-em_gatea_full,-0.013676043641814,-0.0501269992595071,0.0171465180640869,bca,0,1,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams16,em_full-em_gatea_full,0.0409219516577779,-0.0090923099050038,0.0879032960832047,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+handoff_f1,cams16,em_gatea_full-a01_full,0.1747519781822167,0.1414800573391654,0.2092669542834408,bca,1,0,higher,,False,
+idf1_fixed,cams16,em_gatea_full-a01_full,0.0106001758595244,-0.0250983265048512,0.0539088266744098,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+handoff_f1,cams16,oracle_gatea_full-a01_full,0.2626069139646501,0.2378522365871127,0.2836617189651927,bca,1,0,higher,,False,
+idf1_fixed,cams16,oracle_gatea_full-a01_full,0.0478709067370104,0.0116554490089633,0.0890919906743626,bca,1,0,higher,,False,
+handoff_f1,cams16,em_plain-a01_plain,0.0596486284642883,0.0258125016428613,0.0948377423547782,bca,1,0,higher,,False,
+idf1_fixed,cams16,em_plain-a01_plain,0.0268031124484683,0.0130954134069024,0.0516938862545065,bca,1,0,higher,holds,False,
+handoff_f1,cams16,em_plain-oracle_bonus_plain,-0.0556960903308336,-0.0827291904867441,-0.0306957264029021,bca,0,1,lower,,False,
+idf1_fixed,cams16,em_plain-oracle_bonus_plain,0.0012121640589674,-0.0159567412659274,0.018500660323898,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+handoff_f1,cams16,em_plain-cho_bonus_plain,0.0310414773229955,0.0060380617018703,0.0630091950408331,bca,1,0,higher,,False,
+idf1_fixed,cams16,em_plain-cho_bonus_plain,0.0299859636409696,0.016845377139967,0.0426743214987035,bca,1,0,higher,holds,False,
+handoff_f1,cams16,em_plain-lin_all_bonus_plain,0.0671617823322842,0.0324735863180825,0.1060797226925266,bca,1,0,higher,,False,
+idf1_fixed,cams16,em_plain-lin_all_bonus_plain,0.0240959951454523,0.008396316878487,0.040151631108828,bca,1,0,higher,holds,False,
+handoff_f1,cams16,em_plain-lin_gt_bonus_plain,0.0488485216097819,0.0199696365978209,0.0856842206332238,bca,1,0,higher,,False,
+idf1_fixed,cams16,em_plain-lin_gt_bonus_plain,0.02542156945052,0.0141129261343168,0.0383091682548356,bca,1,0,higher,holds,False,
+handoff_f1,cams16,oracle_bonus_plain-oracle_gate_plain,-0.0831655137836719,-0.1180859894764721,-0.0490823878942976,bca,0,1,lower,,False,
+idf1_fixed,cams16,oracle_bonus_plain-oracle_gate_plain,0.0628616792669868,0.0436291014374673,0.0820629109362406,bca,1,0,higher,,False,
+handoff_f1,cams16,em_plain-em_gate_plain,-0.0177131772813066,-0.0436307984509367,0.0116965611323464,bca,0,1,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams16,em_plain-em_gate_plain,0.0519197998088227,0.0218280717182557,0.0781167651313777,bca,1,0,higher,,False,
+handoff_f1,cams16,oracle_bonus_plain-a01_plain,0.1153447187951219,0.0791345990062771,0.1641181734746436,bca,1,0,higher,,False,
+idf1_fixed,cams16,oracle_bonus_plain-a01_plain,0.0255909483895008,0.0027010836688577,0.0452359815935551,bca,1,0,higher,,False,
+handoff_f1,cams16,oracle_bonus_plain-oracle_gatea_plain,-0.1047639723039021,-0.1418056551732092,-0.0694666456096161,bca,0,1,lower,,False,
+idf1_fixed,cams16,oracle_bonus_plain-oracle_gatea_plain,0.0583532537694178,0.046697105077691,0.0765603047483106,bca,1,0,higher,,False,
+handoff_f1,cams16,em_plain-em_gatea_plain,-0.0539493362575838,-0.0687734426815651,-0.0425301842407373,bca,0,1,lower,,False,
+idf1_fixed,cams16,em_plain-em_gatea_plain,0.0257411801440752,-0.0033361005341591,0.0483422356139849,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+handoff_f1,cams16,em_gatea_plain-a01_plain,0.1135979647218721,0.0820649143802758,0.1450793145002798,bca,1,0,higher,,False,
+idf1_fixed,cams16,em_gatea_plain-a01_plain,0.0010619323043931,-0.0298432022997523,0.0314396718453492,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+handoff_f1,cams16,oracle_gatea_plain-a01_plain,0.220108691099024,0.1794630166654308,0.2565778968156912,bca,1,0,higher,,False,
+idf1_fixed,cams16,oracle_gatea_plain-a01_plain,-0.0327623053799169,-0.0671806831569138,-0.0056867934337149,bca,0,1,lower,,False,
+handoff_f1,cams16,em_plain-cho,-0.1271324139623159,-0.1626226587157495,-0.0969882856994209,bca,0,1,lower,,False,
+idf1_fixed,cams16,em_plain-cho,0.081677470097253,0.0672420767708072,0.1020959215614645,bca,1,0,higher,,False,
+handoff_f1,cams16,em_plain-lin_all,0.1327767228702368,0.088619779183066,0.1706311711809919,bca,1,0,higher,,False,
+idf1_fixed,cams16,em_plain-lin_all,0.0921981114984734,0.0786257647253982,0.1117862347026392,bca,1,0,higher,,False,
+handoff_f1,cams16,em_plain-lin_gt,0.0781419567004658,0.0596278754758242,0.1028068585773328,bca,1,0,higher,,False,
+idf1_fixed,cams16,em_plain-lin_gt,0.0954472414062281,0.0731260938034996,0.1246610530050952,bca,1,0,higher,,False,
+handoff_f1,cams16,cho_bonus_plain-cho,-0.1581738912853114,-0.1963933749634724,-0.1290617859141442,bca,0,1,lower,,False,
+idf1_fixed,cams16,cho_bonus_plain-cho,0.0516915064562833,0.0407015202001389,0.0625119208735656,bca,1,0,higher,,False,
+handoff_f1,cams16,lin_all_bonus_plain-lin_all,0.0656149405379526,0.021590323540416,0.1014836455282175,bca,1,0,higher,,False,
+idf1_fixed,cams16,lin_all_bonus_plain-lin_all,0.068102116353021,0.0554090087050704,0.0830979621681113,bca,1,0,higher,,False,
+handoff_f1,cams16,lin_gt_bonus_plain-lin_gt,0.0292934350906839,-0.0091647560155388,0.063453873176013,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams16,lin_gt_bonus_plain-lin_gt,0.0700256719557081,0.0455173073111236,0.0989960209123291,bca,1,0,higher,,False,
+handoff_f1,cams16,a01_full-a00,0.3372972546985028,0.3076508987296918,0.3585208322473407,bca,1,0,higher,,False,
+idf1_fixed,cams16,a01_full-a00,0.1295748883203648,0.1115546547201612,0.1511516600976376,bca,1,0,higher,,False,
+handoff_f1,cams16,oracle_gate_full-a01_full,0.217614719924812,0.1972936873843462,0.2384665550866996,bca,1,0,higher,,False,
+idf1_fixed,cams16,oracle_gate_full-a01_full,0.0341762513053225,-0.0026546454551151,0.0745050903973931,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+handoff_f1,cams16,em_full-chow_bonus_full,0.0272047723839274,0.0059780109548224,0.054660233786966,bca,1,0,higher,,False,
+idf1_fixed,cams16,em_full-chow_bonus_full,-0.0107268418486753,-0.0311174762249666,0.0114274929857164,bca,0,1,undistinguished,undecided,False,"scenes agree, interval contains 0"
+handoff_f1,cams16,em_plain-chow_bonus_plain,0.0136247498845621,-0.0178415622809084,0.0515967299900418,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams16,em_plain-chow_bonus_plain,0.0073201158846514,-0.0033510029182854,0.0237271355042143,bca,1,0,undistinguished,holds,False,"scenes agree, interval contains 0"
+handoff_f1,cams16,em_plain-chow,-0.1642083758937692,-0.2002770831203539,-0.1284525653112586,bca,0,1,lower,,False,
+idf1_fixed,cams16,em_plain-chow,0.0690152897631788,0.0478830438610236,0.0991910116913532,bca,1,0,higher,,False,
+handoff_f1,cams16,chow_bonus_plain-chow,-0.1778331257783314,-0.2043997941990869,-0.1510011929411596,bca,0,1,lower,,False,
+idf1_fixed,cams16,chow_bonus_plain-chow,0.0616951738785273,0.0343813142646613,0.0813613476571343,basic (bca unreliable),1,0,higher,,False,
+handoff_f1,cams11,em_full-a01_full,0.2229819279561357,0.1799840102686327,0.2667348549407446,bca,1,0,higher,,False,
+idf1_fixed,cams11,em_full-a01_full,0.0091356811189097,-0.0325465919484281,0.0368594755495478,bca,1,0,undistinguished,undecided,False,"scenes agree, interval contains 0"
+handoff_f1,cams11,em_full-oracle_bonus_full,-0.2498957614792071,-0.3091914192687531,-0.1962555228875887,bca,0,1,lower,,False,
+idf1_fixed,cams11,em_full-oracle_bonus_full,-0.0751076367024518,-0.092597305537124,-0.0521336416538939,bca,0,1,lower,,False,
+handoff_f1,cams11,em_full-cho_bonus_full,0.017319697102142,-0.0459715053016869,0.0681255350981488,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams11,em_full-cho_bonus_full,-0.013589613634153,-0.0689708695797664,0.026976286662053,bca,0,1,undistinguished,undecided,False,"scenes agree, interval contains 0"
+handoff_f1,cams11,em_full-lin_all_bonus_full,0.1027322338215653,0.0704562347092957,0.1463137628460782,bca,1,0,higher,,False,
+idf1_fixed,cams11,em_full-lin_all_bonus_full,-0.0272329816262485,-0.0671449461451332,0.0095809956126819,bca,0,1,undistinguished,undecided,False,"scenes agree, interval contains 0"
+handoff_f1,cams11,em_full-lin_gt_bonus_full,0.0306672894728024,-0.01240556498243,0.0745808705660037,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams11,em_full-lin_gt_bonus_full,-0.025305503934307,-0.0859511424826662,0.0170241206054013,bca,0,1,undistinguished,undecided,False,"scenes agree, interval contains 0"
+handoff_f1,cams11,oracle_bonus_full-oracle_gate_full,0.0670490656464951,0.0434875369149784,0.1180037820295114,bca,1,0,higher,,False,
+idf1_fixed,cams11,oracle_bonus_full-oracle_gate_full,0.0223182974714973,0.0033944133540819,0.0430480959027424,bca,1,0,higher,,False,
+handoff_f1,cams11,em_full-em_gate_full,0.0190560140420355,-0.0083613221907681,0.0431797094067857,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams11,em_full-em_gate_full,0.0418951226879226,0.0175379416832565,0.0660267549706939,bca,1,0,higher,,False,
+handoff_f1,cams11,oracle_bonus_full-a01_full,0.4728776894353428,0.4095967278077156,0.527364301754798,bca,1,0,higher,,False,
+idf1_fixed,cams11,oracle_bonus_full-a01_full,0.0842433178213615,0.05034641869308,0.1179602043942491,bca,1,0,higher,,False,
+handoff_f1,cams11,oracle_bonus_full-oracle_gatea_full,0.0059978153500561,-0.0337758085170459,0.0673060493767887,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams11,oracle_bonus_full-oracle_gatea_full,-0.0130955854873472,-0.0369230937971865,0.0077912913319964,bca,0,1,undistinguished,,False,"scenes agree, interval contains 0"
+handoff_f1,cams11,em_full-em_gatea_full,0.0349094757388676,0.0080160362894282,0.0554330031148598,bca,1,0,higher,,False,
+idf1_fixed,cams11,em_full-em_gatea_full,0.0048455714088249,-0.0150025285745805,0.0336388626182146,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+handoff_f1,cams11,em_gatea_full-a01_full,0.1880724522172681,0.1514641981378537,0.2497924144907514,bca,1,0,higher,,False,
+idf1_fixed,cams11,em_gatea_full-a01_full,0.0042901097100848,-0.0189418506357953,0.0335335387755239,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+handoff_f1,cams11,oracle_gatea_full-a01_full,0.4668798740852867,0.4230772470646899,0.5209211787040784,bca,1,0,higher,,False,
+idf1_fixed,cams11,oracle_gatea_full-a01_full,0.0973389033087087,0.0669943509403085,0.1262340510680779,bca,1,0,higher,,False,
+handoff_f1,cams11,em_plain-a01_plain,0.093218897834111,0.0616610939711873,0.1258718576686736,bca,1,0,higher,,False,
+idf1_fixed,cams11,em_plain-a01_plain,0.0041006895916204,-0.022644173959024,0.0248036264058885,bca,1,0,undistinguished,undecided,False,"scenes agree, interval contains 0"
+handoff_f1,cams11,em_plain-oracle_bonus_plain,-0.2455779967967882,-0.2844961459027419,-0.20841133373433,bca,0,1,lower,,False,
+idf1_fixed,cams11,em_plain-oracle_bonus_plain,-0.0405282261573824,-0.070526914365904,-0.0171742601209773,bca,0,1,lower,,False,
+handoff_f1,cams11,em_plain-cho_bonus_plain,-0.0391963552382352,-0.0995615205168087,0.012058628637256,bca,0,1,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams11,em_plain-cho_bonus_plain,-0.0096373884597072,-0.0271911576125007,0.0012760962618607,bca,0,1,undistinguished,undecided,True,"scenes agree, interval contains 0"
+handoff_f1,cams11,em_plain-lin_all_bonus_plain,0.0345287126048894,-0.0099343086060546,0.0723671181045025,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams11,em_plain-lin_all_bonus_plain,-0.0014513676644499,-0.033716818482929,0.0245640865396502,bca,0,1,undistinguished,undecided,False,"scenes agree, interval contains 0"
+handoff_f1,cams11,em_plain-lin_gt_bonus_plain,0.0240962567555582,-0.0300627667615328,0.0594729798843858,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams11,em_plain-lin_gt_bonus_plain,0.0013822549185237,-0.022881699100369,0.0256341171551844,bca,1,0,undistinguished,undecided,False,"scenes agree, interval contains 0"
+handoff_f1,cams11,oracle_bonus_plain-oracle_gate_plain,0.0001733172340878,-0.0611753199162183,0.0474129753833368,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams11,oracle_bonus_plain-oracle_gate_plain,0.0452688485816528,0.0259001506538013,0.0753518341762442,bca,1,0,higher,,False,
+handoff_f1,cams11,em_plain-em_gate_plain,-0.0576951823559963,-0.1075972211799511,0.0067553627582527,bca,0,1,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams11,em_plain-em_gate_plain,0.0436459789180527,0.0167352838880525,0.0748077803363731,bca,1,0,higher,,False,
+handoff_f1,cams11,oracle_bonus_plain-a01_plain,0.3387968946308992,0.2980474593135939,0.3801008855812616,bca,1,0,higher,,False,
+idf1_fixed,cams11,oracle_bonus_plain-a01_plain,0.0446289157490029,0.0273154860309412,0.0751374863150214,bca,1,0,higher,,False,
+handoff_f1,cams11,oracle_bonus_plain-oracle_gatea_plain,-0.034033624137939,-0.097133258168738,0.0295054484027695,bca,0,1,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams11,oracle_bonus_plain-oracle_gatea_plain,0.0454608284314478,0.0234620907253668,0.0826073527773478,bca,1,0,higher,,False,
+handoff_f1,cams11,em_plain-em_gatea_plain,-0.0449200442728998,-0.0791542210850673,-0.0049753388611472,bca,0,1,lower,,False,
+idf1_fixed,cams11,em_plain-em_gatea_plain,0.0289863975877091,-0.0027545935944093,0.0561823524680775,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+handoff_f1,cams11,em_gatea_plain-a01_plain,0.1381389421070108,0.0984935621562572,0.1740844190614262,bca,1,0,higher,,False,
+idf1_fixed,cams11,em_gatea_plain-a01_plain,-0.0248857079960886,-0.0573318359260528,0.001455090745335,bca,0,1,undistinguished,,True,"scenes agree, interval contains 0"
+handoff_f1,cams11,oracle_gatea_plain-a01_plain,0.3728305187688383,0.3019168494025199,0.4363122262093687,bca,1,0,higher,,False,
+idf1_fixed,cams11,oracle_gatea_plain-a01_plain,-0.0008319126824448,-0.0409312429560355,0.0373581778753795,bca,0,1,undistinguished,,False,"scenes agree, interval contains 0"
+handoff_f1,cams11,em_plain-cho,-0.0725623582766439,-0.1401352018575205,0.0100476964326058,bca,0,1,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams11,em_plain-cho,0.0537492384799291,0.0227207921437615,0.0779756163102977,bca,1,0,higher,,False,
+handoff_f1,cams11,em_plain-lin_all,0.1488539190776712,0.1088946270495462,0.1953975121575313,bca,1,0,higher,,False,
+idf1_fixed,cams11,em_plain-lin_all,0.0585052192921831,0.0308817522877028,0.089833968800136,bca,1,0,higher,,False,
+handoff_f1,cams11,em_plain-lin_gt,0.0689342403628118,-0.0123063568273239,0.1405823430430567,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams11,em_plain-lin_gt,0.062838844434888,0.0207001073837948,0.0935724368685669,bca,1,0,higher,,False,
+handoff_f1,cams11,cho_bonus_plain-cho,-0.0333660030384087,-0.0957037443839265,0.0304444688963575,bca,0,1,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams11,cho_bonus_plain-cho,0.0633866269396364,0.0378751193399954,0.0846537036267249,bca,1,0,higher,,False,
+handoff_f1,cams11,lin_all_bonus_plain-lin_all,0.1143252064727817,0.0681973465499818,0.1625669576724411,bca,1,0,higher,,False,
+idf1_fixed,cams11,lin_all_bonus_plain-lin_all,0.059956586956633,0.033665190142117,0.0929164551953632,bca,1,0,higher,,False,
+handoff_f1,cams11,lin_gt_bonus_plain-lin_gt,0.0448379836072535,-0.0208272098588243,0.0925350947124755,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams11,lin_gt_bonus_plain-lin_gt,0.0614565895163643,0.0255086016706469,0.0944737108404652,bca,1,0,higher,,False,
+handoff_f1,cams11,a01_full-a00,0.2272477810790863,0.1945315838836486,0.254964588203773,basic (bca unreliable),1,0,higher,,False,
+idf1_fixed,cams11,a01_full-a00,0.1015266237655695,0.0878028326217389,0.1183955194801986,bca,1,0,higher,,False,
+handoff_f1,cams11,oracle_gate_full-a01_full,0.4058286237888477,0.3518294478982443,0.4712449805467484,bca,1,0,higher,,False,
+idf1_fixed,cams11,oracle_gate_full-a01_full,0.0619250203498641,0.0286300331950986,0.0882780610704303,bca,1,0,higher,,False,
+handoff_f1,cams11,em_full-chow_bonus_full,0.0028570591878815,-0.0710506848017257,0.0641642291921746,bca,1,0,undistinguished,,False,"scenes agree, interval contains 0"
+idf1_fixed,cams11,em_full-chow_bonus_full,-0.0071621282630175,-0.0762137389454131,0.044422857338102,bca,0,1,undistinguished,undecided,False,"scenes agree, interval contains 0"
+handoff_f1,cams11,em_plain-chow_bonus_plain,0.0390110645015819,0.0001762234082072,0.0744417207100406,bca,1,0,higher,,True,
+idf1_fixed,cams11,em_plain-chow_bonus_plain,0.0036066614448148,-0.0219749129184,0.0228932411810953,bca,1,0,undistinguished,undecided,False,"scenes agree, interval contains 0"
+handoff_f1,cams11,em_plain-chow,-0.1344451759198303,-0.2162932936225947,-0.0574107015172202,bca,0,1,lower,,False,
+idf1_fixed,cams11,em_plain-chow,0.0491084455775522,0.0199329296268151,0.0708198159516826,bca,1,0,higher,,False,
+handoff_f1,cams11,chow_bonus_plain-chow,-0.1734562404214122,-0.2360625721912632,-0.1122818570469637,bca,0,1,lower,,False,
+idf1_fixed,cams11,chow_bonus_plain-chow,0.0455017841327374,0.0140481264031817,0.0671038219261622,bca,1,0,higher,,False,

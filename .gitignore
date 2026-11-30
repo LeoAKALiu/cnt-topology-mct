@@ -1,0 +1,31 @@
+# Media, raw datasets, embeddings, and binary checkpoints
+data/
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.avi
+*.mov
+*.npy
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.tar
+*.zip
+*.log
+__pycache__/
+_cache/
+
+# Compiled LaTeX intermediates & human-containing frame montages
+paper/latex/*.pdf
+paper/latex/*.aux
+paper/latex/*.bbl
+paper/latex/*.blg
+paper/latex/*.out
+paper/figures/fig_frames*
+paper/figures/fig_site_workers*
+paper/latex/figures/fig_frames*
+paper/latex/figures/fig_site_workers*
+paper/*.docx
+paper/*.pdf

@@ -1,0 +1,1153 @@
+\documentclass[final,5p,times,onecolumn,numbers,sort&compress]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{adjustbox}
+\usepackage{placeins}
+\usepackage{chngcntr}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Bo Liu, Yujie Lu}}
+\newcommand{\authortoconfirm}[1]{\textcolor{red}{\textbf{#1}}}
+\pdfstringdefDisableCommands{\def\authortoconfirm#1{#1}}
+\journal{Automation in Construction (Supplementary Material)}
+\renewcommand{\thesection}{S\arabic{section}}
+\counterwithin{table}{section}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+
+\begin{document}
+\begin{frontmatter}
+\title{Supplementary Material (S1--S8) for: Full-Candidate Additive Priors or Tuned Window Gating? A Controlled Comparison of Camera-Network Topology Priors for Cross-Camera Worker Tracklet Association}
+\author[inst1,inst2]{Bo Liu}
+\author[inst2,inst3]{Yujie Lu\corref{cor1}}
+\cortext[cor1]{Corresponding author.}
+\ead{lu6@tongji.edu.cn}
+\affiliation[inst1]{organization={School of Management Engineering, Shandong Jianzhu University}, city={Jinan}, postcode={250101}, country={China}}
+\affiliation[inst2]{organization={College of Civil Engineering, Tongji University}, city={Shanghai}, postcode={200092}, country={China}}
+\affiliation[inst3]{organization={Shanghai Research Institute for Intelligent Autonomous Systems, Tongji University}, city={Shanghai}, postcode={201210}, country={China}}
+\end{frontmatter}
+
+This Supplementary Material companion provides complete archival tables, sensitivity checks, post-hoc compilations, multiplicity controls, and construction-site records under strict evidence-tier isolation (\texttt{Section 4.3}, \texttt{Table 3}: \texttt{C}, \texttt{D}, \texttt{P}, \texttt{T}, \texttt{R}, \texttt{L}). None of these supplementary tables overrides the confirmatory verdicts in \texttt{Section 5} (\texttt{Table 5}).
+
+\FloatBarrier
+
+\section{Literature Search Log, Search Bounds, and Classification Notes}
+
+\label{supp:S1}
+
+The literature synthesis in \texttt{Section 2} covers 54 non-retracted deep-read studies across five scholarly databases queried through \texttt{2026-11-28} (\texttt{ScienceDirect}, \texttt{ASCE Library}, \texttt{IEEE Xplore}, \texttt{ACM Digital Library}, and \texttt{SpringerLink / arXiv}), separating full-text reads from paywalled title/abstract-only AEC items (\texttt{Section 2.4} and \texttt{Table 1}, Panel \texttt{(a)} reproduced verbatim below for archival completeness).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Database search and archival verification log}
+\label{tab:suppS11}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{llllll}
+\toprule
+Database / Platform & Search Date & Query Scope & Venue Targets & Key Hits Verified & Disposition in Revision \\
+\midrule
+ScienceDirect & 2026-11-28 & AEC worker/resource tracking \& cross-camera ReID (2018-2026) & Automation in Construction; Advanced Engineering Informatics; CVIU; Pattern Recognition Letters & Khan et al. 2026 (AiC 181 106610); Wang et al. 2025 (AiC 171 105984); Ahn et al. 2026 (AiC 181 106589); Liu et al. 2026 (AiC 192 107253); Kim \& Chi 2020 (AiC 112 103121); Jeon et al. 2024 (AEI 62 102898); Zhao et al. 2026 (AEI 73 104535); Kim Moon \& Cho 2026 (CVIU 268 104744) & Verified bibliographic metadata/DOIs; enforced title/abstract claim-scoping on paywalled AiC/AEI items (no prior hard-vs-soft comparison found in accessible text) \\
+ASCE Library & 2026-11-28 & AEC multi-camera worker localization \& identity tracking & JCEM; JCCE & Zhang \& Wu 2026 (JCEM 152(11) DOI 10.1061/JCEMD4.COENG-18863); Zhang Wang Yang Lei Zhang \& Liu 2021 (JCCE 35(6) 04021019 DOI 10.1061/(ASCE)CP.1943-5487.0000975); Konstantinou \& Brilakis 2018 (JCEM 144(7)) & Confirmed archival metadata/DOIs for JCEM/JCCE construction ReID and multimodal tracking studies \\
+IEEE Xplore & 2026-11-28 & Unsupervised/self-supervised multi-camera topology \& MTMC tracking & IEEE TIP; IEEE TNNLS; IEEE CVPR/WACVW; IEEE Access & Hsu et al. 2021 (IEEE TIP 30 5198-5210); Hsu et al. 2019 (CVPRW 416-424); Cheng et al. 2023 (IEEE TNNLS 34(8) 5099-5111 DOI 10.1109/TNNLS.2021.3125368); Dietlmeier et al. 2022 (WACVW 540-549); Mao et al. 2026 (IEEE TIP 35 6123-6138) & Resolved IEEE TNNLS [29] DOI \& pp.; clarified Hsu 2019 CVPRW / 2020 ACM MM / 2021 TIP lineage; logged Mao et al. 2026 language-supervised MTMC as non-overlapping supervision regime \\
+ACM Digital Library & 2026-11-28 & Unsupervised topology/spatio-temporal person \& vehicle ReID/MTMC & ACM Multimedia; ACM DL & Jiang et al. 2018 (ACM MM 1457-1465 DOI 10.1145/3240508.3240663 6 authors incl. Wu W.); Hsu et al. 2020 (ACM MM DOI 10.1145/3394171.3413863); Wu et al. 2021 MGH; Zhang et al. 2023 ACM MM & Corrected Jiang2018ACMMM 6th author Wu W. and pp. 1457-1465 in lit notes and removed unsupported DukeMTMC note; verified Hsu 2020 DOI \\
+SpringerLink / arXiv & 2026-11-28 & Published versions of Lin 2024/2025 \& YuNet \& 2026 MTMMC benchmarks & CCIS; Machine Intelligence Research; ECCV/LNCS; IJCV; arXiv & Lin et al. 2025 (CCIS 2323 ICPAMI 2024 pp. 67-76 5 authors incl. Evans \& Zarbock DOI 10.1007/978-981-96-3349-4\_9); Wu Peng \& Yu 2023 (MIR 20(5) 656-665 YuNet DOI 10.1007/s11633-023-1423-y); Lin et al. EASE-MCVT (arXiv:2511.13904v1 Nov 2025 v2 May 2026); Wu et al. 2026 ReWorld-Track (arXiv:2609.36677) & Completed full 5-author list \& Springer CCIS 2323 metadata for [3]; added archival YuNet citation; corrected [30] arXiv v1/v2 date; documented ReWorld-Track (language-guided MTMMC) boundary in Sec. 2.4 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Method classification ledger (verbatim match to \texttt{Table 1}, Panel \texttt{(a)} of main manuscript)}
+\label{tab:suppS12}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Prior category and source & Entries & Hard gate / window & Soft mult. / Bayesian & Mixed & Learned fusion & Pure additive (no gate) & No prior & Unstated & Hard vs soft compared \\
+\midrule
+Topology / transit time: given or hand-set & 8 & 5 & 0 & 3 & 0 & 0 & 0 & 0 & 0 \\
+Topology / transit time: learned from labelled IDs & 10 & 3 & 3 & 3 & 1 & 0 & 0 & 0 & 1 \\
+Topology / transit time: learned without ID labels & 20 & 3 & 6 & 11 & 0 & 0 & 0 & 0 & 1 \\
+Calibrated geometry, overlap or fixed TTL only & 13 & 8 & 0 & 2 & 0 & 2 & 0 & 1 & 1 \\
+No spatio-temporal or geometric prior & 3 & 0 & 0 & 0 & 0 & 0 & 3 & 0 & 0 \\
+\textbf{Total (method read, non-retracted)} & \textbf{54} & \textbf{19} & \textbf{9} & \textbf{19} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{1} & \textbf{3} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\textit{Scope and search bounds:} \texttt{Table 1}, Panel \texttt{(a)} counts the \texttt{54} non-retracted studies examined at method-level depth from our curated corpus (\texttt{140} total bib keys incl. archival metadata updates). Coded hard-versus-soft comparison entries (\texttt{3} in Panel (a) alongside related partial studies in Panel (b)) include \cite{Hsu2021TCLM,Dietlmeier2022TemporalConstraints,Li2019DiDiSoftTime,Tang2019CityFlow}, and \cite{Lin2024SelfSupCLM}, none combining an unlabelled EM transition prior with soft additive cosine combination across overlapping and non-overlapping camera topologies under matched candidate rules.
+
+\FloatBarrier
+
+\section{Pre-Test Symmetric Topology Selection and Hyperparameter Grid Sensitivity (Evidence Tier P)}
+
+\label{supp:S2}
+
+\begin{quote}\small \textbf{Evidence level}: Tier P (tune-only pre-test / exploratory mechanisms on six MTMMC tune scenes with GT tracklets). Serves to characterize sensitivity; does not alter \texttt{Section 5} verdicts (\texttt{Tier C}).\end{quote}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Nested leave-one-scene-out IDF1 under symmetric topology selection (\texttt{m4-sym-v1}, six MTMMC tune scenes)}
+\label{tab:suppS21}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{lrrrrrrrrl}
+\toprule
+Cell & Candidate topologies in \texttt{V} (distinct edge sets) & \texttt{Add(V\_add)} & \texttt{Gate(V\_add)} & \texttt{Gate(V\_gate)} & \texttt{Add(V\_gate)} & Original gap, \texttt{Add(V\_add) - Gate(V\_add)} & Symmetric gap, \texttt{Add(V\_add) - Gate(V\_gate)} & Symmetric gap, gate \texttt{alpha} fixed & Reading (symmetric gap) \\
+\midrule
+cams11 full & 86 (83) & 0.6430 & 0.6457 & 0.6602 & 0.6590 & \ensuremath{-}0.0027 (3/0/3) & \ensuremath{-}0.0172 (2/0/4) & \ensuremath{-}0.0172 & not separated \\
+cams11 plain & 21 (21) & 0.6151 & 0.5925 & 0.6029 & 0.6202 & +0.0226 (6/0/0) & +0.0122 (5/0/1) & +0.0107 & additive larger \\
+cams16 full & 86 (83) & 0.5406 & 0.4890 & 0.5092 & 0.5308 & +0.0516 (6/0/0) & +0.0313 (6/0/0) & +0.0335 & additive larger \\
+cams16 plain & 21 (21) & 0.4691 & 0.4417 & 0.4342 & 0.4656 & +0.0274 (6/0/0) & +0.0349 (6/0/0) & +0.0341 & additive larger \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\textit{Note:} \texttt{V} comprises \texttt{86} candidate topology fitting recipes under \texttt{full} (\texttt{83} distinct edge sets) and \texttt{21} under \texttt{plain} (\texttt{21} distinct edge sets). \texttt{V\_add} is the topology maximizing tune IDF1 under additive scoring; \texttt{V\_gate} is the topology maximizing tune IDF1 under the tuned gate (\texttt{alpha} free). Triples \texttt{(a/b/c)} count positive / zero / negative held-out folds of 6. In the \texttt{alpha}-fixed column, \texttt{alpha} is held at its six-scene tuned value (\texttt{0.90} \texttt{full}, \texttt{0.95} \texttt{plain}) while reselecting only topology and threshold (not fully nested). Where \texttt{V\_gate} has non-zero E-step iterations (\texttt{cams16 full}, \texttt{2} iterations), \texttt{Add(V\_gate)} keeps \texttt{lambda} bound to the E-step setting and serves only as a descriptive lower bound.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Hyperparameter grid stability across tune scenes (additive vs gate usage, \texttt{IDF1})}
+\label{tab:suppS22}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{llllllll}
+\toprule
+Cell & Topology & Usage & Picked \texttt{(hp, min\_score)} & Tune mean gain over A01 (\texttt{pos/6}) & Grid min across \texttt{(W)} cells & Share of grid cells \texttt{> 0} (\texttt{> 0.010}) & Neighbouring-threshold step (\texttt{ms\_down} / \texttt{ms\_up}) \\
+\midrule
+cams11 full & em & add & \texttt{(0.20, 0.90)} & +0.0257 (5/6) & \ensuremath{-}0.2109 (100 cells) & 0.070 (0.100) & +0.0132 / \ensuremath{-}0.0131 \\
+cams11 full & em & gate & \texttt{(0.90, 0.75)} & +0.0220 (4/6) & \ensuremath{-}0.0869 (140 cells) & 0.079 (0.507) & +0.0134 / \ensuremath{-}0.0001 \\
+cams11 full & oracle & add & \texttt{(0.30, 0.90)} & +0.1034 (6/6) & \ensuremath{-}0.1966 (100 cells) & 0.130 (0.140) & +0.0733 / +0.0789 \\
+cams11 full & oracle & gate & \texttt{(0.95, 0.70)} & +0.1193 (6/6) & \ensuremath{-}0.0868 (140 cells) & 0.829 (0.836) & +0.1155 / +0.1098 \\
+cams11 plain & em & add & \texttt{(0.10, 0.85)} & +0.0026 (5/6) & \ensuremath{-}0.0794 (100 cells) & 0.020 (0.050) & \ensuremath{-}0.0054 / \ensuremath{-}0.0389 \\
+cams11 plain & em & gate & \texttt{(0.95, 0.75)} & \ensuremath{-}0.0211 (1/6) & \ensuremath{-}0.0691 (140 cells) & 0.000 (0.000) & \ensuremath{-}0.0260 / \ensuremath{-}0.0336 \\
+cams11 plain & oracle & add & \texttt{(0.30, 0.85)} & +0.0307 (6/6) & \ensuremath{-}0.0701 (100 cells) & 0.130 (0.150) & +0.0103 / +0.0165 \\
+cams11 plain & oracle & gate & \texttt{(0.95, 0.55)} & +0.0211 (5/6) & \ensuremath{-}0.0691 (140 cells) & 0.729 (0.771) & +0.0210 / +0.0210 \\
+cams16 full & em & add & \texttt{(0.10, 0.85)} & +0.0516 (6/6) & \ensuremath{-}0.1169 (100 cells) & 0.080 (0.090) & \ensuremath{-}0.0106 / \ensuremath{-}0.0106 \\
+cams16 full & em & gate & \texttt{(0.90, 0.75)} & \ensuremath{-}0.0078 (2/6) & \ensuremath{-}0.1263 (140 cells) & 0.000 (0.029) & \ensuremath{-}0.0097 / \ensuremath{-}0.0274 \\
+cams16 full & oracle & add & \texttt{(0.10, 0.85)} & +0.0654 (6/6) & \ensuremath{-}0.1138 (100 cells) & 0.160 (0.180) & +0.0159 / +0.0077 \\
+cams16 full & oracle & gate & \texttt{(0.80, 0.70)} & +0.0382 (5/6) & \ensuremath{-}0.1263 (140 cells) & 0.771 (0.786) & +0.0328 / +0.0212 \\
+cams16 plain & em & add & \texttt{(0.10, 0.85)} & +0.0213 (6/6) & \ensuremath{-}0.0747 (100 cells) & 0.070 (0.770) & +0.0084 / \ensuremath{-}0.0261 \\
+cams16 plain & em & gate & \texttt{(0.95, 0.75)} & \ensuremath{-}0.0061 (3/6) & \ensuremath{-}0.0763 (140 cells) & 0.000 (0.029) & \ensuremath{-}0.0139 / \ensuremath{-}0.0184 \\
+cams16 plain & oracle & add & \texttt{(0.20, 0.85)} & +0.0222 (6/6) & \ensuremath{-}0.0749 (100 cells) & 0.730 (0.920) & +0.0152 / \ensuremath{-}0.0082 \\
+cams16 plain & oracle & gate & \texttt{(0.95, 0.65)} & \ensuremath{-}0.0243 (0/6) & \ensuremath{-}0.0763 (140 cells) & 0.000 (0.000) & \ensuremath{-}0.0249 / \ensuremath{-}0.0250 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\FloatBarrier
+
+\section{Full Predicted Tracklet Front-End Tables (\texttt{YOLO11l + ByteTrack}; Tier T)}
+
+\label{supp:S3}
+
+\begin{quote}\small \textbf{Evidence level}: Tier T (post-hoc predicted tracklet evaluation on the six labelled MTMMC tune scenes and dev \texttt{s01}). An untuned \texttt{YOLO11l} detector and untuned \texttt{ByteTrack} tracker replace the GT tracklet front end under three value rules: \texttt{F} (frozen GT-tuned values), \texttt{R1} (nested LOSO threshold reselection), and \texttt{R2} (nested LOSO joint threshold and prior-weight reselection). Differences under \texttt{full} carry duplicate GT credit upper bounds of \texttt{0.010-0.031} across scenes and camera sets; most \texttt{full}-protocol links are within-camera links, so \texttt{full} differences are not read as cross-camera results.\end{quote}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Predicted tracklet quality across six tune scenes and dev \texttt{s01}}
+\label{tab:suppS31}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{llllllll}
+\toprule
+Camera set & Split & Box recall (\texttt{IoU >= 0.5}) & Box precision (\texttt{IoU >= 0.5}) & Tracklets per (camera, worker), GT & Tracklets per (camera, worker), predicted & Mean tracklet purity & Upper bound on duplicate GT credit (\texttt{IDF1}) \\
+\midrule
+cams11 & Tune (6 scenes, range; purity: mean) & 0.693--0.774 & 0.716--0.822 & 1.64--1.75 & 2.45--4.27 & 0.620 & 0.010--0.026 \\
+cams11 & Dev \texttt{s01} & 0.701 & 0.692 & 1.65 & 2.66 & 0.566 & 0.014 \\
+cams16 & Tune (6 scenes, range; purity: mean) & 0.693--0.764 & 0.770--0.824 & 1.69--1.87 & 2.60--4.39 & 0.664 & 0.011--0.031 \\
+cams16 & Dev \texttt{s01} & 0.737 & 0.757 & 1.74 & 2.74 & 0.625 & 0.017 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Key rows on GT vs predicted tracklet front end (six-scene tune means; predicted dev \texttt{s01} in parentheses)}
+\label{tab:suppS32}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{lllllll}
+\toprule
+Cell & Rule (predicted front end) & A01, GT / predicted & Learned + additive, GT / predicted & Learned + tuned gate, GT / predicted & Oracle + additive, GT / predicted & Oracle + tuned gate, GT / predicted \\
+\midrule
+cams11 full & F & 0.6382 / 0.3391 (0.316) & 0.6640 / 0.3244 (0.308) & 0.6602 / 0.3144 (0.287) & 0.7416 / 0.3439 (0.323) & 0.7575 / 0.3404 (0.308) \\
+cams11 full & R1 & 0.6382 / 0.3424 (0.312) & 0.6640 / 0.3415 (0.333) & 0.6602 / 0.3144 (0.287) & 0.7416 / 0.3465 (0.343) & 0.7575 / 0.3377 (0.308) \\
+cams11 full & R2 & 0.6382 / --- & 0.6640 / 0.3474 (0.331) & 0.6602 / 0.3156 (0.292) & 0.7416 / 0.3613 (0.342) & 0.7575 / 0.3343 (0.307) \\
+cams11 plain & F & 0.6204 / 0.2422 (0.249) & 0.6229 / 0.2361 (0.235) & 0.5993 / 0.2162 (0.206) & 0.6510 / 0.2369 (0.239) & 0.6415 / 0.2205 (0.219) \\
+cams11 plain & R1 & 0.6204 / 0.2422 (0.249) & 0.6229 / 0.2428 (0.246) & 0.5993 / 0.2162 (0.206) & 0.6510 / 0.2398 (0.237) & 0.6415 / 0.2230 (0.224) \\
+cams11 plain & R2 & 0.6204 / --- & 0.6229 / 0.2422 (0.249) & 0.5993 / 0.2147 (0.204) & 0.6510 / 0.2465 (0.247) & 0.6415 / 0.2209 (0.224) \\
+cams16 full & F & 0.4979 / 0.2746 (0.285) & 0.5495 / 0.2907 (0.305) & 0.4901 / 0.2413 (0.246) & 0.5633 / 0.3001 (0.312) & 0.5360 / 0.2572 (0.251) \\
+cams16 full & R1 & 0.4979 / 0.2908 (0.293) & 0.5495 / 0.3007 (0.303) & 0.4901 / 0.2424 (0.243) & 0.5633 / 0.3134 (0.316) & 0.5360 / 0.2532 (0.251) \\
+cams16 full & R2 & 0.4979 / --- & 0.5495 / 0.2969 (0.303) & 0.4901 / 0.2441 (0.250) & 0.5633 / 0.3134 (0.316) & 0.5360 / 0.2597 (0.263) \\
+cams16 plain & F & 0.4478 / 0.2151 (0.225) & 0.4691 / 0.2068 (0.221) & 0.4417 / 0.1818 (0.187) & 0.4700 / 0.2127 (0.225) & 0.4234 / 0.1827 (0.193) \\
+cams16 plain & R1 & 0.4478 / 0.2151 (0.225) & 0.4691 / 0.2142 (0.226) & 0.4417 / 0.1788 (0.192) & 0.4700 / 0.2127 (0.225) & 0.4234 / 0.1841 (0.195) \\
+cams16 plain & R2 & 0.4478 / --- & 0.4691 / 0.2153 (0.230) & 0.4417 / 0.1822 (0.188) & 0.4700 / 0.2202 (0.225) & 0.4234 / 0.1833 (0.195) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\textit{Note:} GT columns always use frozen rule \texttt{F} and are repeated for reference. \texttt{A01} has no prior weight, so \texttt{R2} does not apply (\texttt{-}); contrasts against \texttt{A01} under \texttt{R2} use \texttt{A01} at \texttt{R1}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Follow-up decomposition runs on predicted tracklets (\texttt{m4-predx-v1} and \texttt{m4-predz-v1}; each swap alters multiple factors simultaneously)}
+\label{tab:suppS33}
+\begin{tabular}{p{0.31\columnwidth}p{0.57\columnwidth}}
+\toprule
+Study & Descriptive result (\texttt{F}, tune scenes only; no single factor is causally isolated) \\
+\midrule
+Topology history from GT tracklets vs from predicted tracklets (both evaluated on predicted tracklets) & With duplicate GT credit removed, zero primary contrasts changed category. Under GT-tracklet history, learned + additive had lower tune IDF1 than under predicted-tracklet history in all four cells (cams11 full: \ensuremath{-}0.0266 (smaller); cams11 plain: \ensuremath{-}0.0067 (smaller, below 0.010); cams16 full: \ensuremath{-}0.0120 (smaller); cams16 plain: \ensuremath{-}0.0030 (smaller, below 0.010)). Because swapping history alters zones, topology data, self-transitions, fitting options, and identity mapping together, this is not read as GT history being inferior. \\
+\texttt{2 x 2} swap holding the other factor at predicted history: zones (\texttt{Z}) vs topology data (\texttt{D}) & Holding topology data at predicted history, swapping only \texttt{Z} to GT gives: \texttt{cams11 full} \texttt{smaller, below 0.010} (\texttt{-0.0093}), \texttt{cams16 full} \texttt{not separated}, \texttt{cams11 plain} \texttt{not separated}, \texttt{cams16 plain} \texttt{larger, below 0.010} (\texttt{+0.0023}). Holding \texttt{Z} at predicted history, swapping only \texttt{D} to GT gives: \texttt{cams11 full} \texttt{not separated}, \texttt{cams16 full} \texttt{not separated}, \texttt{cams11 plain} \texttt{smaller, below 0.010} (\texttt{-0.0052}), \texttt{cams16 plain} \texttt{not separated}. Both learned and oracle additive rows match the pre-specified contrary pattern (\texttt{oracle + additive}, \texttt{D}: \texttt{smaller} in all four cells, three below \texttt{0.010}). Cell order stated explicitly; conditional effects only. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Regime-transfer and short-tracklet filter bridge on predicted tracklets (six-scene tune means, \texttt{appb\_regimes\_bridge.csv})}
+\label{tab:suppS34}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{llllll}
+\toprule
+Cell & Regime & \texttt{A01} \texttt{IDF1} / \texttt{HF1} & Learned + additive \texttt{IDF1} / \texttt{HF1} & Learned + tuned gate \texttt{IDF1} / \texttt{HF1} & Oracle + additive \texttt{IDF1} / \texttt{HF1} \\
+\midrule
+cams11 full & F\_frozen & 0.3391 / 0.1113 & 0.3244 / 0.2270 & 0.3144 / 0.2431 & 0.3439 / 0.4300 \\
+cams11 full & Regime\_S\_transfer & 0.3391 / 0.1113 & 0.3244 / 0.2270 & 0.3144 / 0.2431 & 0.3439 / 0.4300 \\
+cams11 full & Filter\_len46 & 0.3424 / 0.1169 & 0.3297 / 0.2129 & 0.3104 / 0.2376 & 0.3441 / 0.4157 \\
+cams11 full & Regime\_S\_plus\_Filter46 & 0.3391 / 0.1113 & 0.3244 / 0.2270 & 0.3144 / 0.2431 & 0.3439 / 0.4300 \\
+cams11 plain & F\_frozen & 0.2422 / 0.0772 & 0.2361 / 0.1048 & 0.2162 / 0.1128 & 0.2369 / 0.1965 \\
+cams11 plain & Regime\_S\_transfer & 0.2422 / 0.0772 & 0.2361 / 0.1048 & 0.2162 / 0.1128 & 0.2369 / 0.1965 \\
+cams11 plain & Filter\_len46 & 0.2463 / 0.0917 & 0.2330 / 0.1187 & 0.2133 / 0.1274 & 0.2437 / 0.2185 \\
+cams11 plain & Regime\_S\_plus\_Filter46 & 0.2422 / 0.0772 & 0.2361 / 0.1048 & 0.2162 / 0.1128 & 0.2369 / 0.1965 \\
+cams16 full & F\_frozen & 0.2746 / 0.1634 & 0.2907 / 0.2441 & 0.2413 / 0.2671 & 0.3001 / 0.3040 \\
+cams16 full & Regime\_S\_transfer & 0.2746 / 0.1634 & 0.2907 / 0.2441 & 0.2413 / 0.2671 & 0.3001 / 0.3040 \\
+cams16 full & Filter\_len46 & 0.2818 / 0.1682 & 0.2993 / 0.2540 & 0.2450 / 0.2709 & 0.3046 / 0.3034 \\
+cams16 full & Regime\_S\_plus\_Filter46 & 0.2746 / 0.1634 & 0.2907 / 0.2441 & 0.2413 / 0.2671 & 0.3001 / 0.3040 \\
+cams16 plain & F\_frozen & 0.2151 / 0.0839 & 0.2068 / 0.1133 & 0.1818 / 0.1352 & 0.2127 / 0.1607 \\
+cams16 plain & Regime\_S\_transfer & 0.2151 / 0.0839 & 0.2068 / 0.1133 & 0.1818 / 0.1352 & 0.2127 / 0.1607 \\
+cams16 plain & Filter\_len46 & 0.2181 / 0.0954 & 0.2115 / 0.1233 & 0.1875 / 0.1406 & 0.2140 / 0.1676 \\
+cams16 plain & Regime\_S\_plus\_Filter46 & 0.2151 / 0.0839 & 0.2068 / 0.1133 & 0.1818 / 0.1352 & 0.2127 / 0.1607 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\FloatBarrier
+
+\section{Full Synthetic Camera-Clock Perturbation and Lin Sensitivity Analyses (Evidence Tier P)}
+
+\label{supp:S4}
+
+\begin{quote}\small \textbf{Evidence level}: Tier P (six MTMMC tune scenes with GT tracklets and frozen values; actual MTMMC clock offsets were unmeasured). \texttt{c5/c10/c25} inject zero-mean per-camera constant offsets scaled to \texttt{+/-5/+/-10/+/-25 s}; \texttt{d10} adds linear drift; \texttt{p10} uses persistent unidirectional offsets (\texttt{6} random seeds per condition).\end{quote}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Pre-test constant clock offsets (\texttt{+/-0.5 s}, \texttt{+/-1.0 s}, \texttt{+/-2.0 s}): six-scene tune means (\texttt{IDF1} diff; positive folds of \texttt{6})}
+\label{tab:suppS41}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{llrrrrr}
+\toprule
+Cell & Contrast & Unperturbed & \texttt{+/-0.5 s} (\texttt{+/-12 f}) & \texttt{+/-1.0 s} (\texttt{+/-23 f}, s0) & \texttt{+/-1.0 s} (\texttt{+/-23 f}, s1) & \texttt{+/-2.0 s} (\texttt{+/-46 f}) \\
+\midrule
+cams11 & Learned + additive \ensuremath{-} A01 (full) & +0.0257 (5/6) & +0.0427 (6/6) & +0.0386 (6/6) & +0.0357 (6/6) & +0.0405 (6/6) \\
+cams11 & Additive \ensuremath{-} tuned gate (full) & +0.0038 (4/6) & +0.0080 (4/6) & +0.0020 (3/6) & +0.0017 (3/6) & +0.0054 (5/6) \\
+cams11 & Learned \ensuremath{-} Cho (1.0 s), both additive (full) & +0.0066 (4/6) & +0.0225 (5/6) & +0.0212 (5/6) & +0.0226 (5/6) & +0.0254 (5/6) \\
+cams11 & Learned \ensuremath{-} Lin all, both additive (full) & +0.0146 (3/6) & +0.0282 (5/6) & +0.0244 (4/6) & +0.0272 (5/6) & +0.0310 (5/6) \\
+cams11 & Learned \ensuremath{-} Lin GT-masked, both additive (full) & +0.0109 (3/6) & +0.0290 (5/6) & +0.0249 (3/6) & +0.0208 (4/6) & +0.0240 (4/6) \\
+cams11 & Learned + additive \ensuremath{-} A01 (plain) & +0.0026 (5/6) & +0.0020 (3/6) & \ensuremath{-}0.0021 (2/6) & \ensuremath{-}0.0017 (2/6) & \ensuremath{-}0.0013 (2/6) \\
+cams11 & Additive \ensuremath{-} tuned gate (plain) & +0.0236 (6/6) & +0.0234 (6/6) & +0.0185 (6/6) & +0.0217 (6/6) & +0.0235 (6/6) \\
+cams11 & Learned \ensuremath{-} Cho (1.0 s), both additive (plain) & \ensuremath{-}0.0014 (2/6) & +0.0016 (5/6) & \ensuremath{-}0.0072 (1/6) & \ensuremath{-}0.0039 (1/6) & \ensuremath{-}0.0013 (2/6) \\
+cams11 & Learned \ensuremath{-} Lin all, both additive (plain) & \ensuremath{-}0.0018 (3/6) & +0.0003 (3/6) & \ensuremath{-}0.0053 (3/6) & \ensuremath{-}0.0038 (4/6) & +0.0002 (4/6) \\
+cams11 & Learned \ensuremath{-} Lin GT-masked, both additive (plain) & \ensuremath{-}0.0019 (3/6) & \ensuremath{-}0.0011 (3/6) & \ensuremath{-}0.0042 (2/6) & \ensuremath{-}0.0029 (3/6) & \ensuremath{-}0.0026 (4/6) \\
+cams16 & Learned + additive \ensuremath{-} A01 (full) & +0.0516 (6/6) & +0.0373 (6/6) & +0.0436 (6/6) & +0.0401 (5/6) & +0.0341 (6/6) \\
+cams16 & Additive \ensuremath{-} tuned gate (full) & +0.0594 (6/6) & +0.0667 (6/6) & +0.0605 (6/6) & +0.0638 (6/6) & +0.0640 (6/6) \\
+cams16 & Learned \ensuremath{-} Cho (1.0 s), both additive (full) & +0.0237 (6/6) & +0.0103 (5/6) & +0.0221 (5/6) & +0.0161 (4/6) & +0.0148 (5/6) \\
+cams16 & Learned \ensuremath{-} Lin all, both additive (full) & +0.0413 (6/6) & +0.0297 (6/6) & +0.0385 (6/6) & +0.0328 (5/6) & +0.0285 (6/6) \\
+cams16 & Learned \ensuremath{-} Lin GT-masked, both additive (full) & +0.0437 (6/6) & +0.0354 (6/6) & +0.0416 (6/6) & +0.0362 (6/6) & +0.0258 (5/6) \\
+cams16 & Learned + additive \ensuremath{-} A01 (plain) & +0.0213 (6/6) & +0.0209 (6/6) & +0.0192 (6/6) & +0.0164 (6/6) & +0.0182 (5/6) \\
+cams16 & Additive \ensuremath{-} tuned gate (plain) & +0.0274 (6/6) & +0.0280 (6/6) & +0.0276 (6/6) & +0.0265 (6/6) & +0.0308 (6/6) \\
+cams16 & Learned \ensuremath{-} Cho (1.0 s), both additive (plain) & +0.0152 (6/6) & +0.0156 (6/6) & +0.0143 (6/6) & +0.0124 (6/6) & +0.0152 (6/6) \\
+cams16 & Learned \ensuremath{-} Lin all, both additive (plain) & +0.0214 (6/6) & +0.0197 (6/6) & +0.0180 (6/6) & +0.0160 (6/6) & +0.0181 (5/6) \\
+cams16 & Learned \ensuremath{-} Lin GT-masked, both additive (plain) & +0.0209 (6/6) & +0.0189 (6/6) & +0.0187 (6/6) & +0.0159 (6/6) & +0.0166 (6/6) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Post-hoc clock perturbation extension (\texttt{m4-clock-v1}; \texttt{6} patterns per condition; base class and \texttt{larger} counts)}
+\label{tab:suppS42}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{llllllll}
+\toprule
+Cell & Contrast & Base class (\texttt{diff}) & \texttt{c5} (\texttt{+/-5 s}) & \texttt{c10} (\texttt{+/-10 s}) & \texttt{c25} (\texttt{+/-25 s}) & \texttt{d10} (\texttt{+/-10 s + drift}) & \texttt{p10} (persistent \texttt{+/-10 s}) \\
+\midrule
+cams16 full & Learned + additive \ensuremath{-} A01 & larger (+0.0516) & 6/6 same (6/6 larger; +0.023..+0.035) & 6/6 same (6/6 larger; +0.012..+0.021) & 1/6 same (1/6 larger; \ensuremath{-}0.001..+0.010) & 6/6 same (6/6 larger; +0.007..+0.021) & 6/6 same (6/6 larger; +0.034..+0.043) \\
+cams16 full & Learned \ensuremath{-} Cho (1.0 s), both additive & larger (+0.0237) & 6/6 same (6/6 larger; +0.013..+0.031) & 6/6 same (6/6 larger; +0.011..+0.022) & 0/6 same (0/6 larger; \ensuremath{-}0.002..+0.007) & 3/6 same (3/6 larger; +0.006..+0.023) & 6/6 same (6/6 larger; +0.009..+0.020) \\
+cams16 full & Learned \ensuremath{-} Cho (3 s), both additive & larger (+0.0137) & 5/6 same (5/6 larger; +0.010..+0.028) & 5/6 same (5/6 larger; +0.010..+0.022) & 3/6 same (3/6 larger; +0.004..+0.013) & 4/6 same (4/6 larger; +0.007..+0.019) & 2/6 same (2/6 larger; \ensuremath{-}0.002..+0.014) \\
+cams16 full & Learned \ensuremath{-} Lin all, both additive & larger (+0.0413) & 6/6 same (6/6 larger; +0.018..+0.031) & 6/6 same (6/6 larger; +0.006..+0.017) & 0/6 same (0/6 larger; \ensuremath{-}0.007..+0.006) & 3/6 same (3/6 larger; \ensuremath{-}0.001..+0.014) & 6/6 same (6/6 larger; +0.026..+0.036) \\
+cams16 full & Learned \ensuremath{-} Lin GT-masked, both additive & larger (+0.0437) & 6/6 same (6/6 larger; +0.020..+0.035) & 5/6 same (5/6 larger; +0.007..+0.026) & 4/6 same (4/6 larger; +0.004..+0.021) & 5/6 same (5/6 larger; +0.006..+0.022) & 6/6 same (6/6 larger; +0.027..+0.044) \\
+cams16 full & Additive \ensuremath{-} tuned gate (learned topology) & larger (+0.0594) & 6/6 same (6/6 larger; +0.071..+0.082) & 6/6 same (6/6 larger; +0.074..+0.089) & 6/6 same (6/6 larger; +0.079..+0.092) & 6/6 same (6/6 larger; +0.073..+0.088) & 6/6 same (6/6 larger; +0.060..+0.075) \\
+cams16 plain & Learned + additive \ensuremath{-} A01 & larger (+0.0213) & 6/6 same (6/6 larger; +0.008..+0.013) & 4/6 same (4/6 larger; +0.005..+0.014) & 1/6 same (1/6 larger; \ensuremath{-}0.001..+0.009) & 5/6 same (5/6 larger; +0.006..+0.010) & 6/6 same (6/6 larger; +0.014..+0.019) \\
+cams16 plain & Learned \ensuremath{-} Cho (1.0 s), both additive & larger (+0.0152) & 6/6 same (6/6 larger; +0.009..+0.013) & 6/6 same (6/6 larger; +0.004..+0.015) & 1/6 same (1/6 larger; +0.000..+0.009) & 6/6 same (6/6 larger; +0.007..+0.012) & 6/6 same (6/6 larger; +0.010..+0.015) \\
+cams16 plain & Learned \ensuremath{-} Cho (3 s), both additive & larger (+0.0109) & 6/6 same (6/6 larger; +0.007..+0.013) & 6/6 same (6/6 larger; +0.007..+0.015) & 5/6 same (5/6 larger; +0.001..+0.012) & 5/6 same (5/6 larger; +0.007..+0.010) & 4/6 same (4/6 larger; +0.000..+0.007) \\
+cams16 plain & Learned \ensuremath{-} Lin all, both additive & larger (+0.0214) & 6/6 same (6/6 larger; +0.007..+0.012) & 5/6 same (5/6 larger; +0.007..+0.014) & 2/6 same (2/6 larger; \ensuremath{-}0.000..+0.008) & 6/6 same (6/6 larger; +0.007..+0.011) & 6/6 same (6/6 larger; +0.013..+0.017) \\
+cams16 plain & Learned \ensuremath{-} Lin GT-masked, both additive & larger (+0.0209) & 6/6 same (6/6 larger; +0.009..+0.011) & 5/6 same (5/6 larger; +0.006..+0.013) & 1/6 same (1/6 larger; \ensuremath{-}0.001..+0.009) & 6/6 same (6/6 larger; +0.006..+0.012) & 6/6 same (6/6 larger; +0.012..+0.017) \\
+cams16 plain & Additive \ensuremath{-} tuned gate (learned topology) & larger (+0.0274) & 6/6 same (6/6 larger; +0.031..+0.034) & 6/6 same (6/6 larger; +0.033..+0.039) & 6/6 same (6/6 larger; +0.042..+0.045) & 6/6 same (6/6 larger; +0.034..+0.041) & 6/6 same (6/6 larger; +0.026..+0.033) \\
+cams11 full & Learned + additive \ensuremath{-} A01 & larger (+0.0257) & 4/6 same (4/6 larger; +0.025..+0.036) & 1/6 same (1/6 larger; +0.014..+0.028) & 0/6 same (0/6 larger; +0.005..+0.014) & 0/6 same (0/6 larger; +0.010..+0.029) & 2/6 same (2/6 larger; +0.017..+0.033) \\
+cams11 full & Learned \ensuremath{-} Cho (1.0 s), both additive & not separated (+0.0066) & 3/6 same (3/6 larger; +0.019..+0.035) & 5/6 same (1/6 larger; +0.011..+0.027) & 6/6 same (0/6 larger; +0.003..+0.015) & 6/6 same (0/6 larger; +0.010..+0.028) & 5/6 same (1/6 larger; +0.009..+0.024) \\
+cams11 full & Learned \ensuremath{-} Cho (3 s), both additive & not separated (+0.0045) & 5/6 same (1/6 larger; +0.005..+0.026) & 6/6 same (0/6 larger; +0.008..+0.023) & 6/6 same (0/6 larger; +0.003..+0.015) & 6/6 same (0/6 larger; +0.008..+0.023) & 6/6 same (0/6 larger; \ensuremath{-}0.003..+0.015) \\
+cams11 full & Learned \ensuremath{-} Lin all, both additive & not separated (+0.0146) & 4/6 same (2/6 larger; +0.010..+0.027) & 6/6 same (0/6 larger; +0.007..+0.018) & 6/6 same (0/6 larger; \ensuremath{-}0.003..+0.013) & 6/6 same (0/6 larger; +0.004..+0.016) & 5/6 same (1/6 larger; +0.012..+0.028) \\
+cams11 full & Learned \ensuremath{-} Lin GT-masked, both additive & not separated (+0.0109) & 5/6 same (1/6 larger; +0.007..+0.021) & 6/6 same (0/6 larger; +0.001..+0.015) & 6/6 same (0/6 larger; \ensuremath{-}0.001..+0.013) & 6/6 same (0/6 larger; +0.002..+0.013) & 6/6 same (0/6 larger; +0.007..+0.022) \\
+cams11 full & Additive \ensuremath{-} tuned gate (learned topology) & not separated (+0.0038) & 4/6 same (2/6 larger; +0.009..+0.009) & 2/6 same (4/6 larger; +0.001..+0.014) & 0/6 same (6/6 larger; +0.011..+0.016) & 3/6 same (3/6 larger; +0.003..+0.013) & 4/6 same (2/6 larger; \ensuremath{-}0.004..+0.012) \\
+cams11 plain & Learned + additive \ensuremath{-} A01 & larger (+0.0026) & 0/6 same (0/6 larger; \ensuremath{-}0.007..+0.005) & 0/6 same (0/6 larger; \ensuremath{-}0.010..\ensuremath{-}0.000) & 0/6 same (0/6 larger; \ensuremath{-}0.015..\ensuremath{-}0.006) & 0/6 same (0/6 larger; \ensuremath{-}0.013..\ensuremath{-}0.003) & 0/6 same (0/6 larger; \ensuremath{-}0.004..+0.002) \\
+cams11 plain & Learned \ensuremath{-} Cho (1.0 s), both additive & not separated (\ensuremath{-}0.0014) & 4/6 same (1/6 larger; \ensuremath{-}0.009..+0.009) & 3/6 same (0/6 larger; \ensuremath{-}0.008..\ensuremath{-}0.000) & 2/6 same (0/6 larger; \ensuremath{-}0.014..\ensuremath{-}0.007) & 5/6 same (0/6 larger; \ensuremath{-}0.012..\ensuremath{-}0.001) & 3/6 same (0/6 larger; \ensuremath{-}0.006..\ensuremath{-}0.002) \\
+cams11 plain & Learned \ensuremath{-} Cho (3 s), both additive & not separated (\ensuremath{-}0.0020) & 4/6 same (0/6 larger; \ensuremath{-}0.008..+0.005) & 3/6 same (0/6 larger; \ensuremath{-}0.011..\ensuremath{-}0.003) & 1/6 same (0/6 larger; \ensuremath{-}0.015..\ensuremath{-}0.008) & 5/6 same (0/6 larger; \ensuremath{-}0.014..\ensuremath{-}0.001) & 5/6 same (0/6 larger; \ensuremath{-}0.007..+0.000) \\
+cams11 plain & Learned \ensuremath{-} Lin all, both additive & not separated (\ensuremath{-}0.0018) & 4/6 same (0/6 larger; \ensuremath{-}0.007..+0.006) & 4/6 same (0/6 larger; \ensuremath{-}0.008..+0.001) & 1/6 same (0/6 larger; \ensuremath{-}0.009..\ensuremath{-}0.006) & 4/6 same (0/6 larger; \ensuremath{-}0.012..+0.001) & 5/6 same (0/6 larger; \ensuremath{-}0.007..\ensuremath{-}0.000) \\
+cams11 plain & Learned \ensuremath{-} Lin GT-masked, both additive & not separated (\ensuremath{-}0.0019) & 2/6 same (0/6 larger; \ensuremath{-}0.007..+0.002) & 2/6 same (0/6 larger; \ensuremath{-}0.011..+0.000) & 2/6 same (0/6 larger; \ensuremath{-}0.012..\ensuremath{-}0.004) & 4/6 same (0/6 larger; \ensuremath{-}0.012..\ensuremath{-}0.001) & 5/6 same (0/6 larger; \ensuremath{-}0.009..\ensuremath{-}0.001) \\
+cams11 plain & Additive \ensuremath{-} tuned gate (learned topology) & larger (+0.0236) & 6/6 same (6/6 larger; +0.020..+0.031) & 6/6 same (6/6 larger; +0.026..+0.032) & 6/6 same (6/6 larger; +0.031..+0.035) & 6/6 same (6/6 larger; +0.023..+0.030) & 6/6 same (6/6 larger; +0.023..+0.029) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Share of GT cross-camera hand-off pairs admitted to the candidate set under clock perturbation (separated by \texttt{full} and \texttt{plain} protocols; six-scene tune means)}
+\label{tab:suppS43}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{lllrrr}
+\toprule
+Camera set & Protocol & Condition & GT cross-camera hand-off pairs (mean / scene) & Admitted (either order) & Admitted (true direction) \\
+\midrule
+cams11 & full & base & 417 & 1.0000 & 1.0000 \\
+cams11 & full & c5 & 417 & 1.0000 & 0.9947 \\
+cams11 & full & c10 & 417 & 0.9997 & 0.9785 \\
+cams11 & full & c25 & 417 & 0.9997 & 0.8664 \\
+cams11 & full & d10 & 417 & 0.9998 & 0.9726 \\
+cams11 & full & p10 & 417 & 0.9999 & 0.9829 \\
+cams11 & plain & base & 417 & 0.9880 & 0.9880 \\
+cams11 & plain & c5 & 417 & 0.9410 & 0.9408 \\
+cams11 & plain & c10 & 417 & 0.8980 & 0.8954 \\
+cams11 & plain & c25 & 417 & 0.7822 & 0.7341 \\
+cams11 & plain & d10 & 417 & 0.8858 & 0.8818 \\
+cams11 & plain & p10 & 417 & 0.8954 & 0.8937 \\
+cams16 & full & base & 1,094 & 0.9805 & 0.9805 \\
+cams16 & full & c5 & 1,094 & 0.9990 & 0.9130 \\
+cams16 & full & c10 & 1,094 & 0.9993 & 0.8535 \\
+cams16 & full & c25 & 1,094 & 0.9995 & 0.7167 \\
+cams16 & full & d10 & 1,094 & 0.9994 & 0.8491 \\
+cams16 & full & p10 & 1,094 & 0.9991 & 0.8674 \\
+cams16 & plain & base & 1,094 & 0.5631 & 0.5631 \\
+cams16 & plain & c5 & 1,094 & 0.5415 & 0.5367 \\
+cams16 & plain & c10 & 1,094 & 0.5610 & 0.5317 \\
+cams16 & plain & c25 & 1,094 & 0.6271 & 0.4899 \\
+cams16 & plain & d10 & 1,094 & 0.5689 & 0.5304 \\
+cams16 & plain & p10 & 1,094 & 0.5399 & 0.5151 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{One-at-a-time sensitivity of \cite{Lin2024SelfSupCLM} open implementation parameters on additive scoring (\texttt{m4-linsens-v1}, 16 variants excluding \texttt{eps})}
+\label{tab:suppS44}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{llllrll}
+\toprule
+Camera set & Protocol & Contrast & Difference at frozen Lin values (\texttt{F}) & Variants classed \texttt{larger} (of 16) & Range over variants, tune mean difference & Range over variants, dev \texttt{s01} difference \\
+\midrule
+cams11 & full & Learned \ensuremath{-} Lin all (both additive) & +0.0146 (not separated) & 3/16 & +0.0113 to +0.0257 & \ensuremath{-}0.027 to +0.012 \\
+cams11 & full & Learned \ensuremath{-} Lin GT-masked (both additive) & +0.0109 (not separated) & 4/16 & +0.0079 to +0.0257 & \ensuremath{-}0.035 to +0.018 \\
+cams11 & plain & Learned \ensuremath{-} Lin all (both additive) & \ensuremath{-}0.0018 (not separated) & 1/16 & \ensuremath{-}0.0042 to +0.0093 & \ensuremath{-}0.010 to +0.008 \\
+cams11 & plain & Learned \ensuremath{-} Lin GT-masked (both additive) & \ensuremath{-}0.0019 (not separated) & 2/16 & \ensuremath{-}0.0065 to +0.0031 & \ensuremath{-}0.008 to +0.019 \\
+cams16 & full & Learned \ensuremath{-} Lin all (both additive) & +0.0413 (larger) & 16/16 & +0.0412 to +0.0516 & +0.027 to +0.058 \\
+cams16 & full & Learned \ensuremath{-} Lin GT-masked (both additive) & +0.0437 (larger) & 16/16 & +0.0407 to +0.0516 & +0.031 to +0.052 \\
+cams16 & plain & Learned \ensuremath{-} Lin all (both additive) & +0.0214 (larger) & 16/16 & +0.0209 to +0.0241 & +0.017 to +0.031 \\
+cams16 & plain & Learned \ensuremath{-} Lin GT-masked (both additive) & +0.0209 (larger) & 16/16 & +0.0205 to +0.0246 & +0.024 to +0.035 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\FloatBarrier
+
+\section{Earlier Development-Ledger Test Runs (\texttt{m3-oracle-v5/v6/v7} and \texttt{A05}; Motivation Only, Not Tier C or P)}
+
+\label{supp:S5}
+
+\begin{quote}\small \textbf{Scope and non-blindness disclosure}: Earlier exploratory test runs on \texttt{s14/s17/s19} are summarized here strictly for methodological provenance (\texttt{Section 4.4}). \texttt{A05} used an earlier heuristic inferred topology (not the EM-learned formulation of Sections 3--5) with untuned gate weight \texttt{alpha = 0.6}, so the tune-scene value-selection qualifier does not apply to it. Within the three version series below, \texttt{m3-oracle-v6} test runs (\texttt{3/3}) carried \texttt{dirty} run-ledger flags (uncommitted repository edits during execution), as did four earlier ablation configurations and tune run \texttt{m3\_tune\_a05}. Because \texttt{Claim 1b} direction was visible from \texttt{A05-A07} (\texttt{A06-A07} were intermediate ablation variants not tabulated below), the confirmatory \texttt{Claim 1b} verdict in \texttt{Section 5} is disclosed as non-blind.\end{quote}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Earlier development-ledger test runs \texttt{m3-oracle-v5/v6/v7} and their run-ledger status (only \texttt{m3-oracle-v6} flagged \texttt{dirty} among these three)}
+\label{tab:suppS51}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{llllrrrr}
+\toprule
+Run version & Protocol & Test runs flagged \texttt{dirty} & Row & \texttt{cams11} IDF1 & \texttt{cams11} hand-off F1 & \texttt{cams16} IDF1 & \texttt{cams16} hand-off F1 \\
+\midrule
+\texttt{m3-oracle-v5} & plain (inter-camera only) & 0/3 dirty & Zero association (\texttt{A00}) & 0.5922 & 0.0000 & 0.3783 & 0.0000 \\
+\texttt{m3-oracle-v5} & plain (inter-camera only) & 0/3 dirty & Appearance only (\texttt{A01}) & 0.6555 & 0.2344 & 0.4477 & 0.2098 \\
+\texttt{m3-oracle-v5} & plain (inter-camera only) & 0/3 dirty & Zone-level oracle + untuned gate (\texttt{A04}, \ensuremath{\alpha} = 0.6) & 0.6480 & 0.5889 & 0.4176 & 0.4277 \\
+\texttt{m3-oracle-v5} & plain (inter-camera only) & 0/3 dirty & Earlier inferred topology + untuned gate (\texttt{A05}, \ensuremath{\alpha} = 0.6) & 0.6170 & 0.3352 & 0.4233 & 0.2332 \\
+\texttt{m3-oracle-v6} & + same-camera re-entry & 3/3 dirty & Zero association (\texttt{A00}) & 0.5922 & 0.0000 & 0.3783 & 0.0000 \\
+\texttt{m3-oracle-v6} & + same-camera re-entry & 3/3 dirty & Appearance only (\texttt{A01}) & 0.7042 & 0.2310 & 0.4768 & 0.2452 \\
+\texttt{m3-oracle-v6} & + same-camera re-entry & 3/3 dirty & Zone-level oracle + untuned gate (\texttt{A04}, \ensuremath{\alpha} = 0.6) & 0.7583 & 0.6308 & 0.4540 & 0.4206 \\
+\texttt{m3-oracle-v6} & + same-camera re-entry & 3/3 dirty & Earlier inferred topology + untuned gate (\texttt{A05}, \ensuremath{\alpha} = 0.6) & 0.6637 & 0.2887 & 0.4513 & 0.1700 \\
+\texttt{m3-oracle-v7} & + overlap hand-offs (matches \texttt{full}) & 0/3 dirty & Zero association (\texttt{A00}) & 0.5922 & 0.0000 & 0.3783 & 0.0000 \\
+\texttt{m3-oracle-v7} & + overlap hand-offs (matches \texttt{full}) & 0/3 dirty & Appearance only (\texttt{A01}) & 0.6760 & 0.2269 & 0.5173 & 0.3198 \\
+\texttt{m3-oracle-v7} & + overlap hand-offs (matches \texttt{full}) & 0/3 dirty & Zone-level oracle + untuned gate (\texttt{A04}, \ensuremath{\alpha} = 0.6) & 0.7579 & 0.6363 & 0.5197 & 0.5565 \\
+\texttt{m3-oracle-v7} & + overlap hand-offs (matches \texttt{full}) & 0/3 dirty & Earlier inferred topology + untuned gate (\texttt{A05}, \ensuremath{\alpha} = 0.6) & 0.6580 & 0.2173 & 0.4663 & 0.2791 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\FloatBarrier
+
+\section{Post-Hoc Test Compilations, Re-Matched IDF1, Multiplicity Adjustments, and Counterfactuals}
+
+\label{supp:S6}
+
+\begin{quote}\small \textbf{Evidence level}: Tier T (\texttt{Tables S6.1-S6.2} post-hoc compilations of frozen \texttt{m4-v5} outputs) and Tier R (\texttt{Tables S6.3-S6.4} Round-1 post-hoc multiplicity \texttt{B = 10,000}, re-matched \texttt{IDF1}, and \texttt{s17} ground-truth cleaning counterfactual). Re-matched IDF1 (\texttt{Section 4.3}) recomputes optimal identity matching in every bootstrap resample (\texttt{55} of \texttt{72} rows at \texttt{30 s} blocks had unreliable BCa intervals and fell back to basic intervals; \texttt{3} of \texttt{40} claim comparisons differed in label on \texttt{cams11}: learned + additive minus Cho \texttt{3 s} + additive and minus Lin all + additive under \texttt{full}, and minus Cho \texttt{1.0 s} + additive under \texttt{plain}). Neither these sensitivity runs nor interval-type variants override \texttt{Table 4} / \texttt{Table 5} (\texttt{Tier C}).\end{quote}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Per-scene (\texttt{s14, s17, s19}) and pooled fixed-match \texttt{IDF1} differences, leave-one-scene-out signs, and net \texttt{Delta IDTP} (boxes; \texttt{Tier T})}
+\label{tab:suppS61}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{llrrrrrr}
+\toprule
+Camera set & Comparison & \texttt{s14} diff & \texttt{s17} diff & \texttt{s19} diff & Pooled diff & Net \texttt{Delta IDTP} (boxes) & Leave-one-scene-out same sign (of 3) \\
+\midrule
+cams11 & em\_full \ensuremath{-} a01\_full & +0.0336 & +0.0322 & +0.0150 & +0.0261 & +35,769 & 3/3 \\
+cams11 & em\_gatea\_full \ensuremath{-} a01\_full & +0.0101 & +0.0545 & +0.0263 & +0.0309 & +42,317 & 3/3 \\
+cams11 & em\_full \ensuremath{-} em\_gatea\_full & +0.0235 & \ensuremath{-}0.0223 & \ensuremath{-}0.0114 & \ensuremath{-}0.0048 & \ensuremath{-}6,548 & 2/3 \\
+cams11 & em\_full \ensuremath{-} oracle\_bonus\_full & \ensuremath{-}0.0555 & \ensuremath{-}0.0700 & \ensuremath{-}0.0477 & \ensuremath{-}0.0574 & \ensuremath{-}78,482 & 3/3 \\
+cams11 & em\_full \ensuremath{-} cho\_bonus\_full & +0.0155 & +0.0160 & \ensuremath{-}0.0118 & +0.0054 & +7,394 & 3/3 \\
+cams11 & em\_full \ensuremath{-} chow\_bonus\_full & +0.0191 & +0.0231 & +0.0038 & +0.0147 & +20,099 & 3/3 \\
+cams11 & em\_plain \ensuremath{-} a01\_plain & +0.0023 & \ensuremath{-}0.0024 & \ensuremath{-}0.0103 & \ensuremath{-}0.0040 & \ensuremath{-}5,443 & 3/3 \\
+cams11 & em\_gatea\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0333 & \ensuremath{-}0.0246 & \ensuremath{-}0.0266 & \ensuremath{-}0.0279 & \ensuremath{-}38,169 & 3/3 \\
+cams11 & em\_plain \ensuremath{-} em\_gatea\_plain & +0.0357 & +0.0222 & +0.0163 & +0.0239 & +32,726 & 3/3 \\
+cams11 & em\_plain \ensuremath{-} cho\_bonus\_plain & +0.0069 & +0.0067 & \ensuremath{-}0.0116 & \ensuremath{-}0.0001 & \ensuremath{-}149 & 2/3 \\
+cams11 & em\_plain \ensuremath{-} chow\_bonus\_plain & +0.0063 & \ensuremath{-}0.0021 & \ensuremath{-}0.0128 & \ensuremath{-}0.0037 & \ensuremath{-}5,011 & 2/3 \\
+cams16 & em\_full \ensuremath{-} a01\_full & +0.0274 & +0.0381 & +0.0187 & +0.0272 & +67,995 & 3/3 \\
+cams16 & em\_gatea\_full \ensuremath{-} a01\_full & \ensuremath{-}0.0240 & +0.0075 & \ensuremath{-}0.0448 & \ensuremath{-}0.0227 & \ensuremath{-}56,646 & 3/3 \\
+cams16 & em\_full \ensuremath{-} em\_gatea\_full & +0.0513 & +0.0306 & +0.0635 & +0.0499 & +124,641 & 3/3 \\
+cams16 & em\_full \ensuremath{-} oracle\_bonus\_full & \ensuremath{-}0.0197 & \ensuremath{-}0.0362 & \ensuremath{-}0.0378 & \ensuremath{-}0.0319 & \ensuremath{-}79,694 & 3/3 \\
+cams16 & em\_full \ensuremath{-} cho\_bonus\_full & +0.0095 & +0.0206 & +0.0118 & +0.0138 & +34,439 & 3/3 \\
+cams16 & em\_full \ensuremath{-} chow\_bonus\_full & \ensuremath{-}0.0008 & +0.0037 & +0.0160 & +0.0072 & +18,050 & 3/3 \\
+cams16 & em\_plain \ensuremath{-} a01\_plain & +0.0116 & +0.0348 & +0.0138 & +0.0195 & +48,777 & 3/3 \\
+cams16 & em\_gatea\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0109 & +0.0012 & \ensuremath{-}0.0159 & \ensuremath{-}0.0092 & \ensuremath{-}23,036 & 3/3 \\
+cams16 & em\_plain \ensuremath{-} em\_gatea\_plain & +0.0225 & +0.0336 & +0.0297 & +0.0287 & +71,813 & 3/3 \\
+cams16 & em\_plain \ensuremath{-} cho\_bonus\_plain & +0.0103 & +0.0275 & +0.0084 & +0.0148 & +36,932 & 3/3 \\
+cams16 & em\_plain \ensuremath{-} chow\_bonus\_plain & \ensuremath{-}0.0031 & +0.0068 & +0.0003 & +0.0012 & +3,056 & 2/3 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\textit{Note:} Net \texttt{Delta IDTP} counts person \ensuremath{\times} camera \ensuremath{\times} frame identity true-positive boxes over the three test scenes (neither newly unique tracks nor duration). Per-scene differences that also appear in \texttt{Table S7.2} represent the exact same numerical evaluations (\texttt{Tier D} pre-specified vs \texttt{Tier T} compiled). Descriptive only; confirmatory verdicts appear in \texttt{Table 5}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{History-length curves on test scenes (\texttt{k = 1, 2, 4, 6} tune scenes; frozen hyperparameters; descriptive only)}
+\label{tab:suppS62}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{lllllll}
+\toprule
+Camera set & Metric & Comparison & \texttt{k = 1}: mean (\texttt{jobs +/0/-}) & \texttt{k = 2}: mean (\texttt{jobs +/0/-}) & \texttt{k = 4}: mean (\texttt{jobs +/0/-}) & \texttt{k = 6}: mean (\texttt{jobs +/0/-}) \\
+\midrule
+cams11 & IDF1 & em\_full  \ensuremath{-}  a01\_full & +0.0084 (11/0/7) & +0.0133 (33/0/12) & +0.0239 (41/0/4) & +0.0269 (3/0/0) \\
+cams11 & IDF1 & em\_gatea\_full  \ensuremath{-}  a01\_full & \ensuremath{-}0.0034 (9/0/9) & +0.0033 (28/0/17) & +0.0160 (35/0/10) & +0.0303 (3/0/0) \\
+cams11 & IDF1 & em\_full  \ensuremath{-}  em\_gatea\_full & +0.0118 (15/0/3) & +0.0100 (36/0/9) & +0.0080 (28/0/17) & \ensuremath{-}0.0034 (1/0/2) \\
+cams11 & Hand-off F1 & em\_full  \ensuremath{-}  a01\_full & +0.0450 (12/0/6) & +0.1109 (45/0/0) & +0.1811 (45/0/0) & +0.2200 (3/0/0) \\
+cams11 & Hand-off F1 & em\_gatea\_full  \ensuremath{-}  a01\_full & +0.0475 (10/0/8) & +0.1190 (45/0/0) & +0.1986 (45/0/0) & +0.2328 (3/0/0) \\
+cams11 & Hand-off F1 & em\_full  \ensuremath{-}  em\_gatea\_full & \ensuremath{-}0.0025 (8/0/10) & \ensuremath{-}0.0081 (17/0/28) & \ensuremath{-}0.0175 (10/0/35) & \ensuremath{-}0.0128 (1/0/2) \\
+cams16 & IDF1 & em\_full  \ensuremath{-}  a01\_full & +0.0113 (17/0/1) & +0.0123 (37/0/8) & +0.0224 (44/0/1) & +0.0281 (3/0/0) \\
+cams16 & IDF1 & em\_gatea\_full  \ensuremath{-}  a01\_full & \ensuremath{-}0.0873 (0/0/18) & \ensuremath{-}0.0600 (0/0/45) & \ensuremath{-}0.0318 (6/0/39) & \ensuremath{-}0.0204 (1/0/2) \\
+cams16 & IDF1 & em\_full  \ensuremath{-}  em\_gatea\_full & +0.0986 (18/0/0) & +0.0723 (45/0/0) & +0.0543 (45/0/0) & +0.0485 (3/0/0) \\
+cams16 & Hand-off F1 & em\_full  \ensuremath{-}  a01\_full & +0.0798 (18/0/0) & +0.1010 (45/0/0) & +0.1367 (45/0/0) & +0.1480 (3/0/0) \\
+cams16 & Hand-off F1 & em\_gatea\_full  \ensuremath{-}  a01\_full & +0.0011 (10/0/8) & +0.0625 (33/0/12) & +0.1284 (45/0/0) & +0.1402 (3/0/0) \\
+cams16 & Hand-off F1 & em\_full  \ensuremath{-}  em\_gatea\_full & +0.0787 (18/0/0) & +0.0385 (31/0/14) & +0.0083 (15/0/30) & +0.0077 (1/0/2) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\textit{Note:} A job denotes one \texttt{(test scene, history subset)} combination (\texttt{18}, \texttt{45}, \texttt{45}, and \texttt{3} jobs over \texttt{6}, \texttt{15}, \texttt{15}, and \texttt{1} subsets for \texttt{k = 1, 2, 4, 6}). Each cell averages equally over subsets within scene and then across the three test scenes, explaining slight differences from frame-weighted pooled rows in \texttt{Table S6.1} (\texttt{+0.0281} vs \texttt{+0.0272} for \texttt{cams16}). Hyperparameters remained frozen across all \texttt{k}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Round-1 multiplicity (\texttt{B = 10,000}), re-matched \texttt{IDF1}, and \texttt{s17} ground-truth cleaning counterfactual (\texttt{Tier R})}
+\label{tab:suppS63}
+\begin{tabular}{p{0.18\columnwidth}p{0.27\columnwidth}p{0.40\columnwidth}}
+\toprule
+Diagnostic item & Scope & Summary result \\
+\midrule
+Holm / Benjamini--Hochberg (\texttt{30 s} studentized 2-sided) & \texttt{36} confirmatory pairs & Fixed-match \texttt{IDF1}: \texttt{11/36} Holm $\le 0.05$, \texttt{24/36} BH-FDR $\le 0.05$; Hand-off F1: \texttt{31/36} Holm $\le 0.05$, \texttt{32/36} BH-FDR $\le 0.05$. \\
+Re-matched \texttt{IDF1} (\texttt{B = 5,000} per resample) & \texttt{72} (\texttt{30 s}) / \texttt{40} claim comparisons & \texttt{55/72} lacked reliable BCa and used basic intervals; \texttt{3/40} claim labels shifted on \texttt{cams11} (\texttt{em\_full - lin\_all\_bonus\_full} and \texttt{em\_full - chow\_bonus\_full} shifted to \texttt{not worse than}; \texttt{em\_plain - cho\_bonus\_plain} shifted to \texttt{undetermined}). \\
+Block \texttt{60 s} studentized vs BCa sensitivity & \texttt{36} confirmatory pairs (\texttt{IDF1}) & \texttt{4} rows differed under studentized vs BCa (\texttt{cams11 em\_full - a01\_full}, \texttt{cams11 em\_gatea\_full - a01\_full}, \texttt{cams11 oracle\_bonus\_plain - oracle\_gatea\_plain}, \texttt{cams16 em\_full - cho\_bonus\_full}). \\
+\texttt{s17} duplicate ground-truth resolution counterfactual & \texttt{4} GT variants \ensuremath{\times} \texttt{24} test arms & Maximum ` \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\section{Pre-Specified Secondary Output Tables (\texttt{m4-v5}; Evidence Tier D)}
+
+\label{supp:S7}
+
+\begin{quote}\small \textbf{Evidence level}: Tier D (pre-specified in the analysis specification committed before test execution, third-party timestamped deposit pending per \texttt{Section 4.4}; co-reported, decides no confirmatory claim). Four specification items appear below: (1) all \texttt{27} test rows per camera set (\texttt{Table S7.1}, abridged); (2) point differences vs \texttt{A01} for opponents + additive and \texttt{alpha = 0.6} gate (\texttt{Table S7.2}); (3) interval-type \ensuremath{\times} block-length sensitivity (\texttt{Table S7.4}, pre-specified rule columns; robust/hand-off sensitivity noted post hoc); (4) boundary proximity flags (four pre-specified borderline rows documented in \texttt{Section 5.2}; \texttt{0} rows flagged in \texttt{Table S7.3}). System-level comparisons (\texttt{Table S7.3}, e.g., learned + additive vs Cho/Lin native scoring) vary both topology and score rule simultaneously and are not evidence for \texttt{Claim 2}.\end{quote}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Pre-specified item \texttt{(1)}, abridged: per-scene (\texttt{s14, s17, s19}) and pooled \texttt{IDF1}, with pooled hand-off \texttt{P / R / F1} (\texttt{27} rows \ensuremath{\times} \texttt{2} camera sets)}
+\label{tab:suppS71}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{llrrrrl}
+\toprule
+Camera set & Row & \texttt{s14} IDF1 & \texttt{s17} IDF1 & \texttt{s19} IDF1 & Pooled IDF1 & Pooled hand-off \texttt{P / R / F1} \\
+\midrule
+cams11 & \texttt{a00} & 0.5462 & 0.5714 & 0.6465 & \textbf{0.5922} & --- / 0.0000 / 0.0000 \\
+cams11 & \texttt{a01\_full} & 0.6124 & 0.6159 & 0.7786 & \textbf{0.6760} & 0.2883 / 0.1871 / 0.2269 \\
+cams11 & \texttt{a01\_plain} & 0.6206 & 0.6353 & 0.7007 & \textbf{0.6555} & 0.1975 / 0.2881 / 0.2344 \\
+cams11 & \texttt{cho} & 0.5603 & 0.5873 & 0.6550 & \textbf{0.6048} & 0.6429 / 0.2323 / 0.3412 \\
+cams11 & \texttt{cho\_bonus\_full} & 0.6305 & 0.6322 & 0.8054 & \textbf{0.6968} & 0.4403 / 0.3200 / 0.3707 \\
+cams11 & \texttt{cho\_bonus\_plain} & 0.6160 & 0.6262 & 0.7020 & \textbf{0.6517} & 0.2553 / 0.3777 / 0.3047 \\
+cams11 & \texttt{chow} & 0.5703 & 0.5981 & 0.6576 & \textbf{0.6123} & 0.7047 / 0.3174 / 0.4377 \\
+cams11 & \texttt{chow\_bonus\_full} & 0.6269 & 0.6250 & 0.7898 & \textbf{0.6875} & 0.4732 / 0.3768 / 0.4195 \\
+cams11 & \texttt{chow\_bonus\_plain} & 0.6166 & 0.6350 & 0.7032 & \textbf{0.6552} & 0.2261 / 0.3307 / 0.2686 \\
+cams11 & \texttt{em\_full} & 0.6460 & 0.6481 & 0.7936 & \textbf{0.7022} & 0.7121 / 0.3245 / 0.4458 \\
+cams11 & \texttt{em\_gate\_full} & 0.5949 & 0.6610 & 0.7729 & \textbf{0.6837} & 0.6317 / 0.3528 / 0.4528 \\
+cams11 & \texttt{em\_gate\_plain} & 0.5670 & 0.6017 & 0.6693 & \textbf{0.6169} & 0.3702 / 0.3768 / 0.3735 \\
+cams11 & \texttt{em\_gatea\_full} & 0.6225 & 0.6704 & 0.8050 & \textbf{0.7069} & 0.7176 / 0.3351 / 0.4569 \\
+cams11 & \texttt{em\_gatea\_plain} & 0.5872 & 0.6107 & 0.6741 & \textbf{0.6276} & 0.4124 / 0.4184 / 0.4154 \\
+cams11 & \texttt{em\_plain} & 0.6229 & 0.6329 & 0.6904 & \textbf{0.6516} & 0.3211 / 0.3413 / 0.3309 \\
+cams11 & \texttt{lin\_all} & 0.5761 & 0.5905 & 0.6567 & \textbf{0.6112} & 0.2860 / 0.1427 / 0.1904 \\
+cams11 & \texttt{lin\_all\_bonus\_full} & 0.6235 & 0.6282 & 0.7885 & \textbf{0.6870} & 0.3359 / 0.2367 / 0.2777 \\
+cams11 & \texttt{lin\_all\_bonus\_plain} & 0.6197 & 0.6228 & 0.7023 & \textbf{0.6517} & 0.2247 / 0.3271 / 0.2664 \\
+cams11 & \texttt{lin\_gt} & 0.5610 & 0.5910 & 0.6571 & \textbf{0.6071} & 0.4189 / 0.1968 / 0.2678 \\
+cams11 & \texttt{lin\_gt\_bonus\_full} & 0.6295 & 0.6400 & 0.7877 & \textbf{0.6924} & 0.3974 / 0.3005 / 0.3422 \\
+cams11 & \texttt{lin\_gt\_bonus\_plain} & 0.6269 & 0.6305 & 0.7006 & \textbf{0.6558} & 0.2334 / 0.3404 / 0.2770 \\
+cams11 & \texttt{oracle\_bonus\_full} & 0.7015 & 0.7181 & 0.8413 & \textbf{0.7595} & 0.7704 / 0.5957 / 0.6719 \\
+cams11 & \texttt{oracle\_bonus\_plain} & 0.6346 & 0.6601 & 0.7169 & \textbf{0.6740} & 0.4885 / 0.5860 / 0.5328 \\
+cams11 & \texttt{oracle\_gate\_full} & 0.6614 & 0.7199 & 0.8666 & \textbf{0.7579} & 0.6770 / 0.6002 / 0.6363 \\
+cams11 & \texttt{oracle\_gate\_plain} & 0.6045 & 0.6315 & 0.6966 & \textbf{0.6480} & 0.5946 / 0.5833 / 0.5889 \\
+cams11 & \texttt{oracle\_gatea\_full} & 0.7043 & 0.7655 & 0.8794 & \textbf{0.7904} & 0.7745 / 0.6392 / 0.7004 \\
+cams11 & \texttt{oracle\_gatea\_plain} & 0.6059 & 0.6462 & 0.7006 & \textbf{0.6548} & 0.6588 / 0.6480 / 0.6534 \\
+cams16 & \texttt{a00} & 0.3488 & 0.3844 & 0.3959 & \textbf{0.3783} & --- / 0.0000 / 0.0000 \\
+cams16 & \texttt{a01\_full} & 0.4871 & 0.5035 & 0.5507 & \textbf{0.5173} & 0.3837 / 0.2741 / 0.3198 \\
+cams16 & \texttt{a01\_plain} & 0.4350 & 0.4580 & 0.4495 & \textbf{0.4477} & 0.1985 / 0.2225 / 0.2098 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption*{(Continued) Pre-specified item \texttt{(1)}, abridged: per-scene (\texttt{s14, s17, s19}) and pooled \texttt{IDF1}, with pooled hand-off \texttt{P / R / F1} (\texttt{27} rows \ensuremath{\times} \texttt{2} camera sets)}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{llrrrrl}
+\toprule
+Camera set & Row & \texttt{s14} IDF1 & \texttt{s17} IDF1 & \texttt{s19} IDF1 & Pooled IDF1 & Pooled hand-off \texttt{P / R / F1} \\
+\midrule
+cams16 & \texttt{cho} & 0.3699 & 0.4083 & 0.4107 & \textbf{0.3977} & 0.7683 / 0.2605 / 0.3891 \\
+cams16 & \texttt{cho\_bonus\_full} & 0.5050 & 0.5210 & 0.5577 & \textbf{0.5307} & 0.4901 / 0.3860 / 0.4319 \\
+cams16 & \texttt{cho\_bonus\_plain} & 0.4363 & 0.4653 & 0.4548 & \textbf{0.4524} & 0.2386 / 0.2670 / 0.2520 \\
+cams16 & \texttt{chow} & 0.3880 & 0.4199 & 0.4215 & \textbf{0.4110} & 0.6843 / 0.2941 / 0.4114 \\
+cams16 & \texttt{chow\_bonus\_full} & 0.5153 & 0.5379 & 0.5535 & \textbf{0.5373} & 0.4935 / 0.4013 / 0.4426 \\
+cams16 & \texttt{chow\_bonus\_plain} & 0.4497 & 0.4860 & 0.4630 & \textbf{0.4660} & 0.2621 / 0.2439 / 0.2527 \\
+cams16 & \texttt{em\_full} & 0.5145 & 0.5416 & 0.5694 & \textbf{0.5445} & 0.5236 / 0.4240 / 0.4686 \\
+cams16 & \texttt{em\_gate\_full} & 0.4367 & 0.4991 & 0.4891 & \textbf{0.4764} & 0.5593 / 0.3881 / 0.4582 \\
+cams16 & \texttt{em\_gate\_plain} & 0.4099 & 0.4361 & 0.4306 & \textbf{0.4260} & 0.3023 / 0.2629 / 0.2812 \\
+cams16 & \texttt{em\_gatea\_full} & 0.4631 & 0.5111 & 0.5060 & \textbf{0.4946} & 0.6045 / 0.3786 / 0.4656 \\
+cams16 & \texttt{em\_gatea\_plain} & 0.4240 & 0.4592 & 0.4336 & \textbf{0.4385} & 0.3483 / 0.2737 / 0.3066 \\
+cams16 & \texttt{em\_plain} & 0.4466 & 0.4928 & 0.4633 & \textbf{0.4672} & 0.2633 / 0.2534 / 0.2583 \\
+cams16 & \texttt{lin\_all} & 0.3725 & 0.4032 & 0.4075 & \textbf{0.3957} & 0.2543 / 0.0899 / 0.1328 \\
+cams16 & \texttt{lin\_all\_bonus\_full} & 0.5030 & 0.5073 & 0.5422 & \textbf{0.5198} & 0.3710 / 0.2785 / 0.3182 \\
+cams16 & \texttt{lin\_all\_bonus\_plain} & 0.4309 & 0.4579 & 0.4507 & \textbf{0.4469} & 0.1985 / 0.2232 / 0.2101 \\
+cams16 & \texttt{lin\_gt} & 0.3699 & 0.4059 & 0.4010 & \textbf{0.3932} & 0.2866 / 0.1075 / 0.1564 \\
+cams16 & \texttt{lin\_gt\_bonus\_full} & 0.4784 & 0.5084 & 0.5579 & \textbf{0.5190} & 0.3964 / 0.3114 / 0.3488 \\
+cams16 & \texttt{lin\_gt\_bonus\_plain} & 0.4327 & 0.4612 & 0.4482 & \textbf{0.4475} & 0.2070 / 0.2320 / 0.2188 \\
+cams16 & \texttt{oracle\_bonus\_full} & 0.5342 & 0.5778 & 0.6072 & \textbf{0.5764} & 0.5985 / 0.5132 / 0.5526 \\
+cams16 & \texttt{oracle\_bonus\_plain} & 0.4491 & 0.4863 & 0.4660 & \textbf{0.4671} & 0.3350 / 0.3202 / 0.3274 \\
+cams16 & \texttt{oracle\_gate\_full} & 0.4932 & 0.5118 & 0.5459 & \textbf{0.5197} & 0.5968 / 0.5214 / 0.5565 \\
+cams16 & \texttt{oracle\_gate\_plain} & 0.3986 & 0.4376 & 0.4166 & \textbf{0.4176} & 0.5994 / 0.3324 / 0.4277 \\
+cams16 & \texttt{oracle\_gatea\_full} & 0.5291 & 0.5450 & 0.5653 & \textbf{0.5483} & 0.6500 / 0.5305 / 0.5842 \\
+cams16 & \texttt{oracle\_gatea\_plain} & 0.4052 & 0.4411 & 0.4180 & \textbf{0.4212} & 0.6221 / 0.3416 / 0.4410 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\textit{Note:} \texttt{IDP = IDR = IDF1} identically under this front-end evaluator (\texttt{Section 5.1}). Per-scene hand-off metrics and GT hand-off counts are archived in CSV; pooled rows match \texttt{Table 4}. Zero-association (\texttt{a00}) predicts no hand-off links, leaving hand-off precision undefined (\texttt{-}).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Pre-specified item \texttt{(2)}: fixed-match \texttt{IDF1} point differences vs \texttt{A01} (no confidence intervals; \texttt{Claims 1a/1b} rows repeated for reference)}
+\label{tab:suppS72}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{llrrrrr}
+\toprule
+Camera set & Comparison & Pooled diff & \texttt{s14} diff & \texttt{s17} diff & \texttt{s19} diff & Positive scenes \\
+\midrule
+cams11 & cho\_bonus\_full \ensuremath{-} a01\_full & +0.0207 & +0.0181 & +0.0162 & +0.0268 & 3/3 \\
+cams11 & chow\_bonus\_full \ensuremath{-} a01\_full & +0.0115 & +0.0145 & +0.0091 & +0.0112 & 3/3 \\
+cams11 & lin\_all\_bonus\_full \ensuremath{-} a01\_full & +0.0110 & +0.0111 & +0.0123 & +0.0099 & 3/3 \\
+cams11 & lin\_gt\_bonus\_full \ensuremath{-} a01\_full & +0.0164 & +0.0171 & +0.0240 & +0.0090 & 3/3 \\
+cams11 & em\_gate\_full \ensuremath{-} a01\_full & +0.0077 & \ensuremath{-}0.0175 & +0.0451 & \ensuremath{-}0.0057 & 1/3 \\
+cams11 & em\_gatea\_full \ensuremath{-} a01\_full & +0.0309 & +0.0101 & +0.0545 & +0.0263 & 3/3 \\
+cams11 & em\_full \ensuremath{-} a01\_full & +0.0261 & +0.0336 & +0.0322 & +0.0150 & 3/3 \\
+cams11 & cho\_bonus\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0039 & \ensuremath{-}0.0045 & \ensuremath{-}0.0091 & +0.0013 & 1/3 \\
+cams11 & chow\_bonus\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0003 & \ensuremath{-}0.0039 & \ensuremath{-}0.0003 & +0.0025 & 1/3 \\
+cams11 & lin\_all\_bonus\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0038 & \ensuremath{-}0.0009 & \ensuremath{-}0.0125 & +0.0016 & 1/3 \\
+cams11 & lin\_gt\_bonus\_plain \ensuremath{-} a01\_plain & +0.0002 & +0.0063 & \ensuremath{-}0.0048 & \ensuremath{-}0.0001 & 1/3 \\
+cams11 & em\_gate\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0386 & \ensuremath{-}0.0536 & \ensuremath{-}0.0336 & \ensuremath{-}0.0314 & 0/3 \\
+cams11 & em\_gatea\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0279 & \ensuremath{-}0.0333 & \ensuremath{-}0.0246 & \ensuremath{-}0.0266 & 0/3 \\
+cams11 & em\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0040 & +0.0023 & \ensuremath{-}0.0024 & \ensuremath{-}0.0103 & 1/3 \\
+cams16 & cho\_bonus\_full \ensuremath{-} a01\_full & +0.0134 & +0.0179 & +0.0174 & +0.0070 & 3/3 \\
+cams16 & chow\_bonus\_full \ensuremath{-} a01\_full & +0.0200 & +0.0282 & +0.0344 & +0.0027 & 3/3 \\
+cams16 & lin\_all\_bonus\_full \ensuremath{-} a01\_full & +0.0025 & +0.0160 & +0.0037 & \ensuremath{-}0.0086 & 2/3 \\
+cams16 & lin\_gt\_bonus\_full \ensuremath{-} a01\_full & +0.0017 & \ensuremath{-}0.0087 & +0.0049 & +0.0072 & 2/3 \\
+cams16 & em\_gate\_full \ensuremath{-} a01\_full & \ensuremath{-}0.0409 & \ensuremath{-}0.0504 & \ensuremath{-}0.0044 & \ensuremath{-}0.0616 & 0/3 \\
+cams16 & em\_gatea\_full \ensuremath{-} a01\_full & \ensuremath{-}0.0227 & \ensuremath{-}0.0240 & +0.0075 & \ensuremath{-}0.0448 & 1/3 \\
+cams16 & em\_full \ensuremath{-} a01\_full & +0.0272 & +0.0274 & +0.0381 & +0.0187 & 3/3 \\
+cams16 & cho\_bonus\_plain \ensuremath{-} a01\_plain & +0.0047 & +0.0013 & +0.0073 & +0.0054 & 3/3 \\
+cams16 & chow\_bonus\_plain \ensuremath{-} a01\_plain & +0.0183 & +0.0147 & +0.0280 & +0.0135 & 3/3 \\
+cams16 & lin\_all\_bonus\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0008 & \ensuremath{-}0.0041 & \ensuremath{-}0.0001 & +0.0012 & 1/3 \\
+cams16 & lin\_gt\_bonus\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0002 & \ensuremath{-}0.0023 & +0.0032 & \ensuremath{-}0.0013 & 1/3 \\
+cams16 & em\_gate\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0217 & \ensuremath{-}0.0251 & \ensuremath{-}0.0218 & \ensuremath{-}0.0189 & 0/3 \\
+cams16 & em\_gatea\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0092 & \ensuremath{-}0.0109 & +0.0012 & \ensuremath{-}0.0159 & 1/3 \\
+cams16 & em\_plain \ensuremath{-} a01\_plain & +0.0195 & +0.0116 & +0.0348 & +0.0138 & 3/3 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Plain-protocol system-level comparisons (\texttt{learned + additive} vs native \texttt{Cho / Lin}) and same-topology scoring contrasts (\texttt{opponent + additive} vs \texttt{opponent native})}
+\label{tab:suppS73}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{lllrlrl}
+\toprule
+Metric & Camera set & Comparison & Pooled diff & \texttt{95\%} interval (\texttt{30 s} block BCa) & Positive scenes & Label (robust rule) / borderline \\
+\midrule
+Fixed-match IDF1 & cams11 & em\_plain \ensuremath{-} cho & +0.0467 & [+0.0370, +0.0581] & 3/3 & higher \\
+Fixed-match IDF1 & cams11 & em\_plain \ensuremath{-} chow & +0.0392 & [+0.0252, +0.0523] & 3/3 & higher \\
+Fixed-match IDF1 & cams11 & em\_plain \ensuremath{-} lin\_all & +0.0404 & [+0.0259, +0.0531] & 3/3 & higher \\
+Fixed-match IDF1 & cams11 & em\_plain \ensuremath{-} lin\_gt & +0.0445 & [+0.0319, +0.0564] & 3/3 & higher \\
+Fixed-match IDF1 & cams11 & cho\_bonus\_plain \ensuremath{-} cho & +0.0469 & [+0.0332, +0.0615] & 3/3 & higher \\
+Fixed-match IDF1 & cams11 & chow\_bonus\_plain \ensuremath{-} chow & +0.0429 & [+0.0299, +0.0570] & 3/3 & higher \\
+Fixed-match IDF1 & cams11 & lin\_all\_bonus\_plain \ensuremath{-} lin\_all & +0.0406 & [+0.0226, +0.0629] & 3/3 & higher \\
+Fixed-match IDF1 & cams11 & lin\_gt\_bonus\_plain \ensuremath{-} lin\_gt & +0.0487 & [+0.0348, +0.0660] & 3/3 & higher \\
+Fixed-match IDF1 & cams16 & em\_plain \ensuremath{-} cho & +0.0695 & [+0.0545, +0.0835] & 3/3 & higher \\
+Fixed-match IDF1 & cams16 & em\_plain \ensuremath{-} chow & +0.0563 & [+0.0419, +0.0713] & 3/3 & higher \\
+Fixed-match IDF1 & cams16 & em\_plain \ensuremath{-} lin\_all & +0.0715 & [+0.0569, +0.0835] & 3/3 & higher \\
+Fixed-match IDF1 & cams16 & em\_plain \ensuremath{-} lin\_gt & +0.0741 & [+0.0594, +0.0864] & 3/3 & higher \\
+Fixed-match IDF1 & cams16 & cho\_bonus\_plain \ensuremath{-} cho & +0.0547 & [+0.0410, +0.0682] & 3/3 & higher \\
+Fixed-match IDF1 & cams16 & chow\_bonus\_plain \ensuremath{-} chow & +0.0550 & [+0.0398, +0.0707] & 3/3 & higher \\
+Fixed-match IDF1 & cams16 & lin\_all\_bonus\_plain \ensuremath{-} lin\_all & +0.0513 & [+0.0426, +0.0586] & 3/3 & higher \\
+Fixed-match IDF1 & cams16 & lin\_gt\_bonus\_plain \ensuremath{-} lin\_gt & +0.0543 & [+0.0462, +0.0624] & 3/3 & higher \\
+Hand-off F1 & cams11 & em\_plain \ensuremath{-} cho & \ensuremath{-}0.0103 & [\ensuremath{-}0.0478, +0.0351] & 1/3 & not distinguishable \\
+Hand-off F1 & cams11 & em\_plain \ensuremath{-} chow & \ensuremath{-}0.1068 & [\ensuremath{-}0.1413, \ensuremath{-}0.0728] & 0/3 & lower \\
+Hand-off F1 & cams11 & em\_plain \ensuremath{-} lin\_all & +0.1405 & [+0.1099, +0.1840] & 3/3 & higher \\
+Hand-off F1 & cams11 & em\_plain \ensuremath{-} lin\_gt & +0.0631 & [+0.0257, +0.1105] & 3/3 & higher \\
+Hand-off F1 & cams11 & cho\_bonus\_plain \ensuremath{-} cho & \ensuremath{-}0.0366 & [\ensuremath{-}0.0682, \ensuremath{-}0.0078] & 1/3 & not distinguishable (interval excludes 0, scenes inconsistent) \\
+Hand-off F1 & cams11 & chow\_bonus\_plain \ensuremath{-} chow & \ensuremath{-}0.1691 & [\ensuremath{-}0.2049, \ensuremath{-}0.1391] & 0/3 & lower \\
+Hand-off F1 & cams11 & lin\_all\_bonus\_plain \ensuremath{-} lin\_all & +0.0760 & [+0.0477, +0.1052] & 3/3 & higher \\
+Hand-off F1 & cams11 & lin\_gt\_bonus\_plain \ensuremath{-} lin\_gt & +0.0092 & [\ensuremath{-}0.0254, +0.0392] & 2/3 & not distinguishable \\
+Hand-off F1 & cams16 & em\_plain \ensuremath{-} cho & \ensuremath{-}0.1308 & [\ensuremath{-}0.1612, \ensuremath{-}0.1014] & 0/3 & lower \\
+Hand-off F1 & cams16 & em\_plain \ensuremath{-} chow & \ensuremath{-}0.1531 & [\ensuremath{-}0.1779, \ensuremath{-}0.1259] & 0/3 & lower \\
+Hand-off F1 & cams16 & em\_plain \ensuremath{-} lin\_all & +0.1254 & [+0.1047, +0.1467] & 3/3 & higher \\
+Hand-off F1 & cams16 & em\_plain \ensuremath{-} lin\_gt & +0.1019 & [+0.0802, +0.1245] & 3/3 & higher \\
+Hand-off F1 & cams16 & cho\_bonus\_plain \ensuremath{-} cho & \ensuremath{-}0.1371 & [\ensuremath{-}0.1684, \ensuremath{-}0.1072] & 0/3 & lower \\
+Hand-off F1 & cams16 & chow\_bonus\_plain \ensuremath{-} chow & \ensuremath{-}0.1587 & [\ensuremath{-}0.1864, \ensuremath{-}0.1315] & 0/3 & lower \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption*{(Continued) Plain-protocol system-level comparisons (\texttt{learned + additive} vs native \texttt{Cho / Lin}) and same-topology scoring contrasts (\texttt{opponent + additive} vs \texttt{opponent native})}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{lllrlrl}
+\toprule
+Metric & Camera set & Comparison & Pooled diff & \texttt{95\%} interval (\texttt{30 s} block BCa) & Positive scenes & Label (robust rule) / borderline \\
+\midrule
+Hand-off F1 & cams16 & lin\_all\_bonus\_plain \ensuremath{-} lin\_all & +0.0773 & [+0.0562, +0.1036] & 3/3 & higher \\
+Hand-off F1 & cams16 & lin\_gt\_bonus\_plain \ensuremath{-} lin\_gt & +0.0624 & [+0.0411, +0.0848] & 3/3 & higher \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\textit{Note:} All intervals in Table S7.3 follow the robust rule; \texttt{0} of \texttt{32} rows are within \texttt{0.002} of \texttt{0} (\texttt{borderline}). Neither group decides \texttt{Claim 2}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Pre-specified interval sensitivity (item \texttt{(3)}): claim comparisons whose verdict differs across \texttt{BCa / basic / percentile / studentized} at \texttt{30 s} or \texttt{60 s} blocks (\texttt{9} of \texttt{80} rows)}
+\label{tab:suppS74}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{rlllllll}
+\toprule
+Block (\texttt{s}) & Camera set & Comparison & Pre-specified rule & \texttt{BCa} & \texttt{Basic} & \texttt{Percentile} & \texttt{Studentized} \\
+\midrule
+30 & cams11 & em\_full \ensuremath{-} lin\_all\_bonus\_full & non-inferiority & undetermined & not worse than & undetermined & undetermined \\
+30 & cams11 & em\_plain \ensuremath{-} cho\_bonus\_plain & non-inferiority & not worse than & undetermined & not worse than & undetermined \\
+60 & cams16 & em\_full \ensuremath{-} cho\_bonus\_full & non-inferiority & not worse than & not worse than & not worse than & undetermined \\
+60 & cams16 & em\_full \ensuremath{-} chow\_bonus\_full & non-inferiority & not worse than & not worse than & not worse than & undetermined \\
+60 & cams16 & em\_plain \ensuremath{-} chow\_bonus\_plain & non-inferiority & not worse than & not worse than & not worse than & undetermined \\
+60 & cams11 & em\_full \ensuremath{-} a01\_full & non-inferiority & not worse than & not worse than & not worse than & undetermined \\
+60 & cams11 & em\_gatea\_full \ensuremath{-} a01\_full & robust & higher & higher & higher & not distinguishable \\
+60 & cams11 & em\_plain \ensuremath{-} oracle\_bonus\_plain & robust & lower & lower & lower & not distinguishable \\
+60 & cams11 & oracle\_bonus\_plain \ensuremath{-} oracle\_gatea\_plain & robust & higher & higher & higher & not distinguishable \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\textit{Note:} Each row uses its claim's pre-specified verdict rule (\texttt{non-inferiority} for \texttt{1a}, \texttt{2}, \texttt{2w}; \texttt{robust} otherwise); \texttt{30 s} \texttt{BCa} entries match the primary verdicts in \texttt{Table 5}. Post-hoc sensitivity of secondary robust tags on non-inferiority claims and hand-off F1 (computed outside item \texttt{(3)}): \texttt{1a} (\texttt{cams11 full}) shifts from \texttt{higher} to \texttt{not distinguishable} under \texttt{30 s} studentized and all \texttt{60 s} intervals (\texttt{60 s} BCa \texttt{[-0.0095, +0.0550]}); \texttt{em - cho\_bonus} (\texttt{cams16 full}) holds \texttt{higher} only under \texttt{30 s} BCa/percentile, and \texttt{em\_plain - cho\_bonus\_plain} (\texttt{cams16 plain}) shifts only under \texttt{60 s} studentized; for hand-off F1 (\texttt{Tier D}), \texttt{3/72} robust labels change across the \texttt{8} combinations.
+
+\FloatBarrier
+
+\section{Full Round-1 Controls (\texttt{Delta-1..4}, \texttt{LOSO-10}, ID-Free Rule, and 25-Camera Site Records)}
+
+\label{supp:S8}
+
+\begin{quote}\small \textbf{Evidence level}: Tier R (\texttt{Tables S8.1-S8.4}, post-hoc MTMMC GT-tracklet controls with $B = 10{,}000$ block bootstrap and 10-scene \texttt{LOSO-10}) and Tier L (\texttt{Tables S8.5-S8.6}, 25-camera construction-site wall-clock alignment slots and full \texttt{Regime F / S} association ledger).\end{quote}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Complete Round-1 MTMMC controls (\texttt{30 s} block BCa, $B = 10{,}000$, fixed-match \texttt{IDF1})}
+\label{tab:suppS81}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{lllrl}
+\toprule
+Camera set & Control group & Comparison & Pooled diff (\texttt{95\%} CI) & \texttt{s14 / s17 / s19} (\texttt{pos/3}) \\
+\midrule
+cams11 & Pure gate (\texttt{alpha = 1.0}) & em\_puregate\_full \ensuremath{-} a01\_full & +0.0239 ([\ensuremath{-}0.0010, +0.0465]) & +0.0106 / +0.0494 / +0.0118 (3/3) \\
+cams11 & Pure gate (\texttt{alpha = 1.0}) & em\_full \ensuremath{-} em\_puregate\_full & +0.0022 ([\ensuremath{-}0.0160, +0.0223]) & +0.0230 / \ensuremath{-}0.0172 / +0.0032 (2/3) \\
+cams11 & Pure gate (\texttt{alpha = 1.0}) & em\_puregate\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0290 ([\ensuremath{-}0.0441, \ensuremath{-}0.0152]) & \ensuremath{-}0.0365 / \ensuremath{-}0.0217 / \ensuremath{-}0.0295 (0/3) \\
+cams11 & Pure gate (\texttt{alpha = 1.0}) & em\_plain \ensuremath{-} em\_puregate\_plain & +0.0250 ([+0.0081, +0.0435]) & +0.0388 / +0.0193 / +0.0193 (3/3) \\
+cams11 & Symmetric \texttt{V\_gate} vs \texttt{V\_add} & em\_sym\_add\_full \ensuremath{-} em\_sym\_gate\_full & \ensuremath{-}0.0048 ([\ensuremath{-}0.0205, +0.0102]) & +0.0235 / \ensuremath{-}0.0223 / \ensuremath{-}0.0114 (1/3) \\
+cams11 & Symmetric \texttt{V\_gate} vs \texttt{V\_add} & em\_sym\_add\_plain \ensuremath{-} em\_sym\_gate\_plain & +0.0215 ([+0.0072, +0.0382]) & +0.0330 / +0.0266 / +0.0081 (3/3) \\
+cams11 & Budget-matched (\texttt{140} cells) & ours\_b140\_full \ensuremath{-} a01\_full & +0.0025 ([\ensuremath{-}0.0154, +0.0222]) & +0.0179 / +0.0079 / \ensuremath{-}0.0143 (2/3) \\
+cams11 & Budget-matched (\texttt{140} cells) & ours\_b140\_full \ensuremath{-} cho\_b140\_bonus\_full & \ensuremath{-}0.0183 ([\ensuremath{-}0.0364, \ensuremath{-}0.0011]) & \ensuremath{-}0.0002 / \ensuremath{-}0.0083 / \ensuremath{-}0.0411 (0/3) \\
+cams11 & Budget-matched (\texttt{140} cells) & ours\_b140\_full \ensuremath{-} lin\_all\_b140\_bonus\_full & \ensuremath{-}0.0134 ([\ensuremath{-}0.0291, +0.0032]) & +0.0039 / \ensuremath{-}0.0223 / \ensuremath{-}0.0189 (1/3) \\
+cams11 & Budget-matched (\texttt{140} cells) & ours\_b140\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0011 ([\ensuremath{-}0.0098, +0.0070]) & +0.0016 / \ensuremath{-}0.0077 / +0.0026 (2/3) \\
+cams11 & Temporal prior ablation (\texttt{full}) & ours\_kde\_only\_full \ensuremath{-} a01\_full & +0.0078 ([\ensuremath{-}0.0111, +0.0264]) & +0.0146 / \ensuremath{-}0.0009 / +0.0102 (2/3) \\
+cams11 & Temporal prior ablation (\texttt{full}) & ours\_bin\_only\_full \ensuremath{-} a01\_full & +0.0249 ([+0.0047, +0.0429]) & +0.0265 / +0.0329 / +0.0167 (3/3) \\
+cams11 & Temporal prior ablation (\texttt{full}) & em\_full \ensuremath{-} ours\_kde\_only\_full & +0.0184 ([+0.0030, +0.0334]) & +0.0190 / +0.0331 / +0.0048 (3/3) \\
+cams11 & Multi-threshold Lin (\texttt{full}) & em\_full \ensuremath{-} lin\_all\_multi\_bonus\_full & +0.0104 ([\ensuremath{-}0.0113, +0.0296]) & +0.0165 / +0.0063 / +0.0092 (3/3) \\
+cams11 & Multi-threshold Lin (\texttt{full}) & em\_full \ensuremath{-} lin\_gt\_multi\_bonus\_full & \ensuremath{-}0.0155 ([\ensuremath{-}0.0398, +0.0047]) & +0.0031 / \ensuremath{-}0.0048 / \ensuremath{-}0.0395 (1/3) \\
+cams16 & Pure gate (\texttt{alpha = 1.0}) & em\_puregate\_full \ensuremath{-} a01\_full & \ensuremath{-}0.0218 ([\ensuremath{-}0.0324, \ensuremath{-}0.0104]) & \ensuremath{-}0.0209 / +0.0062 / \ensuremath{-}0.0438 (1/3) \\
+cams16 & Pure gate (\texttt{alpha = 1.0}) & em\_full \ensuremath{-} em\_puregate\_full & +0.0490 ([+0.0372, +0.0622]) & +0.0483 / +0.0319 / +0.0625 (3/3) \\
+cams16 & Pure gate (\texttt{alpha = 1.0}) & em\_puregate\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0096 ([\ensuremath{-}0.0222, +0.0011]) & \ensuremath{-}0.0109 / +0.0006 / \ensuremath{-}0.0164 (1/3) \\
+cams16 & Pure gate (\texttt{alpha = 1.0}) & em\_plain \ensuremath{-} em\_puregate\_plain & +0.0291 ([+0.0135, +0.0452]) & +0.0225 / +0.0342 / +0.0302 (3/3) \\
+cams16 & Symmetric \texttt{V\_gate} vs \texttt{V\_add} & em\_sym\_add\_full \ensuremath{-} em\_sym\_gate\_full & +0.0418 ([+0.0231, +0.0620]) & +0.0485 / +0.0134 / +0.0584 (3/3) \\
+cams16 & Symmetric \texttt{V\_gate} vs \texttt{V\_add} & em\_sym\_add\_plain \ensuremath{-} em\_sym\_gate\_plain & +0.0287 ([+0.0128, +0.0462]) & +0.0225 / +0.0336 / +0.0297 (3/3) \\
+cams16 & Budget-matched (\texttt{140} cells) & ours\_b140\_full \ensuremath{-} a01\_full & +0.0225 ([+0.0103, +0.0356]) & +0.0121 / +0.0138 / +0.0370 (3/3) \\
+cams16 & Budget-matched (\texttt{140} cells) & ours\_b140\_full \ensuremath{-} cho\_b140\_bonus\_full & +0.0140 ([+0.0048, +0.0225]) & +0.0080 / +0.0039 / +0.0262 (3/3) \\
+cams16 & Budget-matched (\texttt{140} cells) & ours\_b140\_full \ensuremath{-} lin\_all\_b140\_bonus\_full & +0.0106 ([\ensuremath{-}0.0020, +0.0219]) & \ensuremath{-}0.0114 / +0.0056 / +0.0310 (2/3) \\
+cams16 & Budget-matched (\texttt{140} cells) & ours\_b140\_plain \ensuremath{-} a01\_plain & +0.0131 ([+0.0035, +0.0245]) & +0.0037 / +0.0289 / +0.0081 (3/3) \\
+cams16 & Temporal prior ablation (\texttt{full}) & ours\_kde\_only\_full \ensuremath{-} a01\_full & +0.0166 ([+0.0004, +0.0311]) & \ensuremath{-}0.0016 / +0.0268 / +0.0227 (2/3) \\
+cams16 & Temporal prior ablation (\texttt{full}) & ours\_bin\_only\_full \ensuremath{-} a01\_full & +0.0191 ([+0.0097, +0.0294]) & +0.0204 / +0.0370 / +0.0045 (3/3) \\
+cams16 & Temporal prior ablation (\texttt{full}) & em\_full \ensuremath{-} ours\_kde\_only\_full & +0.0106 ([\ensuremath{-}0.0048, +0.0269]) & +0.0290 / +0.0112 / \ensuremath{-}0.0039 (2/3) \\
+cams16 & Multi-threshold Lin (\texttt{full}) & em\_full \ensuremath{-} lin\_all\_multi\_bonus\_full & +0.0267 ([+0.0149, +0.0391]) & +0.0228 / +0.0407 / +0.0190 (3/3) \\
+cams16 & Multi-threshold Lin (\texttt{full}) & em\_full \ensuremath{-} lin\_gt\_multi\_bonus\_full & +0.0243 ([+0.0117, +0.0371]) & +0.0306 / +0.0341 / +0.0121 (3/3) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{\texttt{Delta-1} (joint window sweep), \texttt{Delta-2} (\texttt{2 x 2} candidate set \ensuremath{\times} score form), and \texttt{Delta-3a} (\texttt{w\_p} weight sweep) (\texttt{30 s} BCa, $B = 10{,}000$, \texttt{IDF1})}
+\label{tab:suppS82}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{llrrl}
+\toprule
+Camera set & Contrast (\texttt{Delta-1/2/3a}) & Pooled diff (\texttt{95\%} CI) & Pos. scenes (\texttt{B = 10k}) & Pre-specified Tier R label \\
+\midrule
+cams11 & em\_full \ensuremath{-} em\_gatea\_tunedwin\_full & \ensuremath{-}0.0096 ([\ensuremath{-}0.0229, +0.0037]) & 1/3 & mixed scenes, interval contains 0 \\
+cams11 & em\_plain \ensuremath{-} em\_gatea\_tunedwin\_plain & +0.0042 ([\ensuremath{-}0.0062, +0.0160]) & 2/3 & mixed scenes, interval contains 0 \\
+cams11 & em\_gatea\_tunedwin\_full \ensuremath{-} em\_gatea\_full & +0.0048 ([+0.0007, +0.0091]) & 2/3 & interval excludes 0, scenes inconsistent \\
+cams11 & em\_gatea\_tunedwin\_plain \ensuremath{-} em\_gatea\_plain & +0.0197 ([+0.0074, +0.0324]) & 3/3 & higher \\
+cams11 & em\_2x2\_ME\_cand\_full & \ensuremath{-}0.0041 ([\ensuremath{-}0.0150, +0.0057]) & 2/3 & mixed scenes, interval contains 0 \\
+cams11 & em\_2x2\_ME\_form\_full & \ensuremath{-}0.0007 ([\ensuremath{-}0.0111, +0.0092]) & 2/3 & mixed scenes, interval contains 0 \\
+cams11 & em\_2x2\_inter\_full & \ensuremath{-}0.0054 ([\ensuremath{-}0.0308, +0.0163]) & 2/3 & mixed scenes, interval contains 0 \\
+cams11 & em\_2x2\_ME\_cand\_plain & +0.0284 ([+0.0171, +0.0400]) & 3/3 & higher \\
+cams11 & em\_2x2\_ME\_form\_plain & \ensuremath{-}0.0045 ([\ensuremath{-}0.0135, +0.0034]) & 0/3 & scenes agree, interval contains 0 \\
+cams11 & em\_2x2\_inter\_plain & +0.0001 ([\ensuremath{-}0.0131, +0.0140]) & 2/3 & mixed scenes, interval contains 0 \\
+cams11 & oracle\_2x2\_ME\_cand\_full & \ensuremath{-}0.0271 ([\ensuremath{-}0.0416, \ensuremath{-}0.0119]) & 1/3 & interval excludes 0, scenes inconsistent \\
+cams11 & oracle\_2x2\_ME\_form\_full & \ensuremath{-}0.0037 ([\ensuremath{-}0.0101, +0.0028]) & 1/3 & mixed scenes, interval contains 0 \\
+cams11 & oracle\_2x2\_ME\_cand\_plain & +0.0173 ([+0.0079, +0.0270]) & 3/3 & higher \\
+cams11 & em\_bonus\_wp0\_full \ensuremath{-} em\_gatea\_wp0\_full & \ensuremath{-}0.0131 ([\ensuremath{-}0.0299, +0.0028]) & 1/3 & mixed scenes, interval contains 0 \\
+cams11 & em\_bonus\_wp100\_full \ensuremath{-} em\_gatea\_wp100\_full & \ensuremath{-}0.0013 ([\ensuremath{-}0.0259, +0.0264]) & 1/3 & mixed scenes, interval contains 0 \\
+cams16 & em\_full \ensuremath{-} em\_gatea\_tunedwin\_full & +0.0236 ([+0.0086, +0.0384]) & 3/3 & higher \\
+cams16 & em\_plain \ensuremath{-} em\_gatea\_tunedwin\_plain & +0.0181 ([+0.0039, +0.0325]) & 3/3 & higher \\
+cams16 & em\_gatea\_tunedwin\_full \ensuremath{-} em\_gatea\_full & +0.0263 ([+0.0182, +0.0358]) & 3/3 & higher \\
+cams16 & em\_gatea\_tunedwin\_plain \ensuremath{-} em\_gatea\_plain & +0.0106 ([+0.0042, +0.0176]) & 3/3 & higher \\
+cams16 & em\_2x2\_ME\_cand\_full & +0.0402 ([+0.0317, +0.0494]) & 3/3 & higher \\
+cams16 & em\_2x2\_ME\_form\_full & +0.0096 ([+0.0010, +0.0177]) & 3/3 & higher \\
+cams16 & em\_2x2\_inter\_full & +0.0192 ([+0.0069, +0.0339]) & 3/3 & higher \\
+cams16 & em\_2x2\_ME\_cand\_plain & +0.0254 ([+0.0126, +0.0401]) & 3/3 & higher \\
+cams16 & em\_2x2\_ME\_form\_plain & +0.0033 ([\ensuremath{-}0.0012, +0.0080]) & 3/3 & scenes agree, interval contains 0 \\
+cams16 & em\_2x2\_inter\_plain & +0.0043 ([\ensuremath{-}0.0029, +0.0118]) & 3/3 & scenes agree, interval contains 0 \\
+cams16 & oracle\_2x2\_ME\_cand\_full & +0.0264 ([+0.0158, +0.0380]) & 3/3 & higher \\
+cams16 & oracle\_2x2\_ME\_form\_full & +0.0017 ([\ensuremath{-}0.0069, +0.0119]) & 2/3 & mixed scenes, interval contains 0 \\
+cams16 & oracle\_2x2\_ME\_cand\_plain & +0.0450 ([+0.0323, +0.0569]) & 3/3 & higher \\
+cams16 & em\_bonus\_wp0\_full \ensuremath{-} em\_gatea\_wp0\_full & +0.0384 ([+0.0224, +0.0517]) & 3/3 & higher \\
+cams16 & em\_bonus\_wp100\_full \ensuremath{-} em\_gatea\_wp100\_full & +0.0450 ([+0.0322, +0.0588]) & 3/3 & higher \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{\texttt{Delta-3b}: Cross-camera vs within-camera \texttt{IDTP} gains and out-of-window hand-off recall (\texttt{pooled\_test} across \texttt{s14, s17, s19})}
+\label{tab:suppS83}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{llrrrrr}
+\toprule
+Camera set & Arm (\texttt{full} protocol) & \texttt{IDTP} cross gain vs \texttt{A00} (\texttt{boxes}) & Cross-cam \texttt{w-min / wh} & Non-window GT pairs & Non-window exact / connected recall & Within-window exact / connected recall \\
+\midrule
+cams11 & A01 (full) & +38,008 & 1.67 & 475 & 0.145 / 0.149 & 0.208 / 0.214 \\
+cams11 & Learned + additive (full) & +51,141 & 2.24 & 475 & 0.036 / 0.036 & 0.534 / 0.534 \\
+cams11 & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & +54,546 & 2.39 & 475 & 0.000 / 0.004 & 0.576 / 0.576 \\
+cams11 & Learned + tuned-window gate (full) & +61,029 & 2.68 & 449 & 0.000 / 0.000 & 0.574 / 0.576 \\
+cams11 & Oracle + additive (full) & +105,414 & 4.62 & 245 & 0.049 / 0.053 & 0.746 / 0.746 \\
+cams11 & Oracle + tuned gate (\ensuremath{\alpha} = 0.95 cams11 / 0.80 cams16, full) & +125,279 & 5.49 & 245 & 0.000 / 0.008 & 0.813 / 0.814 \\
+cams16 & A01 (full) & +279,524 & 6.71 & 1,283 & 0.186 / 0.189 & 0.337 / 0.339 \\
+cams16 & Learned + additive (full) & +344,832 & 8.28 & 1,283 & 0.193 / 0.197 & 0.597 / 0.599 \\
+cams16 & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & +206,531 & 4.96 & 1,283 & 0.000 / 0.002 & 0.667 / 0.668 \\
+cams16 & Learned + tuned-window gate (full) & +271,970 & 6.53 & 970 & 0.000 / 0.002 & 0.626 / 0.628 \\
+cams16 & Oracle + additive (full) & +420,267 & 10.09 & 828 & 0.242 / 0.246 & 0.615 / 0.617 \\
+cams16 & Oracle + tuned gate (\ensuremath{\alpha} = 0.95 cams11 / 0.80 cams16, full) & +351,621 & 8.44 & 828 & 0.000 / 0.002 & 0.736 / 0.737 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{\texttt{Delta-4}: Complete nested leave-one-scene-out (\texttt{LOSO-10}, all 10 MTMMC labelled scenes; \texttt{IDF1} and \texttt{Hand-off F1})}
+\label{tab:suppS84}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{lllrrrl}
+\toprule
+Camera set & Metric & Comparison (\texttt{LOSO-10}) & Pooled diff (\texttt{95\%} CI) & Scene mean (\texttt{95\%} CI) & Pos. scenes (\texttt{of 10}) & 2-sided sign \texttt{p} / Wilcoxon \texttt{p} \\
+\midrule
+cams11 & IDF1 & em\_b140\_full \ensuremath{-} a01\_full & +0.0124 ([+0.0054, +0.0199]) & +0.0133 ([+0.0063, +0.0207]) & 9/10 & 0.0215 / 0.0059 \\
+cams11 & Hand-off F1 & em\_b140\_full \ensuremath{-} a01\_full & +0.1340 ([+0.0943, +0.1729]) & +0.1350 ([+0.0956, +0.1734]) & 10/10 & 0.0020 / 0.0020 \\
+cams11 & IDF1 & em\_gatea\_b140\_full \ensuremath{-} a01\_full & \ensuremath{-}0.0154 ([\ensuremath{-}0.0351, +0.0042]) & \ensuremath{-}0.0155 ([\ensuremath{-}0.0344, +0.0040]) & 4/10 & 0.7539 / 0.2324 \\
+cams11 & Hand-off F1 & em\_gatea\_b140\_full \ensuremath{-} a01\_full & +0.1938 ([+0.1534, +0.2307]) & +0.1924 ([+0.1535, +0.2287]) & 10/10 & 0.0020 / 0.0020 \\
+cams11 & IDF1 & em\_gatea\_win\_full \ensuremath{-} a01\_full & \ensuremath{-}0.0016 ([\ensuremath{-}0.0185, +0.0151]) & \ensuremath{-}0.0026 ([\ensuremath{-}0.0193, +0.0143]) & 4/10 & 0.7539 / 0.6250 \\
+cams11 & Hand-off F1 & em\_gatea\_win\_full \ensuremath{-} a01\_full & +0.1567 ([+0.1258, +0.1852]) & +0.1549 ([+0.1238, +0.1839]) & 10/10 & 0.0020 / 0.0020 \\
+cams11 & IDF1 & em\_b140\_full \ensuremath{-} em\_gatea\_b140\_full & +0.0278 ([+0.0099, +0.0448]) & +0.0288 ([+0.0105, +0.0452]) & 8/10 & 0.1094 / 0.0195 \\
+cams11 & Hand-off F1 & em\_b140\_full \ensuremath{-} em\_gatea\_b140\_full & \ensuremath{-}0.0598 ([\ensuremath{-}0.0879, \ensuremath{-}0.0326]) & \ensuremath{-}0.0574 ([\ensuremath{-}0.0864, \ensuremath{-}0.0295]) & 2/10 & 0.1094 / 0.0098 \\
+cams11 & IDF1 & em\_b140\_full \ensuremath{-} em\_gatea\_win\_full & +0.0140 ([\ensuremath{-}0.0021, +0.0304]) & +0.0159 ([\ensuremath{-}0.0013, +0.0316]) & 7/10 & 0.3438 / 0.1055 \\
+cams11 & Hand-off F1 & em\_b140\_full \ensuremath{-} em\_gatea\_win\_full & \ensuremath{-}0.0227 ([\ensuremath{-}0.0554, +0.0133]) & \ensuremath{-}0.0199 ([\ensuremath{-}0.0549, +0.0192]) & 2/10 & 0.1094 / 0.2324 \\
+cams11 & IDF1 & em\_gatea\_win\_full \ensuremath{-} em\_gatea\_b140\_full & +0.0138 ([+0.0071, +0.0208]) & +0.0129 ([+0.0068, +0.0196]) & 9/10 & 0.0215 / 0.0039 \\
+cams11 & Hand-off F1 & em\_gatea\_win\_full \ensuremath{-} em\_gatea\_b140\_full & \ensuremath{-}0.0371 ([\ensuremath{-}0.0571, \ensuremath{-}0.0170]) & \ensuremath{-}0.0375 ([\ensuremath{-}0.0595, \ensuremath{-}0.0162]) & 2/10 & 0.1094 / 0.0195 \\
+cams11 & IDF1 & oracle\_bonus\_full \ensuremath{-} oracle\_gatea\_full & \ensuremath{-}0.0156 ([\ensuremath{-}0.0250, \ensuremath{-}0.0072]) & \ensuremath{-}0.0162 ([\ensuremath{-}0.0258, \ensuremath{-}0.0074]) & 1/10 & 0.0215 / 0.0098 \\
+cams11 & Hand-off F1 & oracle\_bonus\_full \ensuremath{-} oracle\_gatea\_full & \ensuremath{-}0.0270 ([\ensuremath{-}0.0453, \ensuremath{-}0.0059]) & \ensuremath{-}0.0265 ([\ensuremath{-}0.0447, \ensuremath{-}0.0059]) & 2/10 & 0.1094 / 0.0371 \\
+cams11 & IDF1 & oracle\_bonus\_full \ensuremath{-} a01\_full & +0.1107 ([+0.0967, +0.1247]) & +0.1111 ([+0.0959, +0.1256]) & 10/10 & 0.0020 / 0.0020 \\
+cams11 & Hand-off F1 & oracle\_bonus\_full \ensuremath{-} a01\_full & +0.4902 ([+0.4637, +0.5136]) & +0.4923 ([+0.4664, +0.5149]) & 10/10 & 0.0020 / 0.0020 \\
+cams11 & IDF1 & em\_b140\_full \ensuremath{-} oracle\_bonus\_full & \ensuremath{-}0.0983 ([\ensuremath{-}0.1110, \ensuremath{-}0.0853]) & \ensuremath{-}0.0977 ([\ensuremath{-}0.1116, \ensuremath{-}0.0836]) & 0/10 & 0.0020 / 0.0020 \\
+cams11 & Hand-off F1 & em\_b140\_full \ensuremath{-} oracle\_bonus\_full & \ensuremath{-}0.3562 ([\ensuremath{-}0.3921, \ensuremath{-}0.3219]) & \ensuremath{-}0.3572 ([\ensuremath{-}0.3923, \ensuremath{-}0.3226]) & 0/10 & 0.0020 / 0.0020 \\
+cams11 & IDF1 & em\_b140\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0013 ([\ensuremath{-}0.0041, +0.0014]) & \ensuremath{-}0.0013 ([\ensuremath{-}0.0042, +0.0016]) & 5/10 & 1.0000 / 0.5566 \\
+cams11 & Hand-off F1 & em\_b140\_plain \ensuremath{-} a01\_plain & +0.0366 ([+0.0246, +0.0513]) & +0.0363 ([+0.0243, +0.0504]) & 10/10 & 0.0020 / 0.0020 \\
+cams11 & IDF1 & em\_gatea\_b140\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0245 ([\ensuremath{-}0.0304, \ensuremath{-}0.0187]) & \ensuremath{-}0.0246 ([\ensuremath{-}0.0305, \ensuremath{-}0.0185]) & 0/10 & 0.0020 / 0.0020 \\
+cams11 & Hand-off F1 & em\_gatea\_b140\_plain \ensuremath{-} a01\_plain & +0.1397 ([+0.1197, +0.1600]) & +0.1416 ([+0.1207, +0.1621]) & 10/10 & 0.0020 / 0.0020 \\
+cams11 & IDF1 & em\_gatea\_win\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0203 ([\ensuremath{-}0.0257, \ensuremath{-}0.0153]) & \ensuremath{-}0.0203 ([\ensuremath{-}0.0257, \ensuremath{-}0.0151]) & 0/10 & 0.0020 / 0.0020 \\
+cams11 & Hand-off F1 & em\_gatea\_win\_plain \ensuremath{-} a01\_plain & +0.1301 ([+0.1170, +0.1438]) & +0.1313 ([+0.1176, +0.1452]) & 10/10 & 0.0020 / 0.0020 \\
+cams11 & IDF1 & em\_b140\_plain \ensuremath{-} em\_gatea\_b140\_plain & +0.0232 ([+0.0182, +0.0291]) & +0.0233 ([+0.0184, +0.0292]) & 10/10 & 0.0020 / 0.0020 \\
+cams11 & Hand-off F1 & em\_b140\_plain \ensuremath{-} em\_gatea\_b140\_plain & \ensuremath{-}0.1031 ([\ensuremath{-}0.1268, \ensuremath{-}0.0795]) & \ensuremath{-}0.1053 ([\ensuremath{-}0.1291, \ensuremath{-}0.0815]) & 0/10 & 0.0020 / 0.0020 \\
+cams11 & IDF1 & em\_b140\_plain \ensuremath{-} em\_gatea\_win\_plain & +0.0190 ([+0.0143, +0.0247]) & +0.0190 ([+0.0144, +0.0248]) & 10/10 & 0.0020 / 0.0020 \\
+cams11 & Hand-off F1 & em\_b140\_plain \ensuremath{-} em\_gatea\_win\_plain & \ensuremath{-}0.0934 ([\ensuremath{-}0.1112, \ensuremath{-}0.0761]) & \ensuremath{-}0.0950 ([\ensuremath{-}0.1130, \ensuremath{-}0.0772]) & 0/10 & 0.0020 / 0.0020 \\
+cams11 & IDF1 & em\_gatea\_win\_plain \ensuremath{-} em\_gatea\_b140\_plain & +0.0042 ([+0.0016, +0.0072]) & +0.0043 ([+0.0016, +0.0074]) & 9/10 & 0.0215 / 0.0137 \\
+cams11 & Hand-off F1 & em\_gatea\_win\_plain \ensuremath{-} em\_gatea\_b140\_plain & \ensuremath{-}0.0096 ([\ensuremath{-}0.0226, +0.0017]) & \ensuremath{-}0.0103 ([\ensuremath{-}0.0230, +0.0014]) & 5/10 & 1.0000 / 0.3750 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption*{(Continued) \texttt{Delta-4}: Complete nested leave-one-scene-out (\texttt{LOSO-10}, all 10 MTMMC labelled scenes; \texttt{IDF1} and \texttt{Hand-off F1})}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{lllrrrl}
+\toprule
+Camera set & Metric & Comparison (\texttt{LOSO-10}) & Pooled diff (\texttt{95\%} CI) & Scene mean (\texttt{95\%} CI) & Pos. scenes (\texttt{of 10}) & 2-sided sign \texttt{p} / Wilcoxon \texttt{p} \\
+\midrule
+cams11 & IDF1 & oracle\_bonus\_plain \ensuremath{-} oracle\_gatea\_plain & +0.0126 ([+0.0074, +0.0178]) & +0.0129 ([+0.0080, +0.0177]) & 9/10 & 0.0215 / 0.0039 \\
+cams11 & Hand-off F1 & oracle\_bonus\_plain \ensuremath{-} oracle\_gatea\_plain & \ensuremath{-}0.1315 ([\ensuremath{-}0.1562, \ensuremath{-}0.1035]) & \ensuremath{-}0.1333 ([\ensuremath{-}0.1567, \ensuremath{-}0.1059]) & 0/10 & 0.0020 / 0.0020 \\
+cams11 & IDF1 & oracle\_bonus\_plain \ensuremath{-} a01\_plain & +0.0278 ([+0.0188, +0.0374]) & +0.0293 ([+0.0205, +0.0378]) & 10/10 & 0.0020 / 0.0020 \\
+cams11 & Hand-off F1 & oracle\_bonus\_plain \ensuremath{-} a01\_plain & +0.3349 ([+0.3199, +0.3483]) & +0.3332 ([+0.3184, +0.3474]) & 10/10 & 0.0020 / 0.0020 \\
+cams11 & IDF1 & em\_b140\_plain \ensuremath{-} oracle\_bonus\_plain & \ensuremath{-}0.0291 ([\ensuremath{-}0.0400, \ensuremath{-}0.0194]) & \ensuremath{-}0.0305 ([\ensuremath{-}0.0407, \ensuremath{-}0.0208]) & 0/10 & 0.0020 / 0.0020 \\
+cams11 & Hand-off F1 & em\_b140\_plain \ensuremath{-} oracle\_bonus\_plain & \ensuremath{-}0.2983 ([\ensuremath{-}0.3129, \ensuremath{-}0.2836]) & \ensuremath{-}0.2969 ([\ensuremath{-}0.3117, \ensuremath{-}0.2821]) & 0/10 & 0.0020 / 0.0020 \\
+cams16 & IDF1 & em\_b140\_full \ensuremath{-} a01\_full & +0.0464 ([+0.0334, +0.0604]) & +0.0480 ([+0.0341, +0.0615]) & 10/10 & 0.0020 / 0.0020 \\
+cams16 & Hand-off F1 & em\_b140\_full \ensuremath{-} a01\_full & +0.1919 ([+0.1700, +0.2117]) & +0.1892 ([+0.1671, +0.2109]) & 10/10 & 0.0020 / 0.0020 \\
+cams16 & IDF1 & em\_gatea\_b140\_full \ensuremath{-} a01\_full & +0.0035 ([\ensuremath{-}0.0123, +0.0212]) & +0.0059 ([\ensuremath{-}0.0095, +0.0215]) & 5/10 & 1.0000 / 0.6250 \\
+cams16 & Hand-off F1 & em\_gatea\_b140\_full \ensuremath{-} a01\_full & +0.2095 ([+0.1843, +0.2311]) & +0.2057 ([+0.1788, +0.2307]) & 10/10 & 0.0020 / 0.0020 \\
+cams16 & IDF1 & em\_gatea\_win\_full \ensuremath{-} a01\_full & +0.0186 ([\ensuremath{-}0.0011, +0.0380]) & +0.0217 ([+0.0031, +0.0384]) & 8/10 & 0.1094 / 0.0488 \\
+cams16 & Hand-off F1 & em\_gatea\_win\_full \ensuremath{-} a01\_full & +0.2226 ([+0.1988, +0.2421]) & +0.2186 ([+0.1925, +0.2418]) & 10/10 & 0.0020 / 0.0020 \\
+cams16 & IDF1 & em\_b140\_full \ensuremath{-} em\_gatea\_b140\_full & +0.0429 ([+0.0277, +0.0572]) & +0.0421 ([+0.0269, +0.0575]) & 10/10 & 0.0020 / 0.0020 \\
+cams16 & Hand-off F1 & em\_b140\_full \ensuremath{-} em\_gatea\_b140\_full & \ensuremath{-}0.0176 ([\ensuremath{-}0.0295, \ensuremath{-}0.0057]) & \ensuremath{-}0.0165 ([\ensuremath{-}0.0287, \ensuremath{-}0.0043]) & 2/10 & 0.1094 / 0.0371 \\
+cams16 & IDF1 & em\_b140\_full \ensuremath{-} em\_gatea\_win\_full & +0.0278 ([+0.0128, +0.0402]) & +0.0263 ([+0.0123, +0.0383]) & 9/10 & 0.0215 / 0.0098 \\
+cams16 & Hand-off F1 & em\_b140\_full \ensuremath{-} em\_gatea\_win\_full & \ensuremath{-}0.0307 ([\ensuremath{-}0.0409, \ensuremath{-}0.0205]) & \ensuremath{-}0.0295 ([\ensuremath{-}0.0405, \ensuremath{-}0.0180]) & 1/10 & 0.0215 / 0.0039 \\
+cams16 & IDF1 & em\_gatea\_win\_full \ensuremath{-} em\_gatea\_b140\_full & +0.0151 ([+0.0044, +0.0267]) & +0.0158 ([+0.0051, +0.0277]) & 7/10 & 0.3438 / 0.0273 \\
+cams16 & Hand-off F1 & em\_gatea\_win\_full \ensuremath{-} em\_gatea\_b140\_full & +0.0131 ([+0.0060, +0.0209]) & +0.0129 ([+0.0061, +0.0203]) & 8/10 & 0.1094 / 0.0098 \\
+cams16 & IDF1 & oracle\_bonus\_full \ensuremath{-} oracle\_gatea\_full & +0.0092 ([\ensuremath{-}0.0089, +0.0267]) & +0.0080 ([\ensuremath{-}0.0096, +0.0251]) & 7/10 & 0.3438 / 0.4316 \\
+cams16 & Hand-off F1 & oracle\_bonus\_full \ensuremath{-} oracle\_gatea\_full & \ensuremath{-}0.0247 ([\ensuremath{-}0.0478, \ensuremath{-}0.0025]) & \ensuremath{-}0.0245 ([\ensuremath{-}0.0477, \ensuremath{-}0.0019]) & 3/10 & 0.3438 / 0.1602 \\
+cams16 & IDF1 & oracle\_bonus\_full \ensuremath{-} a01\_full & +0.0608 ([+0.0530, +0.0702]) & +0.0613 ([+0.0528, +0.0714]) & 10/10 & 0.0020 / 0.0020 \\
+cams16 & Hand-off F1 & oracle\_bonus\_full \ensuremath{-} a01\_full & +0.2667 ([+0.2429, +0.2890]) & +0.2651 ([+0.2422, +0.2875]) & 10/10 & 0.0020 / 0.0020 \\
+cams16 & IDF1 & em\_b140\_full \ensuremath{-} oracle\_bonus\_full & \ensuremath{-}0.0144 ([\ensuremath{-}0.0285, +0.0014]) & \ensuremath{-}0.0133 ([\ensuremath{-}0.0279, +0.0020]) & 2/10 & 0.1094 / 0.1309 \\
+cams16 & Hand-off F1 & em\_b140\_full \ensuremath{-} oracle\_bonus\_full & \ensuremath{-}0.0748 ([\ensuremath{-}0.0971, \ensuremath{-}0.0529]) & \ensuremath{-}0.0760 ([\ensuremath{-}0.0998, \ensuremath{-}0.0528]) & 0/10 & 0.0020 / 0.0020 \\
+cams16 & IDF1 & em\_b140\_plain \ensuremath{-} a01\_plain & +0.0174 ([+0.0111, +0.0238]) & +0.0187 ([+0.0128, +0.0239]) & 9/10 & 0.0215 / 0.0039 \\
+cams16 & Hand-off F1 & em\_b140\_plain \ensuremath{-} a01\_plain & +0.0630 ([+0.0562, +0.0693]) & +0.0635 ([+0.0564, +0.0698]) & 10/10 & 0.0020 / 0.0020 \\
+cams16 & IDF1 & em\_gatea\_b140\_plain \ensuremath{-} a01\_plain & \ensuremath{-}0.0074 ([\ensuremath{-}0.0138, +0.0003]) & \ensuremath{-}0.0064 ([\ensuremath{-}0.0132, +0.0011]) & 3/10 & 0.3438 / 0.1055 \\
+cams16 & Hand-off F1 & em\_gatea\_b140\_plain \ensuremath{-} a01\_plain & +0.1067 ([+0.0983, +0.1155]) & +0.1076 ([+0.0993, +0.1158]) & 10/10 & 0.0020 / 0.0020 \\
+cams16 & IDF1 & em\_gatea\_win\_plain \ensuremath{-} a01\_plain & +0.0066 ([\ensuremath{-}0.0022, +0.0162]) & +0.0083 ([\ensuremath{-}0.0003, +0.0170]) & 6/10 & 0.7539 / 0.1309 \\
+cams16 & Hand-off F1 & em\_gatea\_win\_plain \ensuremath{-} a01\_plain & +0.1080 ([+0.0984, +0.1173]) & +0.1083 ([+0.0991, +0.1172]) & 10/10 & 0.0020 / 0.0020 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption*{(Continued) \texttt{Delta-4}: Complete nested leave-one-scene-out (\texttt{LOSO-10}, all 10 MTMMC labelled scenes; \texttt{IDF1} and \texttt{Hand-off F1})}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{lllrrrl}
+\toprule
+Camera set & Metric & Comparison (\texttt{LOSO-10}) & Pooled diff (\texttt{95\%} CI) & Scene mean (\texttt{95\%} CI) & Pos. scenes (\texttt{of 10}) & 2-sided sign \texttt{p} / Wilcoxon \texttt{p} \\
+\midrule
+cams16 & IDF1 & em\_b140\_plain \ensuremath{-} em\_gatea\_b140\_plain & +0.0248 ([+0.0186, +0.0312]) & +0.0251 ([+0.0182, +0.0318]) & 10/10 & 0.0020 / 0.0020 \\
+cams16 & Hand-off F1 & em\_b140\_plain \ensuremath{-} em\_gatea\_b140\_plain & \ensuremath{-}0.0437 ([\ensuremath{-}0.0518, \ensuremath{-}0.0359]) & \ensuremath{-}0.0442 ([\ensuremath{-}0.0517, \ensuremath{-}0.0367]) & 0/10 & 0.0020 / 0.0020 \\
+cams16 & IDF1 & em\_b140\_plain \ensuremath{-} em\_gatea\_win\_plain & +0.0108 ([+0.0048, +0.0161]) & +0.0103 ([+0.0042, +0.0163]) & 9/10 & 0.0215 / 0.0195 \\
+cams16 & Hand-off F1 & em\_b140\_plain \ensuremath{-} em\_gatea\_win\_plain & \ensuremath{-}0.0450 ([\ensuremath{-}0.0528, \ensuremath{-}0.0375]) & \ensuremath{-}0.0449 ([\ensuremath{-}0.0522, \ensuremath{-}0.0379]) & 0/10 & 0.0020 / 0.0020 \\
+cams16 & IDF1 & em\_gatea\_win\_plain \ensuremath{-} em\_gatea\_b140\_plain & +0.0140 ([+0.0103, +0.0181]) & +0.0148 ([+0.0112, +0.0182]) & 10/10 & 0.0020 / 0.0020 \\
+cams16 & Hand-off F1 & em\_gatea\_win\_plain \ensuremath{-} em\_gatea\_b140\_plain & +0.0013 ([\ensuremath{-}0.0037, +0.0065]) & +0.0007 ([\ensuremath{-}0.0039, +0.0051]) & 6/10 & 0.7539 / 0.6953 \\
+cams16 & IDF1 & oracle\_bonus\_plain \ensuremath{-} oracle\_gatea\_plain & +0.0412 ([+0.0366, +0.0467]) & +0.0417 ([+0.0369, +0.0473]) & 10/10 & 0.0020 / 0.0020 \\
+cams16 & Hand-off F1 & oracle\_bonus\_plain \ensuremath{-} oracle\_gatea\_plain & \ensuremath{-}0.1194 ([\ensuremath{-}0.1268, \ensuremath{-}0.1123]) & \ensuremath{-}0.1196 ([\ensuremath{-}0.1266, \ensuremath{-}0.1129]) & 0/10 & 0.0020 / 0.0020 \\
+cams16 & IDF1 & oracle\_bonus\_plain \ensuremath{-} a01\_plain & +0.0182 ([+0.0133, +0.0238]) & +0.0192 ([+0.0144, +0.0240]) & 10/10 & 0.0020 / 0.0020 \\
+cams16 & Hand-off F1 & oracle\_bonus\_plain \ensuremath{-} a01\_plain & +0.1273 ([+0.1187, +0.1362]) & +0.1279 ([+0.1189, +0.1376]) & 10/10 & 0.0020 / 0.0020 \\
+cams16 & IDF1 & em\_b140\_plain \ensuremath{-} oracle\_bonus\_plain & \ensuremath{-}0.0008 ([\ensuremath{-}0.0044, +0.0030]) & \ensuremath{-}0.0005 ([\ensuremath{-}0.0043, +0.0033]) & 4/10 & 0.7539 / 0.6953 \\
+cams16 & Hand-off F1 & em\_b140\_plain \ensuremath{-} oracle\_bonus\_plain & \ensuremath{-}0.0643 ([\ensuremath{-}0.0704, \ensuremath{-}0.0589]) & \ensuremath{-}0.0645 ([\ensuremath{-}0.0711, \ensuremath{-}0.0586]) & 0/10 & 0.0020 / 0.0020 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{\texttt{Section 6.8} / \texttt{7.3} label-free deployment diagnostic (\texttt{self\_edge\_share < 0.25} vs \texttt{em\_full\_iso} / \texttt{A01} rule on construction sites)}
+\label{tab:suppS85}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{lrrrlll}
+\toprule
+Site & Total EM \texttt{full} edges & Self-edges (\texttt{share}) & Cross-cam links (std / \texttt{iso}) & Dilution guard triggered (\texttt{>= 0.25}) & Selected rule & Resolved known TP / FP \\
+\midrule
+\texttt{site-SH} & 43 & 24 (0.5581) & 7 / 7 & False & \texttt{em\_bonus\_full} / \texttt{em\_gatea\_full} & 58 / 22 (\texttt{A01}: 38/17) \\
+\texttt{site-JN} & 57 & 52 (0.9123) & 4 / 7 & True & \texttt{em\_bonus\_full\_iso} / \texttt{em\_gatea\_full\_iso} & 0 / 25 (\texttt{A01}: 3/16) \\
+\texttt{site-XA} & 21 & 21 (1.0000) & 0 / 0 & True & \texttt{a01\_full} / \texttt{a01\_full} & 0 / 1 (\texttt{A01}: 0/1) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Per-camera wall-clock OCR alignment coverage across all 25 active site cameras (\texttt{200 ms} grid)}
+\label{tab:suppS86}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{llrrrr}
+\toprule
+Site & Camera & Aligned / Total slots (\texttt{\%}) & Unaligned slots & Gap runs & Max contiguous gap (\texttt{s}) \\
+\midrule
+\texttt{site-SH} & \texttt{K98467919} & 8,950 / 8,950 (100.00\%) & 0 & 0 & 0.0 \\
+\texttt{site-SH} & \texttt{K98467934} & 8,934 / 8,950 (99.82\%) & 16 & 1 & 3.2 \\
+\texttt{site-SH} & \texttt{L32858653} & 8,941 / 8,950 (99.90\%) & 9 & 1 & 1.8 \\
+\texttt{site-SH} & \texttt{L32858679} & 8,940 / 8,950 (99.89\%) & 10 & 1 & 2.0 \\
+\texttt{site-SH} & \texttt{L32858681} & 8,950 / 8,950 (100.00\%) & 0 & 0 & 0.0 \\
+\texttt{site-SH} & \texttt{L32858686} & 8,929 / 8,950 (99.77\%) & 21 & 1 & 4.2 \\
+\texttt{site-SH} & \texttt{L32859191} & 8,942 / 8,950 (99.91\%) & 8 & 1 & 1.6 \\
+\texttt{site-SH} & \texttt{L32859255} & 8,941 / 8,950 (99.90\%) & 9 & 1 & 1.8 \\
+\texttt{site-XA} & \texttt{AF5939160} & 8,597 / 8,950 (96.06\%) & 353 & 2 & 70.2 \\
+\texttt{site-XA} & \texttt{AF5939247} & 8,617 / 8,950 (96.28\%) & 333 & 2 & 65.8 \\
+\texttt{site-XA} & \texttt{G64279480} & 3,268 / 8,950 (36.51\%) & 5,682 & 1 & 1136.4 \\
+\texttt{site-XA} & \texttt{J72304585} & 8,949 / 8,950 (99.99\%) & 1 & 1 & 0.2 \\
+\texttt{site-XA} & \texttt{J72304606} & 8,950 / 8,950 (100.00\%) & 0 & 0 & 0.0 \\
+\texttt{site-XA} & \texttt{J72304719} & 8,938 / 8,950 (99.87\%) & 12 & 1 & 2.4 \\
+\texttt{site-XA} & \texttt{J72304762} & 8,942 / 8,950 (99.91\%) & 8 & 1 & 1.6 \\
+\texttt{site-JN} & \texttt{ch02} & 9,001 / 18,000 (50.01\%) & 8,999 & 15 & 171.4 \\
+\texttt{site-JN} & \texttt{ch04} & 11,659 / 18,000 (64.77\%) & 6,341 & 17 & 113.0 \\
+\texttt{site-JN} & \texttt{ch11} & 11,420 / 18,000 (63.44\%) & 6,580 & 65 & 145.0 \\
+\texttt{site-JN} & \texttt{ch12} & 8,486 / 18,000 (47.14\%) & 9,514 & 16 & 188.8 \\
+\texttt{site-JN} & \texttt{ch13} & 9,101 / 18,000 (50.56\%) & 8,899 & 18 & 404.2 \\
+\texttt{site-JN} & \texttt{ch14} & 8,134 / 18,000 (45.19\%) & 9,866 & 15 & 196.2 \\
+\texttt{site-JN} & \texttt{ch16} & 16,559 / 18,000 (91.99\%) & 1,441 & 17 & 69.8 \\
+\texttt{site-JN} & \texttt{ch18} & 16,873 / 18,000 (93.74\%) & 1,127 & 15 & 41.6 \\
+\texttt{site-JN} & \texttt{ch22} & 15,942 / 18,000 (88.57\%) & 2,058 & 35 & 92.0 \\
+\texttt{site-JN} & \texttt{ch32} & 9,292 / 18,000 (51.62\%) & 8,708 & 22 & 183.4 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Full construction-site association ledger under \texttt{Regime F} and \texttt{Regime S} (\texttt{W} and \texttt{CF2})}
+\label{tab:suppS87}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{lllrrrl}
+\toprule
+Site & Regime / Protocol & Arm & Effective score threshold & Predicted clusters & Cross-camera hand-off links & Camera pairs covered (\texttt{in emp. graph}) \\
+\midrule
+\texttt{site-SH} & \texttt{F / W} & Cho (1.0 s) native & 0.4500 & 497 & 8 & 1 (1) \\
+\texttt{site-SH} & \texttt{F / W} & Lin all native & 0.8000 & 445 & 60 & 6 (5) \\
+\texttt{site-SH} & \texttt{F / W} & A01 (full) & 0.8500 & 140 & 156 & 15 (8) \\
+\texttt{site-SH} & \texttt{F / W} & A01 (plain) & 0.8000 & 138 & 367 & 20 (8) \\
+\texttt{site-SH} & \texttt{F / W} & Learned + fixed gate (\ensuremath{\alpha} = 0.60, full) & 0.6000 & 188 & 80 & 3 (3) \\
+\texttt{site-SH} & \texttt{F / W} & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & 0.7500 & 235 & 78 & 3 (3) \\
+\texttt{site-SH} & \texttt{F / W} & Learned + tuned gate (\ensuremath{\alpha} = 0.95, plain) & 0.7500 & 291 & 214 & 3 (3) \\
+\texttt{site-SH} & \texttt{F / W} & Learned + additive (full) & 0.9000 & 187 & 105 & 9 (6) \\
+\texttt{site-SH} & \texttt{F / W} & Learned + additive (plain) & 0.8500 & 213 & 292 & 17 (8) \\
+\texttt{site-SH} & \texttt{S / W} & Cho (1.0 s) native & 0.4943 & 490 & 15 & 1 (1) \\
+\texttt{site-SH} & \texttt{S / W} & Lin all native & 0.8813 & 446 & 59 & 5 (5) \\
+\texttt{site-SH} & \texttt{S / W} & A01 (full) & 0.9098 & 362 & 56 & 7 (5) \\
+\texttt{site-SH} & \texttt{S / W} & A01 (plain) & 0.8813 & 343 & 162 & 13 (6) \\
+\texttt{site-SH} & \texttt{S / W} & Learned + fixed gate (\ensuremath{\alpha} = 0.60, full) & 0.6359 & 101 & 129 & 5 (5) \\
+\texttt{site-SH} & \texttt{S / W} & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & 0.8038 & 226 & 88 & 5 (5) \\
+\texttt{site-SH} & \texttt{S / W} & Learned + tuned gate (\ensuremath{\alpha} = 0.95, plain) & 0.8273 & 324 & 181 & 7 (6) \\
+\texttt{site-SH} & \texttt{S / W} & A01 (180 s horizon, full) & 0.9098 & 404 & 34 & 6 (5) \\
+\texttt{site-SH} & \texttt{S / W} & Learned + additive (full) & 0.9598 & 253 & 81 & 5 (5) \\
+\texttt{site-SH} & \texttt{S / W} & Learned + additive (plain) & 0.9313 & 377 & 128 & 7 (6) \\
+\texttt{site-SH} & \texttt{S / CF2} & A01 (full) & 0.9098 & --- & 41 & --- \\
+\texttt{site-SH} & \texttt{S / CF2} & Learned + additive (full) & 0.9598 & --- & 54 & --- \\
+\texttt{site-SH} & \texttt{S / CF2} & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & 0.8038 & --- & 66 & --- \\
+\texttt{site-JN} & \texttt{F / W} & Cho (1.0 s) native & 0.4500 & 2,326 & 4 & 2 (0) \\
+\texttt{site-JN} & \texttt{F / W} & Lin all native & 0.8000 & 2,208 & 122 & 22 (3) \\
+\texttt{site-JN} & \texttt{F / W} & A01 (full) & 0.8500 & 593 & 99 & 26 (6) \\
+\texttt{site-JN} & \texttt{F / W} & A01 (plain) & 0.8000 & 1,193 & 1137 & 35 (6) \\
+\texttt{site-JN} & \texttt{F / W} & Learned + fixed gate (\ensuremath{\alpha} = 0.60, full) & 0.6000 & 352 & 10 & 3 (1) \\
+\texttt{site-JN} & \texttt{F / W} & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & 0.7500 & 502 & 10 & 3 (1) \\
+\texttt{site-JN} & \texttt{F / W} & Learned + tuned gate (\ensuremath{\alpha} = 0.95, plain) & 0.7500 & 1,202 & 1128 & 14 (2) \\
+\texttt{site-JN} & \texttt{F / W} & Learned + additive (full) & 0.9000 & 484 & 17 & 9 (3) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption*{(Continued) Full construction-site association ledger under \texttt{Regime F} and \texttt{Regime S} (\texttt{W} and \texttt{CF2})}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{lllrrrl}
+\toprule
+Site & Regime / Protocol & Arm & Effective score threshold & Predicted clusters & Cross-camera hand-off links & Camera pairs covered (\texttt{in emp. graph}) \\
+\midrule
+\texttt{site-JN} & \texttt{F / W} & Learned + additive (plain) & 0.8500 & 1,507 & 823 & 28 (6) \\
+\texttt{site-JN} & \texttt{S / W} & Cho (1.0 s) native & 0.4607 & 2,330 & 0 & 0 (0) \\
+\texttt{site-JN} & \texttt{S / W} & Lin all native & 0.8376 & 2,315 & 15 & 1 (0) \\
+\texttt{site-JN} & \texttt{S / W} & A01 (full) & 0.8867 & 1,015 & 25 & 16 (3) \\
+\texttt{site-JN} & \texttt{S / W} & A01 (plain) & 0.8376 & 1,764 & 566 & 31 (6) \\
+\texttt{site-JN} & \texttt{S / W} & Learned + fixed gate (\ensuremath{\alpha} = 0.60, full) & 0.6220 & 534 & 42 & 4 (0) \\
+\texttt{site-JN} & \texttt{S / W} & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & 0.7830 & 833 & 24 & 4 (0) \\
+\texttt{site-JN} & \texttt{S / W} & Learned + tuned gate (\ensuremath{\alpha} = 0.95, plain) & 0.7858 & 1,827 & 503 & 14 (2) \\
+\texttt{site-JN} & \texttt{S / W} & A01 (180 s horizon, full) & 0.8867 & 1,442 & 5 & 5 (1) \\
+\texttt{site-JN} & \texttt{S / W} & Learned + additive (full) & 0.9367 & 828 & 14 & 4 (0) \\
+\texttt{site-JN} & \texttt{S / W} & Learned + additive (plain) & 0.8876 & 2,091 & 239 & 21 (2) \\
+\texttt{site-JN} & \texttt{S / CF2} & A01 (full) & 0.8867 & --- & 14 & --- \\
+\texttt{site-JN} & \texttt{S / CF2} & Learned + additive (full) & 0.9367 & --- & 3 & --- \\
+\texttt{site-JN} & \texttt{S / CF2} & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & 0.7830 & --- & 5 & --- \\
+\texttt{site-XA} & \texttt{F / W} & Cho (1.0 s) native & 0.4500 & 461 & 0 & 0 (0) \\
+\texttt{site-XA} & \texttt{F / W} & Lin all native & 0.8000 & 445 & 16 & 3 (0) \\
+\texttt{site-XA} & \texttt{F / W} & A01 (full) & 0.8500 & 165 & 13 & 5 (0) \\
+\texttt{site-XA} & \texttt{F / W} & A01 (plain) & 0.8000 & 341 & 120 & 13 (1) \\
+\texttt{site-XA} & \texttt{F / W} & Learned + fixed gate (\ensuremath{\alpha} = 0.60, full) & 0.6000 & 121 & 0 & 0 (0) \\
+\texttt{site-XA} & \texttt{F / W} & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & 0.7500 & 166 & 0 & 0 (0) \\
+\texttt{site-XA} & \texttt{F / W} & Learned + tuned gate (\ensuremath{\alpha} = 0.95, plain) & 0.7500 & 400 & 61 & 2 (0) \\
+\texttt{site-XA} & \texttt{F / W} & Learned + additive (full) & 0.9000 & 133 & 2 & 1 (0) \\
+\texttt{site-XA} & \texttt{F / W} & Learned + additive (plain) & 0.8500 & 386 & 75 & 7 (0) \\
+\texttt{site-XA} & \texttt{S / W} & Cho (1.0 s) native & 0.4562 & 461 & 0 & 0 (0) \\
+\texttt{site-XA} & \texttt{S / W} & Lin all native & 0.8631 & 456 & 5 & 1 (0) \\
+\texttt{site-XA} & \texttt{S / W} & A01 (full) & 0.9093 & 266 & 1 & 1 (0) \\
+\texttt{site-XA} & \texttt{S / W} & A01 (plain) & 0.8631 & 423 & 38 & 5 (0) \\
+\texttt{site-XA} & \texttt{S / W} & Learned + fixed gate (\ensuremath{\alpha} = 0.60, full) & 0.6356 & 146 & 0 & 0 (0) \\
+\texttt{site-XA} & \texttt{S / W} & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & 0.8034 & 200 & 0 & 0 (0) \\
+\texttt{site-XA} & \texttt{S / W} & Learned + tuned gate (\ensuremath{\alpha} = 0.95, plain) & 0.8100 & 409 & 52 & 5 (1) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption*{(Continued) Full construction-site association ledger under \texttt{Regime F} and \texttt{Regime S} (\texttt{W} and \texttt{CF2})}
+\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{tabular}{lllrrrl}
+\toprule
+Site & Regime / Protocol & Arm & Effective score threshold & Predicted clusters & Cross-camera hand-off links & Camera pairs covered (\texttt{in emp. graph}) \\
+\midrule
+\texttt{site-XA} & \texttt{S / W} & A01 (180 s horizon, full) & 0.9093 & 301 & 1 & 1 (0) \\
+\texttt{site-XA} & \texttt{S / W} & Learned + additive (full) & 0.9593 & 201 & 0 & 0 (0) \\
+\texttt{site-XA} & \texttt{S / W} & Learned + additive (plain) & 0.9131 & 427 & 34 & 4 (0) \\
+\texttt{site-XA} & \texttt{S / CF2} & A01 (full) & 0.9093 & --- & 1 & --- \\
+\texttt{site-XA} & \texttt{S / CF2} & Learned + additive (full) & 0.9593 & --- & 0 & --- \\
+\texttt{site-XA} & \texttt{S / CF2} & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & 0.8034 & --- & 0 & --- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

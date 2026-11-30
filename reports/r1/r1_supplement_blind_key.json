@@ -1,0 +1,6471 @@
+{
+  "generated_at": "2026-11-29 03:33:33",
+  "deck_hash": "99925e0a89e3",
+  "n_pairs": 315,
+  "n_deid_crops": 120,
+  "pair_records": [
+    {
+      "pair_id": "r1p_0001",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00210",
+        "suhexi_20231216__L32859255__t00072"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_gatea_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0002",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00042",
+        "suhexi_20231216__L32859255__t00015"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0003",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00804",
+        "jinan_20231031__ch14__t00623"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0004",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00993",
+        "jinan_20231031__ch14__t00768"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0005",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch02__t00048",
+        "jinan_20231031__ch12__t01144"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0006",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00906",
+        "jinan_20231031__ch16__t00098"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_matched_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0007",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00268",
+        "suhexi_20231216__L32859255__t00095"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0008",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch02__t00127",
+        "jinan_20231031__ch12__t01058"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0009",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__K98467919__t00017",
+        "suhexi_20231216__L32859191__t00051"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0010",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01437",
+        "jinan_20231031__ch16__t00200"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_matched_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0011",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00259",
+        "suhexi_20231216__L32859191__t00074"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0012",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00449",
+        "jinan_20231031__ch14__t00641"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0013",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01136",
+        "jinan_20231031__ch14__t00862"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0014",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00010",
+        "suhexi_20231216__L32859255__t00002"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0015",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00392",
+        "suhexi_20231216__L32859255__t00130"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0016",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch02__t00144",
+        "jinan_20231031__ch12__t01317"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_matched_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0017",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00319",
+        "jinan_20231031__ch16__t00030"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0018",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00356",
+        "suhexi_20231216__L32859255__t00117"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0019",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01392",
+        "jinan_20231031__ch16__t00235"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0020",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01728",
+        "jinan_20231031__ch16__t00235"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0021",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch02__t00124",
+        "jinan_20231031__ch12__t01125"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_k_gate_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0022",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00169",
+        "jinan_20231031__ch14__t00187"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0023",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00377",
+        "suhexi_20231216__L32859255__t00131"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0024",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00048",
+        "suhexi_20231216__L32859255__t00061"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0025",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00079",
+        "suhexi_20231216__L32859255__t00101"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0026",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00802",
+        "jinan_20231031__ch14__t00623"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0027",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00505",
+        "jinan_20231031__ch14__t00317"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0028",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch11__t00073",
+        "jinan_20231031__ch32__t00228"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "a01_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 5,
+      "n_samp": 5
+    },
+    {
+      "pair_id": "r1p_0029",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00163",
+        "suhexi_20231216__L32859255__t00054"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0030",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00278",
+        "jinan_20231031__ch14__t00331"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0031",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00123",
+        "suhexi_20231216__L32858686__t00125"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_plain_in_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0032",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00010",
+        "suhexi_20231216__L32859255__t00013"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_gatea_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0033",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00074",
+        "suhexi_20231216__L32859255__t00131"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 205.8,
+      "n_pop": 1029,
+      "n_samp": 5
+    },
+    {
+      "pair_id": "r1p_0034",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__K98467919__t00020",
+        "suhexi_20231216__L32859191__t00068"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0035",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00258",
+        "suhexi_20231216__L32859255__t00099"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0036",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00150",
+        "suhexi_20231216__L32859255__t00043"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0037",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00818",
+        "jinan_20231031__ch14__t00491"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0038",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch14__t00394",
+        "jinan_20231031__ch22__t00025"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0039",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00280",
+        "suhexi_20231216__L32859255__t00102"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_gatea_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0040",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch13__t00111",
+        "jinan_20231031__ch14__t00313"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0041",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01203",
+        "jinan_20231031__ch16__t00156"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0042",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00189",
+        "suhexi_20231216__L32859255__t00062"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_plain_in_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0043",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00231",
+        "suhexi_20231216__L32859255__t00101"
+      ],
+      "pool": "agreed_triad",
+      "predicted_by": [
+        "a01_full",
+        "a01_win180_full",
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full",
+        "em_gatea_plain_in_full",
+        "em_puregate_full",
+        "em_puregate_iso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 3,
+      "n_samp": 3
+    },
+    {
+      "pair_id": "r1p_0044",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch14__t01142",
+        "jinan_20231031__ch16__t00167"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_matched_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0045",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01193",
+        "jinan_20231031__ch16__t00211"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0046",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00542",
+        "jinan_20231031__ch22__t00129"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0047",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01588",
+        "jinan_20231031__ch16__t00230"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0048",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00745",
+        "jinan_20231031__ch14__t00839"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_matched_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0049",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00130",
+        "suhexi_20231216__L32859255__t00041"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_plain_in_full",
+        "em_gatea_plain_in_full",
+        "em_puregate_full",
+        "em_puregate_iso_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0050",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00070",
+        "suhexi_20231216__L32859255__t00099"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0051",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00659",
+        "jinan_20231031__ch14__t00466"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0052",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00473",
+        "jinan_20231031__ch14__t00345"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_matched_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0053",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00993",
+        "jinan_20231031__ch14__t00733"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_plain_in_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0054",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01434",
+        "jinan_20231031__ch16__t00230"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0055",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00221",
+        "suhexi_20231216__L32858686__t00166"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0056",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00058",
+        "suhexi_20231216__L32859255__t00094"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0057",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00092",
+        "suhexi_20231216__L32859255__t00029"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0058",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00692",
+        "jinan_20231031__ch14__t00302"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0059",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01079",
+        "jinan_20231031__ch14__t00998"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0060",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01731",
+        "jinan_20231031__ch16__t00233"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0061",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch14__t01164",
+        "jinan_20231031__ch16__t00157"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0062",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858686__t00047",
+        "suhexi_20231216__L32859255__t00069"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "a01_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0063",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00349",
+        "suhexi_20231216__L32859255__t00131"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0064",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00263",
+        "suhexi_20231216__L32859255__t00101"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0065",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00055",
+        "jinan_20231031__ch14__t00122"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0066",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00502",
+        "jinan_20231031__ch14__t00345"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0067",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00043",
+        "suhexi_20231216__L32859255__t00026"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0068",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00239",
+        "suhexi_20231216__L32859255__t00101"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0069",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858686__t00174",
+        "suhexi_20231216__L32859255__t00120"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 205.8,
+      "n_pop": 1029,
+      "n_samp": 5
+    },
+    {
+      "pair_id": "r1p_0070",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01000",
+        "jinan_20231031__ch18__t00147"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0071",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00574",
+        "jinan_20231031__ch14__t00637"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0072",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00023",
+        "suhexi_20231216__L32858686__t00010"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_gatea_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0073",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00259",
+        "suhexi_20231216__L32859255__t00099"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_gatea_full",
+        "em_puregate_full",
+        "em_puregate_iso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0074",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00705",
+        "jinan_20231031__ch14__t00640"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0075",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00302",
+        "suhexi_20231216__L32858686__t00197"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0076",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858681__t00004",
+        "suhexi_20231216__L32859191__t00058"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "a01_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0077",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00617",
+        "jinan_20231031__ch14__t00768"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0078",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch11__t00073",
+        "jinan_20231031__ch32__t00039"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0079",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00149",
+        "suhexi_20231216__L32859255__t00043"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0080",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00378",
+        "suhexi_20231216__L32859255__t00132"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0081",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch22__t00691",
+        "jinan_20231031__ch32__t00377"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0082",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00236",
+        "suhexi_20231216__L32859255__t00080"
+      ],
+      "pool": "agreed_triad",
+      "predicted_by": [
+        "a01_full",
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full",
+        "em_gatea_plain_in_full",
+        "em_puregate_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 3,
+      "n_samp": 3
+    },
+    {
+      "pair_id": "r1p_0083",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01548",
+        "jinan_20231031__ch14__t01253"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0084",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch13__t00016",
+        "jinan_20231031__ch14__t00392"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0085",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00677",
+        "jinan_20231031__ch14__t00320"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0086",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00638",
+        "jinan_20231031__ch14__t00557"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0087",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00325",
+        "jinan_20231031__ch16__t00030"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_plain_in_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0088",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00184",
+        "suhexi_20231216__L32859255__t00071"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0089",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch02__t00138",
+        "jinan_20231031__ch12__t01345"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0090",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01113",
+        "jinan_20231031__ch16__t00114"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0091",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00389",
+        "suhexi_20231216__L32859255__t00138"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0092",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00075",
+        "suhexi_20231216__L32859255__t00031"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0093",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00705",
+        "jinan_20231031__ch14__t00655"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0094",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00268",
+        "suhexi_20231216__L32858686__t00161"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0095",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00085",
+        "suhexi_20231216__L32859255__t00017"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0096",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00213",
+        "suhexi_20231216__L32859191__t00050"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_gatea_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0097",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00354",
+        "suhexi_20231216__L32859255__t00109"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0098",
+      "site": "xian",
+      "site_code": "site-XA",
+      "canonical_pair": [
+        "xian_20231218__AF5939160__t00017",
+        "xian_20231218__AF5939247__t00211"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 166.0,
+      "n_pop": 498,
+      "n_samp": 3
+    },
+    {
+      "pair_id": "r1p_0099",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00685",
+        "jinan_20231031__ch22__t00172"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0100",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00026",
+        "suhexi_20231216__L32859255__t00025"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0101",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01461",
+        "jinan_20231031__ch16__t00175"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0102",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00292",
+        "suhexi_20231216__L32859255__t00116"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_k_gate_full",
+        "em_gatea_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0103",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00228",
+        "suhexi_20231216__L32859191__t00058"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0104",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00083",
+        "suhexi_20231216__L32859255__t00120"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_matched_full",
+        "em_gatea_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0105",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch02__t00127",
+        "jinan_20231031__ch12__t01125"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0106",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01613",
+        "jinan_20231031__ch16__t00186"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0107",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00012",
+        "suhexi_20231216__L32859191__t00002"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0108",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch14__t01315",
+        "jinan_20231031__ch16__t00157"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0109",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00360",
+        "suhexi_20231216__L32859191__t00084"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 205.8,
+      "n_pop": 1029,
+      "n_samp": 5
+    },
+    {
+      "pair_id": "r1p_0110",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01344",
+        "jinan_20231031__ch14__t01027"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0111",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00082",
+        "suhexi_20231216__L32859255__t00121"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0112",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00073",
+        "suhexi_20231216__L32859255__t00099"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0113",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00014",
+        "suhexi_20231216__L32858686__t00024"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0114",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00339",
+        "suhexi_20231216__L32859255__t00109"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_gatea_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0115",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00258",
+        "suhexi_20231216__L32859191__t00079"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0116",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch02__t00135",
+        "jinan_20231031__ch12__t01340"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0117",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00022",
+        "suhexi_20231216__L32859255__t00009"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "a01_full",
+        "a01_win180_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full",
+        "em_puregate_iso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0118",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01348",
+        "jinan_20231031__ch16__t00197"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0119",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00149",
+        "suhexi_20231216__L32859255__t00050"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0120",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00017",
+        "suhexi_20231216__L32859255__t00009"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_gatea_full",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0121",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00298",
+        "suhexi_20231216__L32859255__t00102"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0122",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00329",
+        "suhexi_20231216__L32859255__t00115"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "a01_win180_full",
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full",
+        "em_gatea_plain_in_full",
+        "em_puregate_full",
+        "em_puregate_iso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0123",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00347",
+        "suhexi_20231216__L32859255__t00129"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "a01_win180_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_plain_in_full",
+        "em_puregate_iso_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0124",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch22__t00080",
+        "jinan_20231031__ch32__t00165"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0125",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00650",
+        "jinan_20231031__ch14__t00491"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0126",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch14__t01303",
+        "jinan_20231031__ch16__t00230"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0127",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00672",
+        "jinan_20231031__ch14__t00420"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0128",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00293",
+        "suhexi_20231216__L32859255__t00101"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0129",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00542",
+        "jinan_20231031__ch22__t00148"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0130",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00154",
+        "suhexi_20231216__L32859255__t00052"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0131",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00349",
+        "suhexi_20231216__L32859255__t00117"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0132",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00280",
+        "suhexi_20231216__L32859255__t00098"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0133",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00031",
+        "suhexi_20231216__L32858686__t00016"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0134",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00179",
+        "suhexi_20231216__L32859255__t00053"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0135",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01209",
+        "jinan_20231031__ch16__t00172"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0136",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00349",
+        "suhexi_20231216__L32859255__t00130"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "a01_full",
+        "a01_win180_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full",
+        "em_puregate_full",
+        "em_puregate_iso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0137",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00348",
+        "suhexi_20231216__L32859255__t00114"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0138",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00057",
+        "suhexi_20231216__L32859255__t00019"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0139",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__K98467919__t00011",
+        "suhexi_20231216__L32859191__t00019"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0140",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01613",
+        "jinan_20231031__ch16__t00161"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0141",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00022",
+        "suhexi_20231216__L32859255__t00008"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_gatea_full",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0142",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch02__t00123",
+        "jinan_20231031__ch12__t01122"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_gatea_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 5,
+      "n_samp": 5
+    },
+    {
+      "pair_id": "r1p_0143",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00058",
+        "suhexi_20231216__L32859255__t00099"
+      ],
+      "pool": "agreed_triad",
+      "predicted_by": [
+        "a01_full",
+        "a01_win180_full",
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full",
+        "em_gatea_plain_in_full",
+        "em_puregate_full",
+        "em_puregate_iso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 3,
+      "n_samp": 3
+    },
+    {
+      "pair_id": "r1p_0144",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00318",
+        "suhexi_20231216__L32859255__t00106"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_k_gate_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0145",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00262",
+        "suhexi_20231216__L32859255__t00096"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0146",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00083",
+        "suhexi_20231216__L32859255__t00115"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0147",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00676",
+        "jinan_20231031__ch14__t00306"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0148",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00677",
+        "jinan_20231031__ch14__t00444"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0149",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00380",
+        "suhexi_20231216__L32859255__t00120"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0150",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01080",
+        "jinan_20231031__ch16__t00195"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "a01_full",
+        "em_bonus_k_gate_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 5,
+      "n_samp": 5
+    },
+    {
+      "pair_id": "r1p_0151",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00227",
+        "suhexi_20231216__L32859191__t00050"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0152",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01223",
+        "jinan_20231031__ch16__t00193"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0153",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00698",
+        "jinan_20231031__ch14__t00444"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0154",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00023",
+        "suhexi_20231216__L32858686__t00047"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_puregate_iso_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0155",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00067",
+        "suhexi_20231216__L32859255__t00095"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0156",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00203",
+        "jinan_20231031__ch14__t01164"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0157",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00101",
+        "suhexi_20231216__L32859255__t00043"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0158",
+      "site": "xian",
+      "site_code": "site-XA",
+      "canonical_pair": [
+        "xian_20231218__AF5939247__t00188",
+        "xian_20231218__G64279480__t00184"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 166.0,
+      "n_pop": 498,
+      "n_samp": 3
+    },
+    {
+      "pair_id": "r1p_0159",
+      "site": "xian",
+      "site_code": "site-XA",
+      "canonical_pair": [
+        "xian_20231218__AF5939160__t00017",
+        "xian_20231218__AF5939247__t00232"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 166.0,
+      "n_pop": 498,
+      "n_samp": 3
+    },
+    {
+      "pair_id": "r1p_0160",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00338",
+        "suhexi_20231216__L32859255__t00107"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_matched_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0161",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00349",
+        "suhexi_20231216__L32859255__t00120"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 205.8,
+      "n_pop": 1029,
+      "n_samp": 5
+    },
+    {
+      "pair_id": "r1p_0162",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00271",
+        "suhexi_20231216__L32859255__t00099"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_k_gate_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0163",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00265",
+        "suhexi_20231216__L32859191__t00073"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_gatea_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0164",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00361",
+        "suhexi_20231216__L32859255__t00130"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0165",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00258",
+        "suhexi_20231216__L32859191__t00074"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_k_gate_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0166",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00082",
+        "suhexi_20231216__L32859255__t00115"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_matched_full",
+        "em_gatea_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0167",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00079",
+        "suhexi_20231216__L32859255__t00113"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0168",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00072",
+        "jinan_20231031__ch16__t00068"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0169",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00496",
+        "jinan_20231031__ch14__t00343"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 5,
+      "n_samp": 5
+    },
+    {
+      "pair_id": "r1p_0170",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00313",
+        "suhexi_20231216__L32859191__t00079"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0171",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00334",
+        "suhexi_20231216__L32859255__t00116"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0172",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00189",
+        "suhexi_20231216__L32858686__t00054"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0173",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00187",
+        "jinan_20231031__ch16__t00013"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0174",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch02__t00132",
+        "jinan_20231031__ch12__t01418"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0175",
+      "site": "xian",
+      "site_code": "site-XA",
+      "canonical_pair": [
+        "xian_20231218__AF5939247__t00234",
+        "xian_20231218__G64279480__t00229"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0176",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00259",
+        "suhexi_20231216__L32859255__t00116"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "a01_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0177",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00348",
+        "jinan_20231031__ch16__t00032"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0178",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00012",
+        "suhexi_20231216__L32858686__t00016"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 205.8,
+      "n_pop": 1029,
+      "n_samp": 5
+    },
+    {
+      "pair_id": "r1p_0179",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00175",
+        "suhexi_20231216__L32859255__t00015"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "a01_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0180",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00265",
+        "suhexi_20231216__L32859255__t00102"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0181",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00271",
+        "suhexi_20231216__L32859255__t00097"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0182",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00364",
+        "suhexi_20231216__L32859191__t00084"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0183",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch14__t01021",
+        "jinan_20231031__ch16__t00236"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0184",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00686",
+        "jinan_20231031__ch14__t00487"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0185",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00233",
+        "suhexi_20231216__L32859255__t00071"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_matched_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0186",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00267",
+        "suhexi_20231216__L32858686__t00161"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0187",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch16__t00122",
+        "jinan_20231031__ch32__t00036"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "a01_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 5,
+      "n_samp": 5
+    },
+    {
+      "pair_id": "r1p_0188",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch14__t01021",
+        "jinan_20231031__ch16__t00230"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0189",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00230",
+        "suhexi_20231216__L32859255__t00096"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0190",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01246",
+        "jinan_20231031__ch16__t00161"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0191",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00115",
+        "suhexi_20231216__L32859255__t00036"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0192",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00027",
+        "suhexi_20231216__L32859255__t00025"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full"
+      ],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0193",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00646",
+        "jinan_20231031__ch14__t00487"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0194",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00182",
+        "suhexi_20231216__L32859255__t00063"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_gatea_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0195",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00527",
+        "jinan_20231031__ch14__t00274"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0196",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch14__t01082",
+        "jinan_20231031__ch16__t00234"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.533333,
+      "n_pop": 92,
+      "n_samp": 60
+    },
+    {
+      "pair_id": "r1p_0197",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00298",
+        "suhexi_20231216__L32859255__t00106"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0198",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch14__t00448",
+        "jinan_20231031__ch22__t00204"
+      ],
+      "pool": "unlinked_high_cos",
+      "predicted_by": [],
+      "weight": 260.636364,
+      "n_pop": 5734,
+      "n_samp": 22
+    },
+    {
+      "pair_id": "r1p_0199",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00079",
+        "suhexi_20231216__L32859255__t00119"
+      ],
+      "pool": "postclean_triad_disc",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_matched_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full",
+        "em_puregate_full",
+        "em_puregate_iso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 50,
+      "n_samp": 50
+    },
+    {
+      "pair_id": "r1p_0200",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00231",
+        "suhexi_20231216__L32858686__t00166"
+      ],
+      "pool": "new_arm_disc",
+      "predicted_by": [],
+      "weight": 1.509804,
+      "n_pop": 77,
+      "n_samp": 51
+    },
+    {
+      "pair_id": "r1p_0201",
+      "site": "xian",
+      "site_code": "site-XA",
+      "canonical_pair": [
+        "xian_20231218__AF5939247__t00264",
+        "xian_20231218__J72304719__t00062"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "same"
+    },
+    {
+      "pair_id": "r1p_0202",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00357",
+        "suhexi_20231216__L32859255__t00114"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0203",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00109",
+        "jinan_20231031__ch16__t00033"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0204",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00286",
+        "suhexi_20231216__L32859255__t00097"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0205",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00659",
+        "jinan_20231031__ch14__t00435"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0206",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01188",
+        "jinan_20231031__ch16__t00169"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0207",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00213",
+        "suhexi_20231216__L32859255__t00026"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0208",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01434",
+        "jinan_20231031__ch16__t00197"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0209",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01416",
+        "jinan_20231031__ch16__t00201"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0210",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01155",
+        "jinan_20231031__ch14__t00713"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0211",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00659",
+        "jinan_20231031__ch14__t00487"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_plain_in_full",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0212",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00195",
+        "suhexi_20231216__L32859255__t00080"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0213",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01202",
+        "jinan_20231031__ch16__t00167"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0214",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00878",
+        "jinan_20231031__ch14__t00721"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0215",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch02__t00137",
+        "jinan_20231031__ch12__t01363"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0216",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00538",
+        "jinan_20231031__ch22__t00148"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0217",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00641",
+        "jinan_20231031__ch22__t00307"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0218",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00356",
+        "suhexi_20231216__L32859255__t00130"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0219",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00283",
+        "suhexi_20231216__L32859255__t00113"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_plain_in_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0220",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00243",
+        "suhexi_20231216__L32859255__t00085"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "same"
+    },
+    {
+      "pair_id": "r1p_0221",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00705",
+        "jinan_20231031__ch14__t00443"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0222",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00047",
+        "suhexi_20231216__L32859191__t00043"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_k_gate_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0223",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch13__t00009",
+        "jinan_20231031__ch22__t00046"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [
+        "a01_full"
+      ],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "diff"
+    },
+    {
+      "pair_id": "r1p_0224",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00324",
+        "suhexi_20231216__L32859255__t00106"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0225",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00047",
+        "suhexi_20231216__L32859255__t00013"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0226",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00960",
+        "jinan_20231031__ch22__t00398"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0227",
+      "site": "xian",
+      "site_code": "site-XA",
+      "canonical_pair": [
+        "xian_20231218__J72304606__t00004",
+        "xian_20231218__J72304719__t00017"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "diff"
+    },
+    {
+      "pair_id": "r1p_0228",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00318",
+        "suhexi_20231216__L32859255__t00101"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0229",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch02__t00132",
+        "jinan_20231031__ch11__t00121"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "diff"
+    },
+    {
+      "pair_id": "r1p_0230",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00520",
+        "jinan_20231031__ch16__t00058"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0231",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00031",
+        "suhexi_20231216__L32858686__t00031"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0232",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00054",
+        "suhexi_20231216__L32859255__t00017"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0233",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__K98467919__t00022",
+        "suhexi_20231216__L32859191__t00073"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0234",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch13__t00006",
+        "jinan_20231031__ch14__t00195"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [
+        "a01_full",
+        "a01_win180_full"
+      ],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "diff"
+    },
+    {
+      "pair_id": "r1p_0235",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01428",
+        "jinan_20231031__ch16__t00205"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_k_gate_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0236",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00144",
+        "jinan_20231031__ch14__t00071"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_plain_in_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0237",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00234",
+        "jinan_20231031__ch22__t00110"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0238",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00259",
+        "suhexi_20231216__L32859191__t00079"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0239",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch02__t00121",
+        "jinan_20231031__ch12__t01125"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0240",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch16__t00145",
+        "jinan_20231031__ch32__t00032"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0241",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__K98467934__t00122",
+        "suhexi_20231216__L32858686__t00075"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "same"
+    },
+    {
+      "pair_id": "r1p_0242",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00123",
+        "suhexi_20231216__L32858686__t00129"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0243",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00627",
+        "jinan_20231031__ch22__t00320"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0244",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00330",
+        "suhexi_20231216__L32859255__t00114"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0245",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00037",
+        "jinan_20231031__ch16__t00030"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0246",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00154",
+        "suhexi_20231216__L32859255__t00031"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0247",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00123",
+        "suhexi_20231216__L32859255__t00096"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_k_gate_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0248",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00286",
+        "suhexi_20231216__L32859191__t00073"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_k_gate_full",
+        "em_bonus_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0249",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00553",
+        "jinan_20231031__ch16__t00074"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0250",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00010",
+        "suhexi_20231216__L32859255__t00015"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0251",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00227",
+        "suhexi_20231216__L32859255__t00071"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_k_gate_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0252",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01024",
+        "jinan_20231031__ch16__t00114"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0253",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00213",
+        "suhexi_20231216__L32859191__t00058"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0254",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00308",
+        "suhexi_20231216__L32859255__t00107"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "same"
+    },
+    {
+      "pair_id": "r1p_0255",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00280",
+        "suhexi_20231216__L32859255__t00096"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [
+        "a01_full",
+        "a01_win180_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full",
+        "em_puregate_full",
+        "em_puregate_iso_full"
+      ],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "diff"
+    },
+    {
+      "pair_id": "r1p_0256",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00108",
+        "suhexi_20231216__L32858686__t00079"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "same"
+    },
+    {
+      "pair_id": "r1p_0257",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00052",
+        "suhexi_20231216__L32859255__t00018"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0258",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00181",
+        "suhexi_20231216__L32858686__t00128"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0259",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00788",
+        "jinan_20231031__ch14__t00839"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0260",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00204",
+        "suhexi_20231216__L32859255__t00071"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0261",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00511",
+        "jinan_20231031__ch14__t00520"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_matched_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0262",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01246",
+        "jinan_20231031__ch16__t00166"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0263",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00597",
+        "jinan_20231031__ch16__t00068"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_k_gate_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0264",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00024",
+        "suhexi_20231216__L32858686__t00024"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [
+        "a01_full",
+        "a01_win180_full",
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_k_add_full",
+        "em_gatea_plain_in_full",
+        "em_puregate_full",
+        "em_puregate_iso_full"
+      ],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "same"
+    },
+    {
+      "pair_id": "r1p_0265",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00259",
+        "suhexi_20231216__L32859255__t00096"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0266",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00993",
+        "jinan_20231031__ch14__t00594"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_k_gate_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0267",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch04__t00194",
+        "jinan_20231031__ch16__t00266"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "diff"
+    },
+    {
+      "pair_id": "r1p_0268",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00233",
+        "suhexi_20231216__L32859255__t00096"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0269",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00085",
+        "suhexi_20231216__L32859255__t00047"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [
+        "a01_full"
+      ],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "same"
+    },
+    {
+      "pair_id": "r1p_0270",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch02__t00035",
+        "jinan_20231031__ch16__t00075"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "same"
+    },
+    {
+      "pair_id": "r1p_0271",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00830",
+        "jinan_20231031__ch16__t00195"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0272",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00080",
+        "jinan_20231031__ch18__t00030"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [
+        "em_bonus_plain_in_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "diff"
+    },
+    {
+      "pair_id": "r1p_0273",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00650",
+        "jinan_20231031__ch14__t00637"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0274",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00125",
+        "suhexi_20231216__L32858686__t00125"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0275",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00055",
+        "jinan_20231031__ch14__t00387"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [
+        "em_bonus_plain_in_full",
+        "em_gatea_full"
+      ],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "diff"
+    },
+    {
+      "pair_id": "r1p_0276",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00713",
+        "jinan_20231031__ch14__t00594"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0277",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00231",
+        "suhexi_20231216__L32859191__t00058"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "diff"
+    },
+    {
+      "pair_id": "r1p_0278",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00263",
+        "suhexi_20231216__L32859255__t00102"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0279",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00330",
+        "suhexi_20231216__L32859255__t00117"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "same"
+    },
+    {
+      "pair_id": "r1p_0280",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__K98467919__t00011",
+        "suhexi_20231216__L32858686__t00066"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "diff"
+    },
+    {
+      "pair_id": "r1p_0281",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01428",
+        "jinan_20231031__ch16__t00199"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0282",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch02__t00094",
+        "jinan_20231031__ch12__t01415"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0283",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch22__t00048",
+        "jinan_20231031__ch32__t00164"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0284",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32859191__t00082",
+        "suhexi_20231216__L32859255__t00117"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0285",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01218",
+        "jinan_20231031__ch16__t00200"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0286",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00740",
+        "jinan_20231031__ch14__t00744"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0287",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch02__t00120",
+        "jinan_20231031__ch12__t01203"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0288",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00245",
+        "jinan_20231031__ch16__t00030"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0289",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch11__t00037",
+        "jinan_20231031__ch16__t00063"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "same"
+    },
+    {
+      "pair_id": "r1p_0290",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858679__t00017",
+        "suhexi_20231216__L32859191__t00002"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "diff"
+    },
+    {
+      "pair_id": "r1p_0291",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01024",
+        "jinan_20231031__ch16__t00104"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0292",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858686__t00133",
+        "suhexi_20231216__L32859191__t00058"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "diff"
+    },
+    {
+      "pair_id": "r1p_0293",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00354",
+        "suhexi_20231216__L32858686__t00205"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0294",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01613",
+        "jinan_20231031__ch16__t00187"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0295",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01239",
+        "jinan_20231031__ch16__t00161"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0296",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00740",
+        "jinan_20231031__ch14__t00721"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0297",
+      "site": "xian",
+      "site_code": "site-XA",
+      "canonical_pair": [
+        "xian_20231218__AF5939160__t00016",
+        "xian_20231218__J72304606__t00011"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "diff"
+    },
+    {
+      "pair_id": "r1p_0298",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01392",
+        "jinan_20231031__ch16__t00231"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0299",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00223",
+        "suhexi_20231216__L32859255__t00072"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_matched_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0300",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00265",
+        "suhexi_20231216__L32859255__t00131"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "same"
+    },
+    {
+      "pair_id": "r1p_0301",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch14__t00192",
+        "jinan_20231031__ch16__t00013"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0302",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00233",
+        "suhexi_20231216__L32859255__t00094"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0303",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00186",
+        "suhexi_20231216__L32859255__t00067"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [
+        "em_bonus_full",
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_full_iso",
+        "em_gatea_k_add_full",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "same"
+    },
+    {
+      "pair_id": "r1p_0304",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00194",
+        "suhexi_20231216__L32859255__t00060"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0305",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00356",
+        "suhexi_20231216__L32859255__t00121"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [
+        "a01_full",
+        "a01_win180_full",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_k_gate_full",
+        "em_bonus_matched_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full",
+        "em_gatea_plain_in_full",
+        "em_puregate_full",
+        "em_puregate_iso_full"
+      ],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "same"
+    },
+    {
+      "pair_id": "r1p_0306",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00641",
+        "jinan_20231031__ch14__t00768"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0307",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00035",
+        "suhexi_20231216__L32859191__t00043"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [
+        "a01_full",
+        "em_bonus_plain_in_full"
+      ],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "same"
+    },
+    {
+      "pair_id": "r1p_0308",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00650",
+        "jinan_20231031__ch14__t00497"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0309",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__L32858653__t00023",
+        "suhexi_20231216__L32859255__t00012"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_bonus_plain_in_full",
+        "em_gatea_full_iso",
+        "em_gatea_plain_in_full"
+      ],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "same"
+    },
+    {
+      "pair_id": "r1p_0310",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00818",
+        "jinan_20231031__ch14__t00448"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_gatea_k_add_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0311",
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "canonical_pair": [
+        "suhexi_20231216__K98467919__t00016",
+        "suhexi_20231216__L32858686__t00137"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "diff"
+    },
+    {
+      "pair_id": "r1p_0312",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00064",
+        "jinan_20231031__ch16__t00033"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0313",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t01415",
+        "jinan_20231031__ch16__t00197"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_full_iso",
+        "em_bonus_iso_k_gateiso_full",
+        "em_gatea_full_iso"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    },
+    {
+      "pair_id": "r1p_0314",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch11__t00134",
+        "jinan_20231031__ch12__t01553"
+      ],
+      "pool": "intra_rater_retest",
+      "predicted_by": [],
+      "weight": 0.0,
+      "n_pop": 0,
+      "n_samp": 0,
+      "prior_verdict": "diff"
+    },
+    {
+      "pair_id": "r1p_0315",
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "canonical_pair": [
+        "jinan_20231031__ch12__t00475",
+        "jinan_20231031__ch14__t00345"
+      ],
+      "pool": "kmatched_disc",
+      "predicted_by": [
+        "em_bonus_iso_k_gateiso_full"
+      ],
+      "weight": 1.0,
+      "n_pop": 1,
+      "n_samp": 1
+    }
+  ],
+  "deid_records": [
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304585__t00190",
+      "cam": "J72304585",
+      "cell_idx": 5,
+      "k": 12,
+      "crop_uid": "deid_0001"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch14__t00375",
+      "cam": "ch14",
+      "cell_idx": 3,
+      "k": 12,
+      "crop_uid": "deid_0002"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch12__t00153",
+      "cam": "ch12",
+      "cell_idx": 8,
+      "k": 12,
+      "crop_uid": "deid_0003"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch13__t00232",
+      "cam": "ch13",
+      "cell_idx": 6,
+      "k": 9,
+      "crop_uid": "deid_0004"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32859191__t00018",
+      "cam": "L32859191",
+      "cell_idx": 11,
+      "k": 12,
+      "crop_uid": "deid_0005"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch16__t00131",
+      "cam": "ch16",
+      "cell_idx": 3,
+      "k": 6,
+      "crop_uid": "deid_0006"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304585__t00195",
+      "cam": "J72304585",
+      "cell_idx": 11,
+      "k": 12,
+      "crop_uid": "deid_0007"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch04__t00066",
+      "cam": "ch04",
+      "cell_idx": 9,
+      "k": 12,
+      "crop_uid": "deid_0008"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32859255__t00088",
+      "cam": "L32859255",
+      "cell_idx": 0,
+      "k": 5,
+      "crop_uid": "deid_0009"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32859255__t00003",
+      "cam": "L32859255",
+      "cell_idx": 6,
+      "k": 12,
+      "crop_uid": "deid_0010"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858686__t00016",
+      "cam": "L32858686",
+      "cell_idx": 0,
+      "k": 12,
+      "crop_uid": "deid_0011"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32859191__t00068",
+      "cam": "L32859191",
+      "cell_idx": 7,
+      "k": 12,
+      "crop_uid": "deid_0012"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304585__t00001",
+      "cam": "J72304585",
+      "cell_idx": 0,
+      "k": 12,
+      "crop_uid": "deid_0013"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__AF5939247__t00050",
+      "cam": "AF5939247",
+      "cell_idx": 3,
+      "k": 12,
+      "crop_uid": "deid_0014"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00240",
+      "cam": "L32858653",
+      "cell_idx": 0,
+      "k": 12,
+      "crop_uid": "deid_0015"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__G64279480__t00086",
+      "cam": "G64279480",
+      "cell_idx": 7,
+      "k": 12,
+      "crop_uid": "deid_0016"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch22__t00262",
+      "cam": "ch22",
+      "cell_idx": 3,
+      "k": 12,
+      "crop_uid": "deid_0017"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch14__t00932",
+      "cam": "ch14",
+      "cell_idx": 8,
+      "k": 12,
+      "crop_uid": "deid_0018"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__K98467934__t00242",
+      "cam": "K98467934",
+      "cell_idx": 3,
+      "k": 5,
+      "crop_uid": "deid_0019"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304585__t00107",
+      "cam": "J72304585",
+      "cell_idx": 0,
+      "k": 12,
+      "crop_uid": "deid_0020"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00293",
+      "cam": "L32858653",
+      "cell_idx": 3,
+      "k": 7,
+      "crop_uid": "deid_0021"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00063",
+      "cam": "L32858653",
+      "cell_idx": 1,
+      "k": 12,
+      "crop_uid": "deid_0022"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__AF5939247__t00310",
+      "cam": "AF5939247",
+      "cell_idx": 6,
+      "k": 12,
+      "crop_uid": "deid_0023"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__G64279480__t00094",
+      "cam": "G64279480",
+      "cell_idx": 0,
+      "k": 12,
+      "crop_uid": "deid_0024"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304719__t00049",
+      "cam": "J72304719",
+      "cell_idx": 7,
+      "k": 12,
+      "crop_uid": "deid_0025"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch12__t00237",
+      "cam": "ch12",
+      "cell_idx": 8,
+      "k": 12,
+      "crop_uid": "deid_0026"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304719__t00090",
+      "cam": "J72304719",
+      "cell_idx": 0,
+      "k": 12,
+      "crop_uid": "deid_0027"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32859255__t00009",
+      "cam": "L32859255",
+      "cell_idx": 6,
+      "k": 12,
+      "crop_uid": "deid_0028"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304585__t00138",
+      "cam": "J72304585",
+      "cell_idx": 4,
+      "k": 12,
+      "crop_uid": "deid_0029"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__K98467919__t00025",
+      "cam": "K98467919",
+      "cell_idx": 8,
+      "k": 9,
+      "crop_uid": "deid_0030"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858681__t00002",
+      "cam": "L32858681",
+      "cell_idx": 5,
+      "k": 12,
+      "crop_uid": "deid_0031"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858686__t00205",
+      "cam": "L32858686",
+      "cell_idx": 3,
+      "k": 12,
+      "crop_uid": "deid_0032"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00059",
+      "cam": "L32858653",
+      "cell_idx": 9,
+      "k": 12,
+      "crop_uid": "deid_0033"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304585__t00114",
+      "cam": "J72304585",
+      "cell_idx": 3,
+      "k": 12,
+      "crop_uid": "deid_0034"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch16__t00082",
+      "cam": "ch16",
+      "cell_idx": 3,
+      "k": 12,
+      "crop_uid": "deid_0035"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch18__t00220",
+      "cam": "ch18",
+      "cell_idx": 3,
+      "k": 9,
+      "crop_uid": "deid_0036"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch12__t00543",
+      "cam": "ch12",
+      "cell_idx": 5,
+      "k": 12,
+      "crop_uid": "deid_0037"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00396",
+      "cam": "L32858653",
+      "cell_idx": 4,
+      "k": 12,
+      "crop_uid": "deid_0038"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch12__t00511",
+      "cam": "ch12",
+      "cell_idx": 2,
+      "k": 12,
+      "crop_uid": "deid_0039"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00014",
+      "cam": "L32858653",
+      "cell_idx": 0,
+      "k": 6,
+      "crop_uid": "deid_0040"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32859255__t00041",
+      "cam": "L32859255",
+      "cell_idx": 3,
+      "k": 12,
+      "crop_uid": "deid_0041"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch22__t00025",
+      "cam": "ch22",
+      "cell_idx": 9,
+      "k": 12,
+      "crop_uid": "deid_0042"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch32__t00365",
+      "cam": "ch32",
+      "cell_idx": 11,
+      "k": 12,
+      "crop_uid": "deid_0043"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch22__t00628",
+      "cam": "ch22",
+      "cell_idx": 6,
+      "k": 12,
+      "crop_uid": "deid_0044"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858686__t00038",
+      "cam": "L32858686",
+      "cell_idx": 6,
+      "k": 12,
+      "crop_uid": "deid_0045"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__AF5939247__t00194",
+      "cam": "AF5939247",
+      "cell_idx": 2,
+      "k": 12,
+      "crop_uid": "deid_0046"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch12__t00769",
+      "cam": "ch12",
+      "cell_idx": 10,
+      "k": 12,
+      "crop_uid": "deid_0047"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00003",
+      "cam": "L32858653",
+      "cell_idx": 9,
+      "k": 12,
+      "crop_uid": "deid_0048"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch12__t01189",
+      "cam": "ch12",
+      "cell_idx": 6,
+      "k": 12,
+      "crop_uid": "deid_0049"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch14__t01263",
+      "cam": "ch14",
+      "cell_idx": 1,
+      "k": 12,
+      "crop_uid": "deid_0050"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00312",
+      "cam": "L32858653",
+      "cell_idx": 6,
+      "k": 12,
+      "crop_uid": "deid_0051"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__AF5939247__t00421",
+      "cam": "AF5939247",
+      "cell_idx": 10,
+      "k": 12,
+      "crop_uid": "deid_0052"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304719__t00043",
+      "cam": "J72304719",
+      "cell_idx": 2,
+      "k": 12,
+      "crop_uid": "deid_0053"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00087",
+      "cam": "L32858653",
+      "cell_idx": 7,
+      "k": 11,
+      "crop_uid": "deid_0054"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__AF5939247__t00525",
+      "cam": "AF5939247",
+      "cell_idx": 0,
+      "k": 12,
+      "crop_uid": "deid_0055"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00159",
+      "cam": "L32858653",
+      "cell_idx": 11,
+      "k": 12,
+      "crop_uid": "deid_0056"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32859191__t00083",
+      "cam": "L32859191",
+      "cell_idx": 5,
+      "k": 12,
+      "crop_uid": "deid_0057"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__G64279480__t00109",
+      "cam": "G64279480",
+      "cell_idx": 0,
+      "k": 12,
+      "crop_uid": "deid_0058"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch18__t00047",
+      "cam": "ch18",
+      "cell_idx": 9,
+      "k": 12,
+      "crop_uid": "deid_0059"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304585__t00286",
+      "cam": "J72304585",
+      "cell_idx": 8,
+      "k": 12,
+      "crop_uid": "deid_0060"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch14__t01121",
+      "cam": "ch14",
+      "cell_idx": 4,
+      "k": 11,
+      "crop_uid": "deid_0061"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304719__t00137",
+      "cam": "J72304719",
+      "cell_idx": 5,
+      "k": 12,
+      "crop_uid": "deid_0062"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00103",
+      "cam": "L32858653",
+      "cell_idx": 2,
+      "k": 12,
+      "crop_uid": "deid_0063"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00393",
+      "cam": "L32858653",
+      "cell_idx": 5,
+      "k": 12,
+      "crop_uid": "deid_0064"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00355",
+      "cam": "L32858653",
+      "cell_idx": 0,
+      "k": 12,
+      "crop_uid": "deid_0065"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__AF5939247__t00431",
+      "cam": "AF5939247",
+      "cell_idx": 7,
+      "k": 12,
+      "crop_uid": "deid_0066"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch12__t00570",
+      "cam": "ch12",
+      "cell_idx": 0,
+      "k": 12,
+      "crop_uid": "deid_0067"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00280",
+      "cam": "L32858653",
+      "cell_idx": 11,
+      "k": 12,
+      "crop_uid": "deid_0068"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch04__t00027",
+      "cam": "ch04",
+      "cell_idx": 11,
+      "k": 12,
+      "crop_uid": "deid_0069"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch11__t00025",
+      "cam": "ch11",
+      "cell_idx": 7,
+      "k": 12,
+      "crop_uid": "deid_0070"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32859191__t00065",
+      "cam": "L32859191",
+      "cell_idx": 4,
+      "k": 12,
+      "crop_uid": "deid_0071"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304585__t00324",
+      "cam": "J72304585",
+      "cell_idx": 3,
+      "k": 12,
+      "crop_uid": "deid_0072"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304762__t00036",
+      "cam": "J72304762",
+      "cell_idx": 8,
+      "k": 12,
+      "crop_uid": "deid_0073"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch11__t00017",
+      "cam": "ch11",
+      "cell_idx": 7,
+      "k": 12,
+      "crop_uid": "deid_0074"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch12__t01413",
+      "cam": "ch12",
+      "cell_idx": 10,
+      "k": 12,
+      "crop_uid": "deid_0075"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00006",
+      "cam": "L32858653",
+      "cell_idx": 3,
+      "k": 12,
+      "crop_uid": "deid_0076"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__G64279480__t00116",
+      "cam": "G64279480",
+      "cell_idx": 7,
+      "k": 12,
+      "crop_uid": "deid_0077"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch13__t00112",
+      "cam": "ch13",
+      "cell_idx": 2,
+      "k": 12,
+      "crop_uid": "deid_0078"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304585__t00060",
+      "cam": "J72304585",
+      "cell_idx": 5,
+      "k": 10,
+      "crop_uid": "deid_0079"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32859191__t00008",
+      "cam": "L32859191",
+      "cell_idx": 3,
+      "k": 12,
+      "crop_uid": "deid_0080"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00146",
+      "cam": "L32858653",
+      "cell_idx": 1,
+      "k": 10,
+      "crop_uid": "deid_0081"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858686__t00145",
+      "cam": "L32858686",
+      "cell_idx": 4,
+      "k": 12,
+      "crop_uid": "deid_0082"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch12__t01425",
+      "cam": "ch12",
+      "cell_idx": 8,
+      "k": 12,
+      "crop_uid": "deid_0083"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304719__t00069",
+      "cam": "J72304719",
+      "cell_idx": 4,
+      "k": 12,
+      "crop_uid": "deid_0084"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch14__t00826",
+      "cam": "ch14",
+      "cell_idx": 8,
+      "k": 12,
+      "crop_uid": "deid_0085"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00361",
+      "cam": "L32858653",
+      "cell_idx": 4,
+      "k": 5,
+      "crop_uid": "deid_0086"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304719__t00012",
+      "cam": "J72304719",
+      "cell_idx": 8,
+      "k": 12,
+      "crop_uid": "deid_0087"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__AF5939160__t00003",
+      "cam": "AF5939160",
+      "cell_idx": 11,
+      "k": 12,
+      "crop_uid": "deid_0088"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304719__t00024",
+      "cam": "J72304719",
+      "cell_idx": 3,
+      "k": 12,
+      "crop_uid": "deid_0089"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch12__t00169",
+      "cam": "ch12",
+      "cell_idx": 9,
+      "k": 12,
+      "crop_uid": "deid_0090"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304719__t00055",
+      "cam": "J72304719",
+      "cell_idx": 9,
+      "k": 12,
+      "crop_uid": "deid_0091"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch12__t00465",
+      "cam": "ch12",
+      "cell_idx": 10,
+      "k": 12,
+      "crop_uid": "deid_0092"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304719__t00110",
+      "cam": "J72304719",
+      "cell_idx": 6,
+      "k": 12,
+      "crop_uid": "deid_0093"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__AF5939247__t00321",
+      "cam": "AF5939247",
+      "cell_idx": 2,
+      "k": 12,
+      "crop_uid": "deid_0094"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858686__t00103",
+      "cam": "L32858686",
+      "cell_idx": 5,
+      "k": 6,
+      "crop_uid": "deid_0095"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00286",
+      "cam": "L32858653",
+      "cell_idx": 7,
+      "k": 12,
+      "crop_uid": "deid_0096"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__AF5939160__t00016",
+      "cam": "AF5939160",
+      "cell_idx": 6,
+      "k": 9,
+      "crop_uid": "deid_0097"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch14__t00217",
+      "cam": "ch14",
+      "cell_idx": 8,
+      "k": 12,
+      "crop_uid": "deid_0098"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304585__t00373",
+      "cam": "J72304585",
+      "cell_idx": 0,
+      "k": 12,
+      "crop_uid": "deid_0099"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch11__t00140",
+      "cam": "ch11",
+      "cell_idx": 6,
+      "k": 12,
+      "crop_uid": "deid_0100"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00306",
+      "cam": "L32858653",
+      "cell_idx": 11,
+      "k": 12,
+      "crop_uid": "deid_0101"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32859191__t00058",
+      "cam": "L32859191",
+      "cell_idx": 7,
+      "k": 11,
+      "crop_uid": "deid_0102"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch13__t00071",
+      "cam": "ch13",
+      "cell_idx": 5,
+      "k": 12,
+      "crop_uid": "deid_0103"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32858653__t00203",
+      "cam": "L32858653",
+      "cell_idx": 9,
+      "k": 12,
+      "crop_uid": "deid_0104"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch13__t00207",
+      "cam": "ch13",
+      "cell_idx": 0,
+      "k": 12,
+      "crop_uid": "deid_0105"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304762__t00044",
+      "cam": "J72304762",
+      "cell_idx": 6,
+      "k": 12,
+      "crop_uid": "deid_0106"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch22__t00070",
+      "cam": "ch22",
+      "cell_idx": 10,
+      "k": 12,
+      "crop_uid": "deid_0107"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304585__t00392",
+      "cam": "J72304585",
+      "cell_idx": 9,
+      "k": 12,
+      "crop_uid": "deid_0108"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304585__t00092",
+      "cam": "J72304585",
+      "cell_idx": 2,
+      "k": 12,
+      "crop_uid": "deid_0109"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch18__t00131",
+      "cam": "ch18",
+      "cell_idx": 10,
+      "k": 12,
+      "crop_uid": "deid_0110"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304606__t00003",
+      "cam": "J72304606",
+      "cell_idx": 10,
+      "k": 12,
+      "crop_uid": "deid_0111"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch12__t00292",
+      "cam": "ch12",
+      "cell_idx": 4,
+      "k": 12,
+      "crop_uid": "deid_0112"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch11__t00150",
+      "cam": "ch11",
+      "cell_idx": 2,
+      "k": 12,
+      "crop_uid": "deid_0113"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32859255__t00132",
+      "cam": "L32859255",
+      "cell_idx": 4,
+      "k": 12,
+      "crop_uid": "deid_0114"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__G64279480__t00128",
+      "cam": "G64279480",
+      "cell_idx": 7,
+      "k": 12,
+      "crop_uid": "deid_0115"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch12__t01638",
+      "cam": "ch12",
+      "cell_idx": 7,
+      "k": 9,
+      "crop_uid": "deid_0116"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__J72304719__t00066",
+      "cam": "J72304719",
+      "cell_idx": 11,
+      "k": 12,
+      "crop_uid": "deid_0117"
+    },
+    {
+      "site": "xian",
+      "site_code": "site-XA",
+      "tid": "xian_20231218__AF5939247__t00168",
+      "cam": "AF5939247",
+      "cell_idx": 5,
+      "k": 12,
+      "crop_uid": "deid_0118"
+    },
+    {
+      "site": "suhexi",
+      "site_code": "site-SH",
+      "tid": "suhexi_20231216__L32859255__t00095",
+      "cam": "L32859255",
+      "cell_idx": 1,
+      "k": 5,
+      "crop_uid": "deid_0119"
+    },
+    {
+      "site": "jinan_ch",
+      "site_code": "site-JN",
+      "tid": "jinan_20231031__ch14__t00417",
+      "cam": "ch14",
+      "cell_idx": 4,
+      "k": 5,
+      "crop_uid": "deid_0120"
+    }
+  ]
+}

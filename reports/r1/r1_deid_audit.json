@@ -1,0 +1,136 @@
+{
+  "generated_at": "2026-11-30 05:34:32",
+  "upgrade": "precise_face_ensemble_v4",
+  "models": [
+    "face_yolov8m.pt",
+    "yolo11m-pose.pt",
+    "face_detection_yunet_2023mar.onnx"
+  ],
+  "thresholds": {
+    "face_yolov8m_solo": 0.35,
+    "ensemble_agree_upright": {
+      "yolo_min": 0.24,
+      "yunet_min": 0.3
+    },
+    "yunet_pose_verified": {
+      "yunet_min": 0.5,
+      "pose_ant_min": 0.5
+    },
+    "side_profile_pose_assist": {
+      "yolo_min": 0.2,
+      "pose_anterior_min": 0.5
+    },
+    "rear_pose_veto": {
+      "pose_anterior_lt": 0.22,
+      "pose_rear_ge": 0.45,
+      "override_face_conf": 0.65
+    },
+    "torso_veto": {
+      "seq_max_rel_y": 0.28,
+      "ctx_max_rel_y": 0.28,
+      "yolo_override": 0.72
+    }
+  },
+  "kernel": "tight face ellipse (0.46w x 0.46h) + irreversible pixelation (step>=3) + GaussianBlur (sigma>=5.0) + Blake2b +-6 uint8 noise + feathered alpha",
+  "ctx_osd_scrubbed_strips": {
+    "top_y_px": "20..0.115*H",
+    "bottom_y_px": "0.86*H..H"
+  },
+  "access_tier": "Zenodo Restricted Academic Access (non-commercial + non-re-identification covenant)",
+  "total_images": 7168,
+  "elapsed_s": 729.38,
+  "sites": {
+    "site-SH": {
+      "ctx": {
+        "images": 511,
+        "images_with_face_mask": 228,
+        "face_masks_applied": 443,
+        "rear_pose_vetoed": 55,
+        "torso_vetoed": 2,
+        "side_profile_pose_rescued": 40
+      },
+      "seq": {
+        "images": 511,
+        "images_with_face_mask": 415,
+        "face_masks_applied": 2907,
+        "rear_pose_vetoed": 445,
+        "torso_vetoed": 70,
+        "side_profile_pose_rescued": 150
+      }
+    },
+    "site-JN": {
+      "ctx": {
+        "images": 2611,
+        "images_with_face_mask": 155,
+        "face_masks_applied": 227,
+        "rear_pose_vetoed": 10,
+        "torso_vetoed": 0,
+        "side_profile_pose_rescued": 41
+      },
+      "seq": {
+        "images": 2611,
+        "images_with_face_mask": 1776,
+        "face_masks_applied": 9203,
+        "rear_pose_vetoed": 815,
+        "torso_vetoed": 250,
+        "side_profile_pose_rescued": 1017
+      }
+    },
+    "site-XA": {
+      "ctx": {
+        "images": 462,
+        "images_with_face_mask": 66,
+        "face_masks_applied": 84,
+        "rear_pose_vetoed": 18,
+        "torso_vetoed": 4,
+        "side_profile_pose_rescued": 11
+      },
+      "seq": {
+        "images": 462,
+        "images_with_face_mask": 198,
+        "face_masks_applied": 626,
+        "rear_pose_vetoed": 147,
+        "torso_vetoed": 46,
+        "side_profile_pose_rescued": 86
+      }
+    }
+  },
+  "prior_5pt_summary": {
+    "site-SH": {
+      "ctx": {
+        "images": 511,
+        "images_with_face": 364,
+        "masks_applied": 1685
+      },
+      "seq": {
+        "images": 511,
+        "images_with_face": 485,
+        "masks_applied": 4943
+      }
+    },
+    "site-JN": {
+      "ctx": {
+        "images": 2611,
+        "images_with_face": 1162,
+        "masks_applied": 2656
+      },
+      "seq": {
+        "images": 2611,
+        "images_with_face": 2477,
+        "masks_applied": 23517
+      }
+    },
+    "site-XA": {
+      "ctx": {
+        "images": 462,
+        "images_with_face": 279,
+        "masks_applied": 541
+      },
+      "seq": {
+        "images": 462,
+        "images_with_face": 420,
+        "masks_applied": 2253
+      }
+    }
+  }
+}

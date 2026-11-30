@@ -1,0 +1,1359 @@
+{
+ "round": 0,
+ "sections": [
+  {
+   "id": "s1",
+   "title": "1 Introduction",
+   "target": 900,
+   "findings": [
+    {
+     "quote": "the learned topology with the additive prior is not worse than the appearance-only baseline A01 (non-inferiority margin 0.010) in cams11 full, cams16 full and cams16 plain, and undetermined (interval includes 0) in cams11 plain. On the same topology, the tuned gate is higher than A01 in cams11 full, lower in cams11 plain and not distinguishable in both cams16 cells.",
+     "problem": "The additive arm is described with the non-inferiority rule and the gate arm with the robust rule, side by side. A reader comparing the two in cams11 full sees the gate as 'higher' and the additive prior only as 'not worse', although the additive prior's robust verdict there is also 'higher' (borderline). The plan requires both usages to be listed under the same robust rule.",
+     "evidence": "PLAN 2.1 item 2: '两种用法用同一条稳健规则并排列出' and gives the additive robust verdicts 'cams16 两格高于、cams11 full 高于（边界）、cams11 plain 未能区分'. Report 12.3: 1a cams11 full '+0.026 [+0.0003, +0.050] … 成立，稳健判定为高于（边界）'; cams11 plain −0.004 [−0.015, +0.007] (未定 under NI, 未能区分 under the robust rule). Outline item 5 says contributions are 'listed as in plan 2.1 items 1–6'.",
+     "fix": "Keep the non-inferiority verdicts, then add the robust verdicts for both arms in the same cell order. For example: '…undetermined in cams11 plain. Under the robust rule, the additive prior is higher than A01 in cams11 full (borderline) and in both cams16 cells and not distinguishable in cams11 plain; on the same topology the tuned gate is higher in cams11 full, lower in cams11 plain and not distinguishable in both cams16 cells. <!--src: report 12.3; plan 2.1 item 2-->'",
+     "severity": "major"
+    },
+    {
+     "quote": "The vehicle multi-camera systems we read (sampled, not surveyed) apply a transit prior as a gate, mask or time window, alone or with a soft term [Hsu2021TCLM] [Liu2021CrossroadZones] [Lin2024SelfSupCLM]",
+     "problem": "The sentence drops the outline's 'AI City-era (2019-2025)' bound. Without that bound it says that every vehicle system read uses a gate, mask or window, which is false for vehicle sources in the bibliography. The early Bayesian soft line (Huang and Russell; Pasula; Kettnaker and Zabih) is also left out, so soft use appears to come only from re-ID.",
+     "evidence": "Outline item 2: 'The AI City-era vehicle MTMC systems we read (2019-2025; sampled, not surveyed)…; one benchmark baseline instead re-ranks visual matches by transit time [Tang2019CityFlow]'. Bibliography: HuangRussell1997 (vehicles at freeway cameras) is soft_multiplicative, read in full. Tang2019CityFlow: 'PROVID re-ranks visual matches by time/distance ratios'. Kim2026CIM uses soft fusion on its own vehicle set.",
+     "fix": "Write 'The AI City-era vehicle MTMC systems we read (2019–2025; sampled, not surveyed) apply…' and add the outline's exception '; one benchmark baseline instead re-ranks visual matches by transit time [Tang2019CityFlow]'. Restore one sentence on the early Bayesian line from outline item 2: Huang and Russell [HuangRussell1997] and Pasula et al. [Pasula1999IJCAI] treat transit time as a soft likelihood factor, and Kettnaker and Zabih [KettnakerZabih1999] derive a window from the score that prunes only links that cannot win.",
+     "severity": "major"
+    },
+    {
+     "quote": "This absence is conditional: the method sections of [Ryu2026SSRNWorkerCounting], [Khan2026MessagePassing], [KimChi2020MultiCameraEarthmoving], [Wang2025DisjointTransport], [ZhangWu2026IdentityAwareJCEM], [Liu2026UnifiedConstructionReID] and others were not available to us (Section 2.3).",
+     "problem": "'This absence' has no antecedent. The paragraph never states what is absent: neither a timed topology prior in construction work nor a gate-versus-additive comparison. The bounded absence claim that synthesis 5 requires is therefore missing, and only its caveat remains.",
+     "evidence": "Synthesis 5 safe wording: 'Among the construction studies whose methods we could read, we found none that compares gating with additive use of such a prior; the method sections of … were not available to us (abstract, introduction or title only), and further closed papers in these venues were not reachable, so this absence is conditional.' The synthesis also asks the paper to say that any hard-gate statement 'rests on one paper read in full'.",
+     "fix": "Before the caveat, add: 'Among these studies we found none that compares gating with additive use of a topology prior, and the only topology use rests on one building study read in full.' Then continue with the caveat, adding 'and further closed papers in these venues were not reachable'.",
+     "severity": "major"
+    },
+    {
+     "quote": "It can be drawn by hand or partly learned from video without identity labels:",
+     "problem": "The problem paragraph presents topology learning as label-free and does not say that, in this study, the topology's use relies on values tuned on labelled scenes. The outline places that scope qualifier in this item, and the plan bans 'label-free' wording without the tuning qualifier. The qualifier first appears in 1.4.",
+     "evidence": "Outline item 1: '…or adjacency and transition times jointly [Cho2019CVIU]; in this study its use relies on values tuned on labelled scenes of the same network (scope sentence, item 6)'. PLAN 2.2: '“无标签方法”而不加限定：拓扑学习不读身份标签，但 λ、阈值和拟合选项是用同一网络 6 个带真值的场景按 IDF1 选的'.",
+     "fix": "After the [Cho2019CVIU] clause, add: 'In this study the topology is learned without identity labels, but its use relies on values (prior weight, score threshold, fitting options) tuned on labelled scenes of the same network.'",
+     "severity": "minor"
+    },
+    {
+     "quote": "the learned topology is not worse than Cho (1.0 s and 3 s bins; Cho's paper does not give a bin width), Lin all and Lin gt (which uses GT adjacency) in both cams16 cells, and undetermined in both cams11 cells.",
+     "problem": "The sentence lists the comparators one by one and then says 'undetermined in both cams11 cells'. Read per comparator, this is wrong: against Cho (1.0 s) in cams11 plain the row verdict is 'holds' (borderline). Only the cell verdicts 2 and 2w, which take the worst comparator, are undetermined. Claims 2 and 2w are also not named side by side, as PREREG requires in body text and tables.",
+     "evidence": "Report 12.3: '2 本文 − Cho（1.0 s）+ bonus | … | −0.0001 [−0.0099, +0.0100] 2/3；成立，未能区分（边界：下界 −0.0099 对 −δ）'; '2 对 Cho（1.0 s）/ Lin all / Lin gt（非劣，取最差…）… 未定 | 未定'. PREREG 1: '摘要、结论和正文表格里 2 与 2w 总是并排给出'. PLAN 2.1 item 5: '2 与 2w 都成立 … cams11 两格 2 与 2w 都未定（区间含 0）'.",
+     "fix": "Rephrase as: 'claims 2 and 2w (the worst case over Cho 1.0 s, Lin all and Lin gt, and with Cho 3 s added) hold in both cams16 cells, so the learned topology is not worse than each of them (non-inferiority margin 0.010); both are undetermined in both cams11 cells (intervals include 0).' Keep the <!--src: report 12.3--> comment.",
+     "severity": "minor"
+    },
+    {
+     "quote": "against the tuned gate, the additive prior has the higher IDF1 in cams11 plain, cams16 full and cams16 plain with both the learned and the oracle topology; in cams11 full it is not distinguishable with the learned topology and lower with the oracle topology.",
+     "problem": "Full is the pre-specified main setting and plain is secondary, but the sentence mixes the two and puts a secondary cell first. The same applies to item 4: '5 of 8 comparisons' does not say that, in the main setting with the learned topology, both cells are not distinguishable. Claims should be written per cell, main setting first.",
+     "evidence": "PREREG 1: '主设定 = full，plain 为次要' and '“在某相机集上成立”指该相机集的 full 格成立，plain 格的判定紧随其后写出'. PLAN 2.1 item 3 gives full first and marks plain '(次要)'. PLAN 2.1 item 4: '8 个比较里 5 个更高、3 个未能区分（主设定 full 下，本文拓扑两格都未能区分）'. Report 12.4 lists the per-cell hand-off verdicts.",
+     "fix": "Item 3: 'In the main (full) setting the additive prior is higher than the tuned gate in cams16 with both topologies; in cams11 it is not distinguishable with the learned topology and lower with the oracle topology. In plain (secondary) it is higher in both camera sets with both topologies.' Item 4: add '; in the main setting with the learned topology both cells are not distinguishable'.",
+     "severity": "minor"
+    },
+    {
+     "quote": "the Cho and Lin topologies enter with additive scoring and, under plain, with their native scoring (Table 2).",
+     "problem": "The outline's design fact is left out: Cho's native scoring is itself a hard time window, and there are no tuned-gate rows for Cho or Lin. Without it, a reader cannot tell that the only Cho gate in the design is untuned and native.",
+     "evidence": "Outline item 4: 'Cho and Lin enter with additive scoring (full and plain) and their native scoring (plain only; Cho's native scoring is itself a hard time window), with no tuned-gate rows (12.2; PREREG 1)'. PLAN 2.1 item 1 says the same.",
+     "fix": "Write: '…and, under plain only, with their native scoring (Cho's native scoring is itself a hard time window); there are no tuned-gate rows for them (Table 2).'",
+     "severity": "minor"
+    },
+    {
+     "quote": "as history shortens, the tuned gate's mean relative to A01 falls more than the additive prior's, e.g. in cams16 full from −0.020 to −0.087 against +0.028 to +0.011, with values frozen at the full-history choice.",
+     "problem": "The sentence states that the values were frozen but not what that means: how much of the difference comes from the frozen values is not separated. It also omits the plan's caution that history length is not topology completeness. Without these, the descriptive curve can be read as a property of the usages.",
+     "evidence": "Report 12.6: '门控的 α 和 min_score 都停在全历史的选点，没有按 k 重选；这一差别里有多少来自取值，没有分离'. PLAN 2.1 item 7: '差别里有多少来自取值没有分离；“历史长度”不等于“拓扑完整度”'.",
+     "fix": "Append: '; how much of the difference comes from these frozen values is not separated, and history length is not a measure of topology completeness.'",
+     "severity": "minor"
+    },
+    {
+     "quote": "Construction sites and industrial plants are often monitored by many fixed cameras whose views overlap partly or not at all.",
+     "problem": "'Often' is a frequency claim with no count or source. This is generality overreach in the opening sentence.",
+     "evidence": "The writing rules forbid generality words without counts or bounds. No bibliography entry or synthesis passage is cited for how often sites use such camera networks. Synthesis 5 describes only individual studies.",
+     "fix": "Remove the frequency claim: 'On construction sites and in industrial plants, workers may be observed by many fixed cameras whose views overlap partly or not at all.'",
+     "severity": "minor"
+    },
+    {
+     "quote": "one is single-camera [Khan2024DTR].",
+     "problem": "The sentence counts Khan2024DTR among 'the non-retracted construction-community cross-camera papers whose methods we read' and then calls it single-camera. The two statements contradict each other.",
+     "evidence": "Outline item 1: 'one further paper we read is single-camera only [Khan2024DTR]'. Bibliography Khan2024DTR: 'Single-camera tracking-by-detection … No cross-camera association.'",
+     "fix": "Move it out of the cross-camera set: '…[Li2026_ISARC_HRC]. One further construction paper we read is single-camera only [Khan2024DTR].'",
+     "severity": "minor"
+    },
+    {
+     "quote": "Mixed forms multiply a learned transition factor inside a separately chosen window [Gilbert2008CVIU] [Loy2010IJCV].",
+     "problem": "Two examples are presented as the definition of all mixed forms. Other mixed entries in the matrix combine a hard part and a soft part differently, for example an additive KDE term with a conflict mask in Lin2024SelfSupCLM, or soft fusion with a separate gallery gate in Kim2026CIM.",
+     "evidence": "Synthesis 2, Mixed class: '[KettnakerZabih1999] … [Lin2024SelfSupCLM] [Lin2025EASE_usage] [Cheng2023TNNLS_CPGCN] [Tran2024CVPRW_AIC] [Kim2026CIM]'. Outline item 2: 'Some later camera-network work we read combines a transition factor with a separately chosen window'.",
+     "fix": "'Some later camera-network work we read multiplies a learned transition factor inside a separately chosen window [Gilbert2008CVIU] [Loy2010IJCV].'",
+     "severity": "minor"
+    },
+    {
+     "quote": "The contributions, with their evidence levels, are:",
+     "problem": "The section misses the outline's word target and allocation. My count is about 1,044 words without headings or comments, above the upper bound of 1,035 (900 + 15%). The findings list is about 409 words against an allocation of 150. 'Two usages' (about 128 against 200) and 'Gap' (about 123 against 200) are under allocation and drop outline content: [Teng2022AuxInfo], the early Bayesian line, and the sentence that the topology-versus-none comparisons [Cho2017ICCVW] [Cheng2023TNNLS_CPGCN] [Lin2025EASE_usage] [Kim2026CIM] [Specker2022EUSIPCO] never set a soft arm against a hard gate on the same cue.",
+     "evidence": "Outline: '## 1 Introduction (900)'; items 1 (150), 2 (200), 3 (200), 4 (200), 5 (150). Item 3 includes 'Other work compares topology use with no topology … none of these sets a soft arm against a hard gate on the same cue.' The ±15% tolerance comes from the task.",
+     "fix": "Shorten items 1–8 to one clause each with their cell verdicts and move the detail to Section 5. Use the saved words to restore the outline item 3 'topology vs none' sentence and the item 2 sources ([Teng2022AuxInfo], the early Bayesian line). The target total is 765–1,035 words.",
+     "severity": "minor"
+    }
+   ],
+   "log": [
+    {
+     "finding": "1 (major): additive arm given only non-inferiority verdicts beside the gate's robust verdicts",
+     "action": "applied",
+     "reason": "Plan 2.1 item 2 requires both usages listed side by side under the same robust rule. Report 12.3 row 1a gives cams11 full higher (borderline), cams11 plain not distinguishable, and cams16 higher in both cells. Added these after the non-inferiority verdicts, in the same cell order as the gate's, with src plan 2.1 item 2."
+    },
+    {
+     "finding": "2 (major): AI City-era bound, the Tang2019CityFlow exception and the early Bayesian line were missing",
+     "action": "applied",
+     "reason": "Outline item 2 bounds the vehicle sentence to AI City-era systems (2019-2025; sampled, not surveyed) and adds the re-ranking exception [Tang2019CityFlow]. It also includes the early Bayesian soft line. Bibliography: HuangRussell1997 is soft_multiplicative and read in full, Pasula1999IJCAI is probabilistic, and KettnakerZabih1999 is a lossless focus-set window. Added these in compact form. Also restored [ChoYoon2019PRL] for the Cho line, as the outline lists it."
+    },
+    {
+     "finding": "3 (major): 'This absence' had no antecedent",
+     "action": "applied",
+     "reason": "Synthesis 5 safe wording requires the bounded statement 'we found none that compares gating with additive use of such a prior', and also says the hard-filter usage rests on one paper read in full. Added 'None of these compares gating with additive use of a topology prior', marked the Ryu paper as 'read in full', and added 'further closed papers were not reachable'."
+    },
+    {
+     "finding": "4 (minor): no tuning qualifier where label-free topology learning is introduced",
+     "action": "applied",
+     "reason": "Outline item 1 places the scope qualifier there, and plan 2.2 bans 'label-free' without the tuning qualifier. Added the sentence: 'Here the topology is learned without identity labels, but its use relies on values tuned on labelled scenes of the same network.'"
+    },
+    {
+     "finding": "5 (minor): comparator list followed by 'undetermined in both cams11 cells' misreads per comparator; 2 and 2w not named side by side",
+     "action": "applied",
+     "reason": "Report 12.3 shows the Cho 1.0 s row holds (borderline) in cams11 plain, while the cell verdicts 2 and 2w (worst case) are undetermined. PREREG 1 asks for 2 and 2w side by side. Rephrased as claims 2 and 2w, each with its comparator set, holding in both cams16 cells and both undetermined in both cams11 cells."
+    },
+    {
+     "finding": "6 (minor): main setting (full) not put first in item 3; item 4 does not mention the learned-topology full cells",
+     "action": "applied",
+     "reason": "PREREG 1 makes full the main setting and plain secondary, and plan 2.1 items 3 and 4 follow that order. Report 12.3 (1c and the oracle reference row) and 12.4 (learned-topology full cells both not distinguishable) confirm the values. Item 3 is now ordered full then plain. Item 4 now adds 'including both learned-topology full cells'. The 1.5 lead-in also names full as the main setting."
+    },
+    {
+     "finding": "7 (minor): missing that Cho's native scoring is a hard time window and that Cho and Lin have no tuned-gate rows",
+     "action": "applied",
+     "reason": "Outline item 4 and plan 2.1 item 1 state both facts. Added them, with native scoring for plain only."
+    },
+    {
+     "finding": "8 (minor): frozen values' share of the history difference not separated; history length is not completeness",
+     "action": "applied",
+     "reason": "Report 12.6 says the share coming from the frozen values was not separated, and plan 2.1 item 7 says history length is not topology completeness. Added both in a second sentence with its own src comment."
+    },
+    {
+     "finding": "9 (minor): 'often' is an unsourced frequency claim",
+     "action": "applied",
+     "reason": "No source supports the frequency. Changed to 'workers may be observed by many fixed cameras'."
+    },
+    {
+     "finding": "10 (minor): Khan2024DTR counted among the cross-camera papers but called single-camera",
+     "action": "applied",
+     "reason": "Outline item 1 and the bibliography (no cross-camera association) support this. Moved it to its own sentence: 'A further construction paper we read is single-camera only'."
+    },
+    {
+     "finding": "11 (minor): two examples presented as the definition of all mixed forms",
+     "action": "applied",
+     "reason": "Synthesis 2 lists other mixed forms. Changed to 'Some later camera-network work we read multiplies a learned transition factor inside a separately chosen window', matching the outline wording."
+    },
+    {
+     "finding": "12 (minor): section over the word target and allocation; missing 'topology vs none' sentence, Teng and the early Bayesian line",
+     "action": "applied",
+     "reason": "Partly applied. Restored the outline item 3 sentence on topology use against none ([Cho2017ICCVW] [Cheng2023TNNLS_CPGCN] [Lin2025EASE_usage], [Kim2026CIM], [Specker2022EUSIPCO]; 'none of these sets a soft arm against a hard gate on the same cue'), plus [Teng2022AuxInfo] and the early Bayesian line. Cut the 1.1 wording, removed the 'choice is not neutral' design sentence from 1.3 (it belongs in Section 3 and is not in outline item 3), removed the closing Section 2 pointer, and tightened 1.4 and the contribution items. The 765-1,035 target was not fully reached: the revision is 1,158 words including citation keys and about 1,128 without. Outline item 5 and findings 1, 5 and 6 require per-cell verdicts for every confirmatory claim, which cannot fit the 150-word allocation for 1.5 (now about 360 words). Further cuts should be decided against the Section 3/5 overrun noted in the outline."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "2 Related work",
+   "target": 1100,
+   "findings": [
+    {
+     "quote": "Section 3 therefore defines two arms that differ only in usage on a fixed topology and candidate set, and states that the gate arm is itself a window with a time term inside it.",
+     "problem": "Design fact overstated. The two arms differ in more than usage. Their tuning families differ: the gate tunes alpha x min_score over 140 cells and the additive arm tunes lambda x min_score over 100 cells, and on the learned topology the additive row also selects fit options. The paragraph's own previous sentence says the budgets are unequal, so this sentence contradicts it. The candidate sets are also not literally shared. In code, the gate arm's pairs come from the topology windows (gate() replaces the A01 candidate rule), while the additive arm scores inside the A01 candidate set.",
+     "evidence": "outline 4.2 and synthesis 7 give the gate as 140 cells (7 x 20, report 11.2) and the additive as 100 cells (11.4), with 1056 / 297 cells for the learned-topology additive row. outline 3.3 says 's + λ·prior inside the A01 candidate set'. outline 3.4 says 'remove pairs outside the topology's windows'. In src/cnt/assoc.py, scores() (lines 75-93) sets 'if topo is None: ... A01 ... else: S = gate(topo, t, fps, w)', so the gate's pair set comes from the topology windows in gate() (lines 59-72) and not from the A01 rule.",
+     "fix": "Replace the sentence with: \"Section 3 therefore holds the topology fixed and varies the usage: a tuned window with a time term inside it (α·cos + (1−α)·Aff_st) against an additive prior inside the appearance (A01) candidate set, with the unequal tuning budgets reported in Section 4.2.\"",
+     "severity": "major"
+    },
+    {
+     "quote": "transition times per camera pair [Lv2018TFusion] [Li2020JVTC] [Lin2024SelfSupCLM] (the last with camera adjacency given)",
+     "problem": "Lin 2024 learns transition-time densities per self-discovered zone pair, not per camera pair. The phrase 'per camera pair' is accurate only for Lv 2018 and Li 2020.",
+     "evidence": "annotated_bibliography.md Lin2024SelfSupCLM, Prior field: 'pseudo-labels (high-confidence tracklet matches across self-discovered zone pairs); camera adjacency given'. Lin2025EASE_usage, Method field: 'zones by clustering start/end points, zone pairing, Gaussian KDE transition times'.",
+     "fix": "Change to: \"transition times per camera pair [Lv2018TFusion] [Li2020JVTC] or per zone pair with camera adjacency given [Lin2024SelfSupCLM]\".",
+     "severity": "minor"
+    },
+    {
+     "quote": "| [Tang2019CityFlow] | re-ranking by transit time (soft) vs transition model first, then re-identification on confident pairs (gate-like) |",
+     "problem": "PROVID re-ranks visual matches by time/distance ratios, and its prior source is geometry, not a transit-time model. Calling it 're-ranking by transit time' misstates the soft arm.",
+     "evidence": "annotated_bibliography.md Tang2019CityFlow, Method field: 'PROVID re-ranks visual matches by time/distance ratios'. Its Prior field gives the source as 'geometry (PROVID)'. literature_synthesis.md section 3 table, line 122: 're-ranking by time/distance ratios (PROVID, soft)'.",
+     "fix": "Write \"re-ranking by time/distance ratios (soft) vs transition model first, then re-identification on confident pairs (gate-like)\".",
+     "severity": "minor"
+    },
+    {
+     "quote": "forward citations of Cho 2019, Lin 2024, Hsu 2021 and MTMMC were screened by title only",
+     "problem": "This is inaccurate as a blanket statement for MTMMC and Hsu 2021, and it conflicts with subsection 2.2a of the same draft. Three MTMMC citers (GTR-Bench, Syn2RealTrack, SpotOn) were read further. Only the first 79 of Hsu 2021's 80 citers were screened.",
+     "evidence": "literature_synthesis.md section 0, lines 14-16: 'Cho 2019 (63 citers, all screened by title), Lin 2024 (8), Hsu 2021 TCLM (first 79 of 80) and MTMMC (17)'. outline 2.2a: 'the other MTMMC citers (of 17 in the OpenAlex list; GTR-Bench, Syn2RealTrack and SpotOn were read further) were screened by title only'. Draft 2.2a: 'other MTMMC citers were screened by title only'.",
+     "fix": "Write: \"forward citations of Cho 2019 (63), Lin 2024 (8), Hsu 2021 (first 79 of 80) and MTMMC (17; three read further, Section 2.2a) were screened by title\".",
+     "severity": "minor"
+    },
+    {
+     "quote": "Section 3 therefore defines two arms that differ only in usage on a fixed topology and candidate set, and states that the gate arm is itself a window with a time term inside it.",
+     "problem": "Overreach. The two arms do not differ only in usage. Their tuning knobs differ (α × min_score for the gate, λ × min_score for the additive prior), and so do their selection budgets (140 vs 100 cells, and 1056 / 297 cells for the learned-topology additive row). The gate arm also drops pairs outside the window, so the two arms do not score the same candidate set. The writing rules require the unequal budgets to be described as in outline 4.2. This sentence asserts the opposite of what 2.4 says one sentence earlier ('The budgets here are unequal').",
+     "evidence": "Outline 4.2: 'tuned gate α × min_score 140 cells (11.2), additive λ × min_score 100 cells (11.4), so the gate has the larger family on the oracle topology ... and the additive row the larger family on the learned topology'. Synthesis 2 (end): the comparison is 'a tuned window with a time term inside it versus an additive prior inside the appearance candidate set'. Outline 3.4: the gate removes pairs outside the topology's windows.",
+     "fix": "'Section 3 therefore defines two arms on the same topology and the same appearance candidate set (A01). The additive arm adds λ·prior to the appearance score. The gate arm keeps only the pairs inside the topology window and scores them α·cos + (1−α)·Aff_st. The two arms have different tuning knobs and unequal selection budgets (Section 4.2).'",
+     "severity": "major"
+    },
+    {
+     "quote": "[^bounds]: Search bounds. Two literature passes with independent readers and a verifier per reader. Not covered: IEEE Xplore, ACM Digital Library, Springer, ScienceDirect, ASCE Library and Wiley site search; Google Scholar; DBLP keyword search (blocked); most Semantic Scholar keyword queries (rate-limited); main-conference proceedings searched only indirectly; construction conference proceedings not searched systematically.",
+     "problem": "The footnote carries the bounds for every absence statement in Section 2, but it leaves out several synthesis 0 bounds that apply directly to the central claim 'We found no same-topology comparison of a tuned gate with an additive prior'. Missing: (1) arXiv keyword search was only partial (429s); (2) person-domain MTMC trackers with topology or transition priors from the DukeMTMC era onward were not searched systematically beyond the Cho/Jiang citation chains; (3) pre-2015 camera-network work and 2008-2016 strict-vs-relaxed constraint work were not searched systematically; (4) AI City 2019-2023 papers were selected by title and read by keyword-guided extraction, 'so a hard-vs-soft row phrased in unusual terms could be missed', and some 2024-2025 Track 1 papers were keyword-scanned only; (5) citers of st-ReID and TFusion were read only when on arXiv, and SPOT was seen by title only; (6) MTMC and spatio-temporal re-ID surveys were found but not read; (7) non-English venues, a single construction forward-chaining pass, factory or warehouse MTMC outside AEC venues, and the unresolved STCP / RASTF / TCUL. The footnote also says the MTMMC citers were 'screened by title only', but 2.2a reads GTR-Bench, Syn2RealTrack and SpotOn further, and Hsu 2021 had 79 of 80 citers screened.",
+     "evidence": "Synthesis 0 lists all of these items and ends: 'Any absence claim in the paper (\"we found no ...\") must carry these bounds, in a footnote or in Section 2.' Outline 2.2a: 'other MTMMC citers (of 17 ...; GTR-Bench, Syn2RealTrack and SpotOn were read further) were screened by title only'.",
+     "fix": "Add the missing items to the footnote in one or two condensed sentences. At minimum add (2), (3), (4) and (5), which bound the hard-vs-soft absence claim directly. Alternatively, keep the footnote short and point to a supplementary search log that reproduces synthesis 0 in full. Change the citer clause to 'citers of Cho 2019, Lin 2024 and Hsu 2021 (79 of 80) and the MTMMC citers other than the three read further were screened by title only'.",
+     "severity": "major"
+    },
+    {
+     "quote": "Other work compares topology use with no topology [Cho2017ICCVW] [Cheng2023TNNLS_CPGCN] [Lin2025EASE_usage], or sweeps a soft time term from zero while the adjacency requirement stays hard, on synthetic persons only [Specker2022EUSIPCO].",
+     "problem": "The outline makes 2.2's partial comparisons 'paragraph 3 of the introduction, expanded', but two of that paragraph's near-misses are dropped. The first is [Kim2026CIM]: it adds a hard gallery gate built on the same learned transit density its soft fusion uses, together with query merging. A reviewer is most likely to raise this one against the absence claim, and in the draft it appears only in the footnote as 'published version not read', with no account of what it does. The second is Cheng's search-range (gate-width) sweep against other or perturbed topologies. The intro's closing bound, 'none of these sets a soft arm against a hard gate on the same cue', is also missing.",
+     "evidence": "Outline 1 item 3: '... or adds a hard gallery gate together with query merging on its own vehicle data [Kim2026CIM], or sets its learned topology against other or perturbed topologies over search-range (gate-width) settings [Cheng2023TNNLS_CPGCN] ...; none of these sets a soft arm against a hard gate on the same cue.' Synthesis 3: Kim2026CIM Table V is 'a gate-plus-merging ablation, not a soft arm set against a hard gate'. Bibliography Kim2026CIM: 'The CIM ablation bundles gating with query merging.'",
+     "fix": "Add: 'One vehicle study adds a hard gallery gate on its learned transit density together with query merging, so the gate's own effect is not separated and its prior comes from labelled identities [Kim2026CIM]; another sweeps the search range of its learned topology against other or perturbed topologies [Cheng2023TNNLS_CPGCN]. None of these sets a soft arm against a hard gate on the same cue.'",
+     "severity": "major"
+    },
+    {
+     "quote": "In the earliest camera-network work we read, appearance and transit time were already combined probabilistically.",
+     "problem": "The writing rules ask for a third-person register ('this study'), and the paper has a single author. The draft uses first person throughout: 'we read' (about 10 times), 'we found', 'we could read', 'our own reading', 'available to us'.",
+     "evidence": "Writing rules: 'third person (\"this study\")'. Paper configuration record: Co-Authors 'single-author'.",
+     "fix": "Rephrase in the third person while keeping the bounded meaning. Examples: 'In the earliest camera-network work read for this study ...'; 'This study found no same-topology comparison of a tuned gate with an additive prior'; 'is this study's reading'; 'were not accessible for this study'. Keep the synthesis 3 and 5 safe wordings unchanged apart from the grammatical person.",
+     "severity": "minor"
+    },
+    {
+     "quote": "### 2.2a Same network and AI City people tracking",
+     "problem": "The section total excluding the partial-comparison table and the footnote (about 1,168 words) is inside 1,100 ±15%. Measured on the writer's draft copy, the subsections are not: 2.2a has about 141 words against a target of 100 (+41%) and 2.1 about 228 against 300 (−24%). Counting the partial-comparison table (91 words) and the footnote (about 108), the whole section is about 1,367 words, 24% over target. The configuration record counts 'main text without references and appendix', and that includes footnotes.",
+     "evidence": "Outline: '2.1 ... (300)', '2.2a ... (100)', '## 2 Related work (1,100)'. Configuration record: 'main text without references and appendix'. A word count of scratchpad/draft1/sec2_related_work.md (comments and keys stripped) gives 2.1 228, 2.2a 141, 2.2 448, 2.3 227, 2.4 121, table 91, footnote ~108.",
+     "fix": "Cut 2.2a to about 100 words, for example by merging the SpotOn and Syn2RealTrack clauses and shortening the ReWorld-Track sentence. Use the freed words in 2.1, or decide explicitly whether the table and footnote count and trim 2.2 so the section stays within 1,265 words with them.",
+     "severity": "minor"
+    },
+    {
+     "quote": "| [Tang2019CityFlow] | re-ranking by transit time (soft) vs transition model first, then re-identification on confident pairs (gate-like) |",
+     "problem": "The soft arm in CityFlow (PROVID) re-ranks by time/distance ratios, and its prior source is geometry. 'Transit time' describes a different cue.",
+     "evidence": "Synthesis 3 table: 're-ranking by time/distance ratios (PROVID, soft)'. Bibliography Tang2019CityFlow: 'PROVID re-ranks visual matches by time/distance ratios'; prior source '... / geometry (PROVID)'.",
+     "fix": "'re-ranking by time/distance ratios (PROVID, soft) vs transition model first, then re-identification only on confident pairs (2WGMMF, FVS; gate-like)'.",
+     "severity": "minor"
+    },
+    {
+     "quote": "Two abstracts on pedestrians contrast strict and relaxed constraints without a soft arm [Kokura2015PartialRelax] [Kawanishi2017CVPRW_TrajEnsemble]",
+     "problem": "Both entries were read at abstract level only. 'Without a soft arm' can be read as a statement about the papers, which nobody read beyond the abstract. The synthesis restricts the statement to the abstracts and keeps both papers inside the 'not read' bound. Kokura's own verifier says a relevant comparison cannot be ruled out.",
+     "evidence": "Synthesis 3: 'Neither abstract shows a soft arm. Their tables were not read, so they stay in the \"not read\" bound.' Bibliography Kokura2015PartialRelax, round2 verifier: 'the synthesis cannot rule out a relevant comparison here.'",
+     "fix": "'Two pedestrian papers, read at abstract level, contrast strict and relaxed constraints; neither abstract shows a soft arm, and their tables were not read [Kokura2015PartialRelax] [Kawanishi2017CVPRW_TrajEnsemble].'",
+     "severity": "minor"
+    },
+    {
+     "quote": "In the unsupervised re-identification papers we read, transition-time priors are learned from pseudo-labels [Lv2018TFusion] [Li2020JVTC] [Wu2021MGH] [Teng2022AuxInfo].",
+     "problem": "Generality overreach. The sentence implies that every unsupervised re-ID paper read learns such a prior. The synthesis wording is narrower ('recur in the spatio-temporal unsupervised re-ID papers we read (2018-2022)') and warns that how common the practice is was not searched.",
+     "evidence": "Synthesis 1: 'Transition-time priors learned from pseudo-labels recur in the spatio-temporal unsupervised re-ID papers we read (2018-2022) ... Not \"routine\" or \"standard\": how common this is was not searched (plan 3.4).'",
+     "fix": "'Four spatio-temporal unsupervised re-identification papers read for this study (2018-2022) learn transition-time priors from pseudo-labels [Lv2018TFusion] [Li2020JVTC] [Wu2021MGH] [Teng2022AuxInfo].'",
+     "severity": "minor"
+    },
+    {
+     "quote": "Most of the studies whose data we read evaluate on their authors' own recordings; Section 7 adds a study on the author's own site.",
+     "problem": "'Most' has no count, no keys and an unclear scope: it drops the 'cross-camera construction' qualifier. The outline-required detail is also missing: two studies also report public re-ID sets, and one uses only simulated (Unity) video.",
+     "evidence": "Outline 2.3: 'The construction studies whose evaluation data we read mostly use recordings their authors made; [Cheng2022WorkerReIDPPE] and [Kim2026DualStageGraph] also report public re-ID sets (RAID, AG-ReID.v2), and [Li2026_ISARC_HRC] uses only simulated (Unity) video'. Synthesis 5 'Evaluation data' lists the four own-recording studies.",
+     "fix": "'Of the cross-camera construction studies whose evaluation data were read, four use recordings their authors made (sites [Cheng2022WorkerReIDPPE] [Kim2026DualStageGraph], an offsite facility [KonstantinouBrilakis2018MatchingAcrossViews], a building [Ryu2025EC3CameraNetwork]); two also report public re-ID sets (RAID, AG-ReID.v2), and [Li2026_ISARC_HRC] uses only simulated (Unity) video. Section 7 adds a study on the author's own site.'",
+     "severity": "minor"
+    },
+    {
+     "quote": "For overlapping views, epipolar constraints serve as hard filters [KonstantinouBrilakis2018MatchingAcrossViews] [Zhang2018MultiViewMatchingISARC].",
+     "problem": "This is phrased as a general practice ('serve') when it rests on two papers. It also loses the safe-wording distinction that only one of the two is a site study; the other was evaluated in an offsite manufacturing facility. In addition, the paragraph's first sentence ('cross-camera matching relies on appearance') stands alone and reads as covering every study read, whereas the safe wording presents appearance, binary adjacency and epipolar filters as alternatives in one sentence.",
+     "evidence": "Synthesis 5 safe wording: '... or, for overlapping views, on epipolar constraints used as hard filters (one site study [Zhang2018MultiViewMatchingISARC] and one study evaluated in an offsite manufacturing facility [KonstantinouBrilakis2018MatchingAcrossViews])'.",
+     "fix": "'For overlapping views, two studies use epipolar constraints as hard filters, one on a site [Zhang2018MultiViewMatchingISARC] and one in an offsite manufacturing facility [KonstantinouBrilakis2018MatchingAcrossViews].' Also start the paragraph with 'cross-camera matching relies on appearance in two studies ...', or follow the safe wording's single-sentence structure.",
+     "severity": "minor"
+    },
+    {
+     "quote": "Non-inferiority reporting follows [Piaggio2012CONSORTNI];",
+     "problem": "The sentence is ambiguous and can be read as saying this study's reporting follows the CONSORT non-inferiority extension. That would be an unverified claim: the guideline is for clinical RCTs, and its items (ITT / per-protocol, clinical margins) have no direct analogue here and must be translated.",
+     "evidence": "Bibliography Piaggio2012CONSORTNI weaknesses: 'Written for clinical RCTs; ITT/per-protocol and clinical-margin guidance has no direct analogue in an algorithm comparison and must be translated explicitly.' Outline 2.4 lists it only as 'non-inferiority reporting [Piaggio2012CONSORTNI]'.",
+     "fix": "'Reporting guidance for non-inferiority comparisons (a pre-stated margin with its rationale and confidence intervals read against it) comes from clinical trials [Piaggio2012CONSORTNI];'",
+     "severity": "minor"
+    },
+    {
+     "quote": "*Table 1. Use of spatio-temporal priors in the entries whose methods were read: hard gate, time window or mask; soft multiplicative or Bayesian; mixed (a soft term inside a gate, or both side by side); learned fusion; additive.",
+     "problem": "The caption does not match the approved Table 1, which is 'prior source × usage × compared hard vs soft'. The caption covers usage only. The partial-comparison table is also given as an 'unnumbered table', which is not among the outline's table IDs (Table 1-5), and Elsevier requires every table to be numbered and cited.",
+     "evidence": "Outline 'Figures and tables': 'Table 1 | Related work: prior source × usage × compared hard vs soft (topology-prior rows counted separately; retracted entry removed) | L | literature matrix'. Writing rules: 'refer to them by the outline IDs (Table 1-5, Fig. 1-5, App. A-G)'.",
+     "fix": "Add the prior-source and 'compared hard vs soft' dimensions to the Table 1 caption. Either fold the five partial comparisons into Table 1 as its 'compared hard vs soft' rows, or make the partial-comparison table a numbered part of Table 1 (e.g. 'Table 1b') and record the change in the outline.",
+     "severity": "minor"
+    },
+    {
+     "quote": "Within those entries, an additive topology or transit-time term on a similarity, distance or raw density scale, inside an appearance candidate set, appears only as one part of mixed systems [Lin2024SelfSupCLM] [Lin2025EASE_usage] [Specker2022EUSIPCO]",
+     "problem": "Outline 2.2 places the two abstract-level fusion entries next to this sentence. They are [Liu2023IoTJ_IMPMCT], which fuses a GIS-derived entrance-topology weight matrix with appearance in a form the abstract does not state (a candidate soft-use example to verify), and [Chen2020JImagingFusion], a linear weighting of appearance with a motion cue. The draft drops both (writer's note). Without [Liu2023IoTJ_IMPMCT], the reader is not told that a possibly additive topology use exists outside 'those entries'.",
+     "evidence": "Outline 2.2: 'at abstract level, [Chen2020JImagingFusion] fuses appearance with a Kalman motion tracker by linear weighting (a motion cue, not a topology prior), and [Liu2023IoTJ_IMPMCT] fuses a GIS-derived entrance-topology weight matrix with appearance in an unstated form; neither method was read.' Synthesis 2: Liu2023 'is a candidate soft-use example to verify, not an additive one.'",
+     "fix": "Add one sentence: 'At abstract level, one study fuses a GIS-derived entrance-topology weight matrix with appearance in an unstated form [Liu2023IoTJ_IMPMCT], and another weights appearance linearly against a motion cue, not a topology prior [Chen2020JImagingFusion]; neither method was read.'",
+     "severity": "minor"
+    }
+   ],
+   "log": [
+    {
+     "finding": "1 (major): the transition sentence says the two arms differ only in usage on a fixed topology and candidate set",
+     "action": "applied",
+     "reason": "Correct. Outline 3.3/3.4, synthesis 2/7 and src/cnt/assoc.py scores() lines 83-88 show the gate takes its pairs from gate() (the topology windows), not from the A01 rule. Tuning families and budgets also differ (140 / 100 / 1056 / 297 cells). The sentence now says Section 3 holds the topology fixed and varies the usage, the tuned window against the additive prior inside the A01 candidate set, and that Section 4.2 reports the unequal budgets. The α·cos + (1−α)·Aff_st description stays in 2.2, which now also says the gate keeps only the pairs inside the window. To save words, the separate 'budgets are unequal' sentence earlier in 2.4 was merged into this one."
+    },
+    {
+     "finding": "5 (major): same as 1, with a fix that puts both arms on the same A01 candidate set",
+     "action": "applied",
+     "reason": "The diagnosis is correct and is merged with finding 1. The proposed fix itself is wrong: it says both arms use 'the same appearance candidate set (A01)', but in assoc.py the gate's pair set comes from the topology windows, not from A01. Finding 1's wording was used instead, and 2.2 says the gate keeps only the pairs inside the window."
+    },
+    {
+     "finding": "2: Lin 2024 learns transition times per zone pair, not per camera pair",
+     "action": "applied",
+     "reason": "Verified in the bibliography's Prior field ('self-discovered zone pairs; camera adjacency given'). Now reads 'per camera pair [Lv2018TFusion] [Li2020JVTC] or per zone pair with camera adjacency given [Lin2024SelfSupCLM]'. Section 1 item 1 of the outline has the same wording and is flagged in the writer notes."
+    },
+    {
+     "finding": "3: CityFlow soft arm is time/distance-ratio re-ranking, not transit time",
+     "action": "applied",
+     "reason": "Verified: the bibliography says 'PROVID re-ranks visual matches by time/distance ratios' with a geometry prior source, and the synthesis 3 table agrees. The Table 1b row is fixed."
+    },
+    {
+     "finding": "10: duplicate of 3, adding PROVID / 2WGMMF, FVS labels",
+     "action": "applied",
+     "reason": "Same correction, merged with 3. The method labels (PROVID; 2WGMMF, FVS) and 'only on confident pairs' come from the synthesis 3 table."
+    },
+    {
+     "finding": "4: footnote says all forward citations, including MTMMC and Hsu 2021, were screened by title only",
+     "action": "applied",
+     "reason": "Verified against synthesis 0 (Hsu: first 79 of 80) and outline 2.2a (three MTMMC citers read further). Now reads 'Citers of Cho 2019, Lin 2024, Hsu 2021 (first 79 of 80) and MTMMC were screened by title, apart from three MTMMC citers (Section 2.2a)'. The citer counts 63/8/17 were left out to save words. Because 2.2a was shortened (finding 9), the screening statement now lives only in the footnote."
+    },
+    {
+     "finding": "6 (major): the footnote leaves out several synthesis 0 bounds that apply directly to the hard-vs-soft absence claim",
+     "action": "applied",
+     "reason": "Correct: synthesis 0 says every absence claim must carry these bounds, and no appendix holds a search log. The footnote now adds: arXiv keyword queries partly rate-limited; DukeMTMC-era person MTMC beyond the Cho/Jiang chains; pre-2015 camera-network work; 2008-2016 strict-vs-relaxed work; non-English construction venues; factory/warehouse MTMC outside AEC venues; AI City 2019-2023 title selection and keyword-guided reading (with the 'unusual terms' caveat); st-ReID/TFusion citers read only when on arXiv; surveys found but not read; STCP/RASTF/TCUL unresolved. It was condensed to 203 words. The keyword-scanned AI City 2024-2025 papers and the single construction chaining pass were left out for length; 2.2a still bounds the AI City statement to 'the papers read'."
+    },
+    {
+     "finding": "7 (major): Kim2026CIM, the Cheng gate-width sweep and the 'none of these' bound are missing",
+     "action": "applied",
+     "reason": "Verified against outline item 3 and synthesis 3, and the bibliography says Kim2026CIM 'bundles gating with query merging' with a prior learned from labelled identities. Added 'One vehicle study adds a hard gallery gate on a transit density learned from labelled identities, together with query merging, so the gate's own effect is not separated [Kim2026CIM]; another sweeps the search range of its learned topology against other or perturbed topologies [Cheng2023TNNLS_CPGCN]', plus 'None of these sets a soft arm against a hard gate on the same cue.' That sentence was placed before the Kokura/Kawanishi abstracts, so it does not claim anything about papers that were read only at abstract level."
+    },
+    {
+     "finding": "8: first person used throughout despite the third-person rule (single author)",
+     "action": "applied",
+     "reason": "The writing rules require the third person, and the configuration record says single-author. Every 'we read / we found / we could read / our own reading / available to us' was rewritten ('read for this study', 'This study found no ...', 'this study's reading', 'could be read', 'were not available'). The bounded meaning of the synthesis safe wordings is unchanged."
+    },
+    {
+     "finding": "9: subsection lengths off target; with table and footnote the section is 24% over",
+     "action": "applied",
+     "reason": "Partly applied. 2.2a was cut from 141 to 132 words: the GTR-Bench, SpotOn and Syn2RealTrack clauses were merged, and the citer-screening clause moved to the footnote. The Table 1 lead-in sentence was removed and the caption shortened. The duplicate α description in 2.4 was dropped, and the footnote was held to 203 words despite finding 6. The body, keys stripped, is still 1,322 words, about 57 over 1,265, because findings 6, 7, 13, 14 and 17 add required content. Whether the table and footnote count is left to assembly, as flagged in the writer notes."
+    },
+    {
+     "finding": "11: Kokura/Kawanishi 'without a soft arm' reads as a claim about unread papers",
+     "action": "applied",
+     "reason": "Verified: synthesis 3 says 'Neither abstract shows a soft arm. Their tables were not read', and Kokura's round-2 verifier says a relevant comparison cannot be ruled out. The text uses the suggested wording."
+    },
+    {
+     "finding": "12: unsupervised re-ID sentence over-generalises",
+     "action": "applied",
+     "reason": "Synthesis 1 limits this to the spatio-temporal unsupervised re-ID papers read (2018-2022) and bans 'routine'. Now reads 'Four spatio-temporal unsupervised re-identification papers read for this study (2018-2022) learn transition-time priors from pseudo-labels', with the same four keys."
+    },
+    {
+     "finding": "13: 'Most of the studies whose data we read' has no scope or keys and drops the outline detail",
+     "action": "applied",
+     "reason": "Verified against outline 2.3 and synthesis 5 'Evaluation data'. The sentence now gives the keys of the four own-recording studies (sites, offsite facility, building), says the two site studies also report RAID and AG-ReID.v2, and says Li2026 uses only simulated (Unity) video. 'Most' was kept, as in the synthesis wording, and 'these studies' refers back to the construction studies read."
+    },
+    {
+     "finding": "14: epipolar sentence stated as general practice; site and offsite distinction lost; appearance sentence reads as covering everything",
+     "action": "applied",
+     "reason": "Verified against the synthesis 5 safe wording. The first sentence now follows its single-sentence structure: appearance [Cheng][Kim], binary adjacency in a building study [Ryu], or, for overlapping views, epipolar hard filters in one site study [Zhang2018] and one offsite manufacturing-facility study [Konstantinou2018]."
+    },
+    {
+     "finding": "15: 'Non-inferiority reporting follows [Piaggio]' can be read as this study following CONSORT",
+     "action": "applied",
+     "reason": "The bibliography notes that the guideline is clinical and must be translated. The paraphrase (pre-stated margin with rationale, CIs read against it) matches items 2b, 12a and 17a in the bibliography entry. Now reads 'Reporting guidance for non-inferiority comparisons, a pre-stated margin with its rationale and confidence intervals read against it, comes from clinical trials'."
+    },
+    {
+     "finding": "16: Table 1 caption covers usage only; the partial-comparison table is unnumbered",
+     "action": "applied",
+     "reason": "The outline Table 1 is 'prior source × usage × compared hard vs soft'. The caption now has panel (a) with all three dimensions and panel (b) for the closest partial comparisons. The table is labelled Table 1b, which keeps the outline ID, and the writer notes ask for the outline to record it."
+    },
+    {
+     "finding": "17: Liu2023IoTJ_IMPMCT and Chen2020JImagingFusion missing next to the additive statement",
+     "action": "applied",
+     "reason": "Outline 2.2 places both entries here, and synthesis 2 calls Liu2023 a candidate soft-use example to verify. Added 'At abstract level, one study fuses a GIS-derived entrance-topology weight matrix with appearance in an unstated form [Liu2023IoTJ_IMPMCT], and another weights appearance linearly against a motion cue, not a topology prior [Chen2020JImagingFusion]; neither method was read.'"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "3 Problem setting and the two ways of using a topology prior",
+   "target": 1300,
+   "findings": [
+    {
+     "quote": "For the learned and oracle topologies, an edge needs at least 3 history transitions and a transition share $p_e \\geq 0.05$; its window is $W_e = [\\mu_e - 2\\sigma_e,\\ \\mu_e + 2\\sigma_e]$ of the history transit times, clipped at 0 unless the edge has overlap transitions; ... <!--src: configs/m3_oracle.yaml; src/cnt/assoc.py-->",
+     "problem": "The rule is stated for the learned topology in every cell, but the frozen learned topology for cams16 full uses different overlap-edge options. There an edge counts as signed (unclipped, overlap allowed) only if more than 25% of its transitions are <= 0, and a signed edge needs at least 10 transitions, not 3. The cited sources (m3_oracle.yaml, the assoc.py defaults) describe only the oracle/M3 rule.",
+     "evidence": "configs/m4.yaml em.cams16.full: {s0: 0.8, lam: 0.1, n_iter: 2, e0_overlap: true, signed_share: 0.25, min_trans_signed: 10}. src/cnt/assoc.py Edge.__init__: signed = (dt <= 0).mean() > signed_share; fit(): an edge needs n >= min_trans_signed when signed. Report section 10, line 486 (cams16: signed_share 0.25, min_trans_signed 10), and line 768: \"只有 cams16 的 E 用了 signed_share 0.25 / min_trans_signed 10\".",
+     "fix": "Add a qualifier and the source, e.g. \"... clipped at 0 unless the edge has overlap transitions (for the learned topology in cams16 full, the m4-v4 fit options apply: an edge is treated as an overlap edge only if more than 25% of its transitions overlap, and such an edge needs at least 10 transitions; report 10). <!--src: configs/m3_oracle.yaml; configs/m4.yaml em; src/cnt/assoc.py; report 10-->\"",
+     "severity": "minor"
+    },
+    {
+     "quote": "main rows use 1.0 s and pre-specified sensitivity rows (\"Cho wide bins\") use 3 s, with the other Cho values not reselected. <!--src: report 11.9, 11.10; PREREG 2-->",
+     "problem": "\"the other Cho values not reselected\" is too broad. Cho's topology values (theta_sim, T_s, sigma_unit_s) were not reselected for 3 s, but the threshold of the native row and lambda/min_score of the wide-bin additive rows were selected separately on tune at 3 s. A reader would take the wide-bin rows as fully untuned at 3 s.",
+     "evidence": "PREREG 2 (line 29): \"Cho 的其余取值不按 3 s 重选，阈值和 λ 在 tune 上按与现有 Cho 行相同的网格单独选\". Report 11.10 (line 896): the native row's min_score was selected on 0-0.95 and the bonus rows on λ {0.01,...,0.5} × min_score {0.75,...,0.95}; line 933: theta_sim / T_s / sigma_unit_s 没有按 3 s 重选.",
+     "fix": "\"... use 3 s; Cho's topology values (θ_sim, T_s, σ_unit) were not reselected for 3 s, while the threshold and λ of these rows were selected on the tune scenes with the same grids as the 1.0 s rows. <!--src: report 11.10; PREREG 2-->\"",
+     "severity": "minor"
+    },
+    {
+     "quote": "Additive and gate rows run under both, with values tuned per protocol and camera set; native Cho and Lin rows run under plain only. <!--src: PREREG 1-->",
+     "problem": "Not every additive or gate row has its values tuned per protocol. The α = 0.6 gate rows keep the thesis α (only min_score was selected). For the Cho/Lin additive rows, the topology values were selected once, by native-scoring IDF1 under plain; only λ and min_score were reselected per protocol. The sentence overstates the per-protocol tuning, a design fact that outline 4.2 says must be disclosed exactly. PREREG 1 also does not support the tuning clause.",
+     "evidence": "PREREG 7 (line 127): \"Cho / Lin 拓扑的取值按各自原文打分、plain 协议下的 IDF1 选，bonus 行只重选 λ 和 min_score\". configs/m4.yaml controls header: \"*_gate_* alpha = thesis value (configs/m3_oracle.yaml alpha, never tuned)\". PREREG 1 lists the rows but says nothing about per-protocol tuning.",
+     "fix": "\"Additive and gate rows run under both; λ (or α for the tuned gate) and the threshold are selected per protocol and camera set, while the Cho and Lin topology values are selected once under plain and the α = 0.6 gate keeps the thesis α (Section 4.2). Native Cho and Lin rows run under plain only. <!--src: PREREG 1, 7-->\"",
+     "severity": "minor"
+    },
+    {
+     "quote": "Every result in this paper is scoped to this front end and to values tuned on labelled scenes of the same network.",
+     "problem": "The scope sentence is too broad. Some results in the paper fall outside it: App. B uses a predicted front end (YOLO11l + ByteTrack), and App. E (A05) uses an untuned α = 0.6 on another inferred topology, where the outline says 'the tuning qualifier of the other rows does not apply'.",
+     "evidence": "Outline Figures and tables, rows App. B and App. E; outline 1 item 6 gives the scope sentence as 'All claims: GT tracklet front end, values tuned on labelled scenes of the same network, one 16-camera network.'",
+     "fix": "Write: \"Unless a section states otherwise (App. B uses a predicted front end; App. E is motivation only), every result in this paper is scoped to this front end, to values tuned on labelled scenes of the same network, and to one 16-camera network.\"",
+     "severity": "minor"
+    },
+    {
+     "quote": "Values the paper does not give were tuned on the tune scenes by native-scoring IDF1 under plain (report 2).",
+     "problem": "This misdescribes the Cho re-implementation in both directions. θ_sim is a value the paper does give (0.7), and it was retuned to 0.45 / 0.55 because the paper's value finds almost no correspondences on OSNet features. Other values the paper does not give were set by this study and never tuned: bin_s = 1.0 s, n_min = 3, max_iter = 10 and the R² formula. The Lin sentence 'Values the paper does not give were tuned on the tune scenes (report 6)' has the same problem: the ρ unit, n_min and the ε sign were set by this study and not tuned (PREREG 7).",
+     "evidence": "Report 2: θ_sim grid 0.4–0.7, and 'the paper's θ_sim = 0.7 ... was chosen on the LOMO + RF score scale (C04) and cannot be carried over'. Report 11.9: 'three scalars the paper does not give were set by us: bin_s = 1.0 s, n_min = 3, max_iter = 10'. PREREG 7: 'values in Lin 2024 set by us (the unit of rho, n_min, the sign of eps) had no sensitivity analysis at all'.",
+     "fix": "For Cho, write: \"θ_sim, T, the σ unit and min_score were tuned on the tune scenes by native-scoring IDF1 under plain (report 2); θ_sim was retuned because the paper's value was set on another score scale. The bin width, n_min and the fit-error formula were set by this study and not tuned (report 11.9).\" For Lin, write: \"The thresholds and bandwidth the paper does not give were tuned on the tune scenes; the ρ unit, n_min and the ε sign were set by this study (report 6; PREREG 7).\"",
+     "severity": "minor"
+    },
+    {
+     "quote": "main rows use 1.0 s and pre-specified sensitivity rows (\"Cho wide bins\") use 3 s, with the other Cho values not reselected.",
+     "problem": "Only Cho's topology values (θ_sim, T, σ unit) were kept from the 1.0 s selection. The min_score of the native row, and λ and min_score of the two additive rows, were reselected on tune at 3 s. As written, the sentence understates what was reselected.",
+     "evidence": "PREREG 2: 'Cho's other values are not reselected for 3 s; the threshold and λ are selected separately on tune with the same grid as the existing Cho rows'. Report 11.10: the native row's min_score was selected on 0–0.95, and the additive rows on λ × min_score.",
+     "fix": "Write: \"... use 3 s, with θ_sim, T and the σ unit kept at their 1.0 s selection and only min_score (and λ for the additive rows) reselected on tune.\"",
+     "severity": "minor"
+    },
+    {
+     "quote": "Every row that uses $\\mathcal{C}$ is affected alike.",
+     "problem": "The gate rows also require b to start strictly after a. `src/cnt/assoc.py` gate multiplies by `fs[ib] > fs[ia]`, so the first-frame truncation applies to the gate rows as well. Read together with 3.4 ('the gate's candidates come from the topology ... not from C'), this sentence implies the gate rows are exempt, which is wrong.",
+     "evidence": "src/cnt/assoc.py line 70: `e.score(...) * (fs[ib][None, :] > fs[ia][:, None])   # b starts after a`. PREREG 7 names only the rows that use the A01 candidate set.",
+     "fix": "Write: \"PREREG 7 records this for every row that uses $\\mathcal{C}$; the gate rows apply the same strict start-frame order (`src/cnt/assoc.py`), so they are affected too.\"",
+     "severity": "minor"
+    },
+    {
+     "quote": "The comparisons in Section 2 change the source, placement or threshold of the prior together with its usage.",
+     "problem": "This generalises over all comparisons in Section 2 and drops one confound from the bounded safe wording: in [Wang2019stReID] both arms are soft. Section 2 also includes comparisons of topology use against no topology. The statement is not bounded to the closest comparisons within the sources read.",
+     "evidence": "Synthesis 3, safe wording: 'Within the sources we could read ..., the closest comparisons each change something besides the gate-versus-score choice: the prior's source, its placement inside a hard window, whether both arms are soft, or a relaxed threshold ...'.",
+     "fix": "Write: \"Within the sources read (Section 2), the closest comparisons each change something besides the gate-versus-score choice: the prior's source, its placement inside a hard window, whether both arms are soft, or a relaxed threshold.\"",
+     "severity": "minor"
+    },
+    {
+     "quote": "into 1.64–1.87 GT tracklets per camera on average (post hoc, tune; s01 within the range).",
+     "problem": "The evidence label is not one of the standard scope labels. It also says 'tune' but brings in s01, a dev scene. Section 16 is post hoc, tune + dev. The same applies to the 16.3 sentence labelled 'post hoc, tune means'.",
+     "evidence": "Rules: post hoc material must carry 'post hoc, tune only' or 'post hoc, tune + dev'. Report section 16 heading: 'post hoc, tune and dev only'. 16.2 lists the s01 GT values 1.74 / 1.65.",
+     "fix": "Write \"(post hoc, tune + dev: range over the tune scenes, s01 within it)\" and \"(post hoc, tune + dev; tune means)\".",
+     "severity": "minor"
+    },
+    {
+     "quote": "*Fig. 1. Pipeline: GT tracklet front end → A01 candidate set → usage arm (additive prior or tuned gate) × topology source (learned, Cho 2019, Lin 2024 `all` / `gt`, oracle).*",
+     "problem": "The caption implies that both arms take the A01 candidate set and that every topology source is crossed with the tuned gate. Section 3.4 states that the gate's candidates come from the topology, not from C, and Section 3.5 states that Cho and Lin have no tuned-gate rows.",
+     "evidence": "Draft 3.4: 'the gate's candidates come from the topology ..., not from C'. Draft 3.5 / PREREG 1: Cho and Lin have native and additive rows only. Outline Table 2: 'usage crossed with topology only for learned and oracle'.",
+     "fix": "Write: \"Fig. 1. Pipeline: GT tracklet front end → additive prior on the A01 candidate set, or tuned gate on the topology's windows; the gate arm is run with the learned and oracle topologies only; Cho 2019 and Lin 2024 (`all` / `gt`) enter with additive and native scoring.\"",
+     "severity": "minor"
+    },
+    {
+     "quote": "The thesis value $\\alpha = 0.6$ is kept as an untuned gate row (point values, App. G).",
+     "problem": "Only the 'ours-topology α = 0.6 gate − A01' difference is reported as point values (PREREG 2 (2)). The α = 0.6 rows of both topologies also enter four pre-specified secondary comparisons (bonus − α = 0.6 gate) with intervals and verdicts. '(point values, App. G)' therefore misstates how these rows are reported.",
+     "evidence": "PREREG 3: secondary pairs include 'bonus − α = 0.6 gate, 4 pairs'. Report 12.5: 'bonus − gate α = 0.6 (IDF1) ... \"higher\" / \"not distinguishable\"'. PREREG 2 (2): point values only for the ours-topology α = 0.6 gate − A01.",
+     "fix": "Write: \"The thesis value α = 0.6 is kept as an untuned gate row for both topologies; it enters pre-specified secondary comparisons (Section 5) and, against A01, point values only (App. G).\"",
+     "severity": "minor"
+    },
+    {
+     "quote": "For the learned and oracle topologies, an edge needs at least 3 history transitions and a transition share $p_e \\geq 0.05$; its window is $W_e = [\\mu_e - 2\\sigma_e,\\ \\mu_e + 2\\sigma_e]$ of the history transit times, clipped at 0 unless the edge has overlap transitions",
+     "problem": "This does not hold for the learned topology in cams16 full. There, an edge counts as an overlap edge (window not clipped) only when more than 25% of its transitions are overlaps, and it then needs at least 10 transitions. The rule as stated is the oracle / m3-oracle-v7 default.",
+     "evidence": "configs/m4.yaml em cams16 full: `signed_share: 0.25, min_trans_signed: 10`. Report 10 (m4-v4 fit options). src/cnt/assoc.py `fit`.",
+     "fix": "Append: \"; for the learned topology, the fit options of Section 3.5 can raise both requirements for overlap edges (in cams16 full: more than 25% overlap transitions and at least 10 transitions; configs/m4.yaml).\"",
+     "severity": "minor"
+    },
+    {
+     "quote": "Lin assumes a given camera adjacency, which MTMMC lacks, so we run `all` (every ordered camera pair) and `gt`",
+     "problem": "The binding writing rules ask for the third person ('this study'). The section uses first person in several places: 'we run', 'In our definition', 'in our implementation', 'our two terms', 'our observation'.",
+     "evidence": "Writing rules: 'third person (\"this study\")'.",
+     "fix": "Write \"this study runs\", \"In this study's definition\", \"in this re-implementation\", \"the two terms here\", \"an observation of this study, not a claim of the cited papers\". Keep \"ours\" only as the defined row label.",
+     "severity": "minor"
+    },
+    {
+     "quote": "About 1,480 words counting each math expression and the two figure captions as single words, near the +15% limit of 1,495.",
+     "problem": "The section sits at the top of the ±15% band, about 1,484 words against a target of 1,300. The approved outline says the main-text overrun of 350 words 'is cut in drafting, first from Sections 3 and 5', so Section 3 should come in at or below its target, not near the upper limit.",
+     "evidence": "Outline, 'Structure and word allocation': 'Total main text 8,350 ... the overrun is cut in drafting, first from Sections 3 and 5.' A recount of scratchpad sec3.md, with comments removed and each math span counted as one word, gives 1,484.",
+     "fix": "Cut to about 1,300 words or fewer. For example: shorten the Kittler/Bayesian paragraph in 3.3 to two sentences, drop the repeated 'Usage is crossed ...' sentence (already in Table 2 and Section 1), and merge the closing transition sentence of 3.6 into one clause.",
+     "severity": "minor"
+    }
+   ],
+   "log": [
+    {
+     "finding": "1. Learned-topology edge rule differs in cams16 full (signed_share 0.25, min_trans_signed 10)",
+     "action": "applied",
+     "reason": "Confirmed: configs/m4.yaml em cams16 full has signed_share 0.25 and min_trans_signed 10; report 10 (line 486) and 11.7 (line 768) say only cams16 E uses them; assoc.py Edge/fit implement it. cams11 full and the plain cells use the default rule. Added one sentence to 3.3 with src configs/m4.yaml em and report 10."
+    },
+    {
+     "finding": "2. 'the other Cho values not reselected' is too broad for the wide-bin rows",
+     "action": "applied",
+     "reason": "Confirmed by PREREG 2 (threshold and lambda reselected on tune with the same grids) and report 11.10. Rewritten: wide-bin rows reselect on tune only the threshold (and lambda for additive rows); merged with finding 6."
+    },
+    {
+     "finding": "3. 3.6 overstates per-protocol tuning of all additive and gate rows",
+     "action": "applied",
+     "reason": "Confirmed: PREREG 7 says Cho/Lin topology values were selected by native-scoring IDF1 under plain and bonus rows reselect only lambda and min_score; configs/m4.yaml controls header says *_gate_* alpha = thesis value, never tuned (only min_score picked). Rewritten in 3.6 with src PREREG 1, 7."
+    },
+    {
+     "finding": "4. Scope sentence too broad (App. B predicted front end, App. E untuned A05)",
+     "action": "applied",
+     "reason": "Confirmed against the outline rows App. B and App. E and outline item 6 (one 16-camera network). Shortened form: 'Except App. B (predicted front end) and App. E (motivation only), every result is scoped to this front end, to values tuned on labelled scenes of the same network, and to one 16-camera network.'"
+    },
+    {
+     "finding": "5. Cho/Lin 'values the paper does not give were tuned' misdescribes both directions",
+     "action": "applied",
+     "reason": "Confirmed: report 2 retuned theta_sim (paper gives 0.7, set on the LOMO+RF scale) along with T, sigma unit and min_score; report 11.9 says bin_s, n_min and max_iter were set by this study; PREREG 7 says Lin's rho unit, n_min and eps sign were set by this study. lin.py shows rho is the density mask threshold, so it is described in words rather than as an undefined symbol."
+    },
+    {
+     "finding": "6. Duplicate of 2 (wide-bin rows reselect min_score and lambda)",
+     "action": "applied",
+     "reason": "Same fix as finding 2; one sentence covers both."
+    },
+    {
+     "finding": "7. Gate rows also require b to start strictly after a (first-frame truncation)",
+     "action": "applied",
+     "reason": "Confirmed: assoc.py line 70 multiplies the edge score by fs[ib] > fs[ia]. Replaced 'Every row that uses C is affected alike' with a sentence saying the gate rows use the same strict start order and are affected too."
+    },
+    {
+     "finding": "8. Opening generalises over all Section 2 comparisons, outside the bounded safe wording",
+     "action": "applied",
+     "reason": "Confirmed against synthesis 3 safe wording. Adapted: kept the bound ('Within the sources read, the closest comparisons each change something besides the gate-versus-score choice (Section 2)'). The four-item list was left to Section 2 to save words, so the sentence no longer omits 'whether both arms are soft' by listing only some confounds."
+    },
+    {
+     "finding": "9. Evidence labels 'post hoc, tune' / 'post hoc, tune means' not standard; s01 is dev",
+     "action": "applied",
+     "reason": "Confirmed: section 16 is post hoc, tune and dev; 16.2 shows the range over 12 tune cells with s01 at 1.74 / 1.65 inside it. Relabelled to 'post hoc, tune + dev' in both places."
+    },
+    {
+     "finding": "10. Fig. 1 caption implies both arms use the A01 candidate set and all sources cross the gate",
+     "action": "applied",
+     "reason": "Confirmed against 3.4 and PREREG 1. Caption rewritten: additive prior on the A01 candidate set, or tuned gate on the topology's windows (learned and oracle topologies only), then the shared back end. The Cho/Lin row list stays in 3.5 and Table 2, to avoid repetition."
+    },
+    {
+     "finding": "11. alpha = 0.6 rows are not reported as point values only",
+     "action": "applied",
+     "reason": "Confirmed: PREREG 3 lists 'bonus minus alpha = 0.6 gate, 4 pairs' as secondary comparisons with verdicts (report 12.5); PREREG 2 (2) gives point values only for the ours-topology alpha = 0.6 gate minus A01. Rewritten for both topologies, with src PREREG 2, 3 and configs/m4.yaml controls."
+    },
+    {
+     "finding": "12. Duplicate of 1 (cams16 full learned-topology fit options)",
+     "action": "applied",
+     "reason": "Same fix as finding 1."
+    },
+    {
+     "finding": "13. First person ('we run', 'our definition', 'our implementation', 'our observation')",
+     "action": "applied",
+     "reason": "Writing rules require third person. Now 'this study runs', 'In this study's definition', 'oscillated here', 'observations of this study, not claims of the cited papers'. 'ours' is kept only as the defined row label."
+    },
+    {
+     "finding": "14. Section near the +15% limit; outline says to cut overruns first from Sections 3 and 5",
+     "action": "applied",
+     "reason": "Partly applied. The fixes for findings 1-11 add required disclosures of about 150 words, and the section was still cut from 1,484 to 1,424 words (same counting). Cuts: the Bayesian/Kittler paragraph trimmed to two sentences; the repeated zone sentence, the plain-chain caveat and the transition sentence of 3.6 dropped; Fig. 2 caption and the 3.5 descriptions tightened. A full cut to 1,300 would have dropped outline-required items (Kim2026CIM framing, A05 disclosure, Eq. 12 caveat) or the accepted disclosures, so it was not done. The result is within the +15% band."
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "4 Pre-specified experimental design",
+   "target": 1000,
+   "findings": [
+    {
+     "quote": "s01 is a dev scene used only to rehearse the frozen pipeline",
+     "problem": "s01 was used for more than the rehearsal. Its overlap statistics fed the cams11 camera choice before the test, and it is the dev scene in the post hoc tune + dev analyses (report sections 16-18 and 20) that the paper reports later.",
+     "evidence": "PREREG 7, third bullet: the cams11 camera choice was based on overlap statistics from s01 and s14. Report headings at lines 1743, 2240, 3229 and 4406 (sections 16, 17, 18, 20) are each labelled post hoc, tune and dev only. Report 11.11 describes the rehearsal.",
+     "fix": "Write: \"s01 is a dev scene; before the test it served as the end-to-end rehearsal of the frozen pipeline (report 11.11), and it is also used in the post hoc tune + dev analyses of Section 6.\" Optionally add s01 to the cams11 sentence in 4.4: \"(from s01 and s14 overlap statistics)\".",
+     "severity": "minor"
+    },
+    {
+     "quote": "the labelled history from which every topology is learned and on which every value is selected",
+     "problem": "Not every value was selected on tune. Several values were fixed by the authors without tuning: Cho's histogram bin width of 1.0 s, n_min = 3 and max_iter = 10; Lin's unspecified values (rho unit, n_min, sign of eps); and the untuned gate's alpha = 0.6, which is the thesis value. The same overstatement appears in 4.2: \"All values were selected on the six labelled tune scenes by mean IDF1\".",
+     "evidence": "Report 11.9: \"三个标量论文没给、由我们定：直方图分箱 bin_s = 1.0 s ... n_min = 3、迭代上限 max_iter = 10\". PREREG 7, last-but-several bullet: Lin 2024 values set by us (rho unit, n_min, eps sign) had no sensitivity analysis. configs/m4.yaml comment line 63: `*_gate_*` alpha = thesis value, never tuned.",
+     "fix": "Write \"on which every tuned value is selected\" in 4.1, and in 4.2 \"All tuned values were selected on the six labelled tune scenes by mean IDF1 ...\". Add one clause that some values were fixed without tuning: Cho's bin width (1.0 s) and two other Cho scalars, Lin's unspecified values, and the untuned gate's α = 0.6 (report 11.9; PREREG 7).",
+     "severity": "minor"
+    },
+    {
+     "quote": "Verdicts use 95% BCa intervals, the bias-corrected intervals of [Efron1987BCa], on fixed-match IDF1, with the basic interval as the stated fallback when a BCa interval is flagged unreliable. <!--src: PREREG 1, 3-->",
+     "problem": "The source comment points to the wrong section. PREREG 1 does not mention BCa, 95% or fixed-match IDF1. These are stated in PREREG 2, and PREREG 3 gives the bca_lo/bca_hi columns and the basic fallback.",
+     "evidence": "PREREG 2, first bullet (line 23): \"区间用固定匹配 IDF1 的 30 s 分块 BCa 95% 区间\". PREREG 3 (line 36): bca_lo / bca_hi, with basic_lo / basic_hi used when bca_reliable = False. PREREG 1 covers only B, seed and block length.",
+     "fix": "Change the comment to <!--src: PREREG 2, 3-->.",
+     "severity": "minor"
+    },
+    {
+     "quote": "s01 is a dev scene used only to rehearse the frozen pipeline",
+     "problem": "The sentence is false. s01 was also used in method design, in the cams11 camera choice and in post hoc analyses. Saying \"only\" makes the dev scene look cleaner than it was, and it contradicts the \"post hoc, tune + dev\" labels used in Section 6 and App. B/D.",
+     "evidence": "Report section 10 design process: \"设计过程（dev s01，阈值在 s01 自身上取最优，偏乐观，只用于定方向）\". PREREG 7: the cams11 choice \"依据 s01、s14 的重叠统计\". Report sections 16-18 and 20 are tune + dev. Outline 4.4 also names the s01/s14 overlap statistics.",
+     "fix": "Write: \"s01 is a dev scene; it guided early design choices and the cams11 camera choice, served as the end-to-end rehearsal of the frozen pipeline (report 11.11), and is used in the post hoc tune + dev analyses of Section 6; it is not a test scene.\" Alternatively, drop \"only\" and add \"among other uses (Section 4.4)\".",
+     "severity": "major"
+    },
+    {
+     "quote": "on which every value is selected",
+     "problem": "This overreaches, and so does the 4.2 opener \"All values were selected on the six labelled tune scenes by mean IDF1\". Some values were not selected on tune. Cho's bin width (1.0 s) and Lin's open values were set by the authors. The oracle's fitting values were taken from m3-oracle-v7 without retuning. The 4.2 opener's \"separately for full and plain\" also clashes with the draft's own later sentence that Cho/Lin topology values were selected on plain only.",
+     "evidence": "PREREG 7: \"Cho 2019 论文未给、由我们定的直方图分箱 bin_s = 1.0 s ... 不是最优\"; \"Lin 2024 中由我们定的值（rho 的单位、n_min、eps 的符号）没有做任何敏感性\". Report section 10, oracle step: \"取 m3-oracle-v7，不重调\". Draft 4.2: \"The Cho and Lin topology values were selected under their native scoring on the plain protocol\".",
+     "fix": "4.1: \"...from which every topology is learned or derived and on which every tuned value is selected\". 4.2: \"All tuned values were selected on the six labelled tune scenes by mean IDF1 (λ, α and min_score separately for full and plain; Cho and Lin topology values on plain only); values the Cho and Lin papers do not give (Cho's bin width, Lin's ρ unit, n_min, ε sign) were set by this study (Section 3.5).\"",
+     "severity": "minor"
+    },
+    {
+     "quote": "asks to keep it if 1c is not \"higher\" in some cell or the tuned gate has the higher IDF1; both occurred in cams11 full.",
+     "problem": "The second condition comes from the oracle reference row, but the sentence does not say so. A reader will apply it to the learned topology. In cams11 full on the learned topology the gate's point IDF1 is higher, but the verdict is \"not distinguishable\". That reading treats a point estimate as a verdict.",
+     "evidence": "PREREG 5: \"调参门控在某格高于 bonus（预期 oracle cams11 full 会出现）\". Report 12.3: oracle reference row, cams11 full, is 低于 (−0.031 [−0.049, −0.013] 0/3). 1c cams11 full is 未能区分 (−0.005).",
+     "fix": "\"...if 1c is not 'higher' in some cell or the tuned gate is higher than the additive prior in some cell; both occurred in cams11 full (1c 'not distinguishable'; oracle reference row 'lower'). <!--src: PREREG 5; report 12.3-->\"",
+     "severity": "minor"
+    },
+    {
+     "quote": "Claim 2 takes the worst non-inferiority verdict of ours against Cho (1.0 s bins), Lin all and Lin gt, each with the additive prior; 2w adds the Cho wide-bin row.",
+     "problem": "PREREG requires Lin gt to be flagged as using GT adjacency wherever claim 2 is defined. The flag is missing here and in Table 2.",
+     "evidence": "PREREG 2: \"主张 2 在某格成立，须对 Cho、Lin all、Lin gt 三个对手同时成立（Lin gt 用了 GT 邻接，单独标注）\". Report 12.3 table row 2 also carries \"Lin gt 用了 GT 邻接\".",
+     "fix": "Write \"...Lin all and Lin gt (which uses GT adjacency), each with the additive prior...\" and add \"Lin gt uses GT adjacency\" to the Table 2 caption.",
+     "severity": "minor"
+    },
+    {
+     "quote": "Cluster-robust tests over-reject with 5 to 30 clusters [CameronGelbachMiller2008], more so when cluster sizes differ [MacKinnonWebb2017Wildly]",
+     "problem": "\"More so\" ties MacKinnon and Webb's result to the 5-30-cluster range. Their result concerns unbalanced versus balanced clusters at 50 clusters, so this extrapolates beyond the source.",
+     "evidence": "Bibliography MacKinnonWebb2017Wildly: \"over-rejection is worse than with 50 balanced clusters (abstract, Sec. 9)\". Synthesis 7: \"with unbalanced clusters CRVE t-tests over-reject\".",
+     "fix": "\"Cluster-robust Wald tests over-reject with few (5-30) clusters [CameronGelbachMiller2008] and also when cluster sizes are unbalanced [MacKinnonWebb2017Wildly]; with three scenes, no scene-level inference is claimed.\"",
+     "severity": "minor"
+    },
+    {
+     "quote": "otherwise a lower bound above −δ gives \"not worse than\" the comparator (non-inferiority margin 0.010); otherwise \"undetermined\" [Piaggio2012CONSORTNI].",
+     "problem": "Placing the citation at the end of the ordered rule suggests CONSORT defines the whole rule. Two parts are this study's own: \"rejected\" first and only on a robust \"lower\", with all three scenes negative. Piaggio supports only the margin and confidence-interval logic and the verdict categories.",
+     "evidence": "Bibliography Piaggio2012CONSORTNI: Figure 1 classifies CI placements as superior / noninferior / inconclusive / inferior relative to zero and the margin. PREREG 9 (a): the ordering is the drafter's own rule.",
+     "fix": "Move the citation to the margin statement: \"The non-inferiority verdict compares the interval with a pre-specified margin [Piaggio2012CONSORTNI] and is applied in this study's order: ...\".",
+     "severity": "minor"
+    },
+    {
+     "quote": "Claim 1 holds in a cell when 1a, ours − A01, is not worse than A01. 1b (learned topology + tuned gate − A01), 1c (ours − learned topology + tuned gate) and the oracle reference row (oracle + additive − oracle + tuned gate, not part of claim 1) take robust verdicts.",
+     "problem": "Several sentences in this paragraph contain verdict labels (\"not worse than\", \"lower\") but have no source comment. A single tag closes the paragraph, and the writing rule requires one after every such sentence.",
+     "evidence": "Writing rules: \"After every sentence that contains a result number or a verdict label, append an HTML comment naming its source\". Only \"<!--src: PREREG 2, 3-->\" follows the paragraph's last sentence.",
+     "fix": "Add <!--src: PREREG 3--> after the claim 1 and 1b/1c sentences and <!--src: PREREG 2, 3--> after the claim 2 and 2/2w sentences.",
+     "severity": "minor"
+    },
+    {
+     "quote": "the cams11 camera choice (partly from s14 overlap statistics)",
+     "problem": "This omits two things: that s01 overlap statistics were also used, and that the choice was checked on all ten scenes. The approved outline 4.4 lists both, and the omission understates how the choice was made.",
+     "evidence": "Outline 4.4: \"the cams11 camera choice from s01/s14 overlap statistics (checked on all 10 scenes)\". PREREG 7: \"依据 s01、s14 的重叠统计并在全部 10 个场景上核对\".",
+     "fix": "\"the cams11 camera choice (from s01 and s14 overlap statistics, checked on all ten scenes)\".",
+     "severity": "minor"
+    },
+    {
+     "quote": "### 4.3 Verdict rules",
+     "problem": "The subsection budgets drift well past the outline. Excluding comments and the table, 4.3 is about 423 words against 300 (+41%) and 4.4 about 344 against 250 (+38%). The section totals about 1,153 words including headings and caption, at the upper edge of 1,000 ±15%. The outline says the overall overrun must be cut, not added to.",
+     "evidence": "Outline section table: 4.1 200, 4.2 250, 4.3 300, 4.4 250, total 1,000. Word count of the scratch copy sec4.md with comments and table rows removed: 4.1 158, 4.2 223, 4.3 423, 4.4 344.",
+     "fix": "Trim 4.3: the robust and non-inferiority rule details can point to Table 4 and the PREREG, and the comparison-count breakdown can go to App. G. Trim 4.4's hand-off F1 definition, which is already given in Section 3. Bring 4.3 to about 330 words and 4.4 to about 280.",
+     "severity": "minor"
+    }
+   ],
+   "log": [
+    {
+     "finding": "1. 's01 is a dev scene used only to rehearse the frozen pipeline': it also fed the cams11 choice and the post hoc tune + dev analyses",
+     "action": "applied",
+     "reason": "Confirmed. PREREG 7 says the cams11 choice used s01 and s14 overlap statistics. The headings of report sections 16-18 and 20 read 仅 tune 和 dev. 'only' is removed. The s01 sentence now names the rehearsal and the tune + dev use (Section 6), and the cams11 use appears in 4.4. I merged this with finding 4."
+    },
+    {
+     "finding": "2. 'every value is selected' / 'All values were selected' overstates: Cho bin width and scalars, Lin open values and the untuned α = 0.6 were set without tuning",
+     "action": "applied",
+     "reason": "Confirmed by report 11.9 (Cho bin_s 1.0 s, n_min, max_iter set by us), PREREG 7 (Lin ρ unit, n_min, ε sign) and report 11.2 (原章节门控的 α = 0.6 从未调过). 4.1 now says 'every tuned value'. 4.2 opens with 'Every tuned value...' and adds one sentence on the values this study set, including the untuned gate's α = 0.6."
+    },
+    {
+     "finding": "3. Source comment on the BCa sentence should be PREREG 2, 3, not PREREG 1, 3",
+     "action": "applied",
+     "reason": "Confirmed. PREREG 2 states the 30 s block BCa 95% interval on fixed-match IDF1, and PREREG 3 gives bca_lo/bca_hi and the basic fallback. The comment now reads PREREG 2, 3. The block-bootstrap sentence keeps PREREG 1 (B, seed, block length)."
+    },
+    {
+     "finding": "4. (major) s01 'only' is false: it also served method design, the cams11 choice and post hoc analyses",
+     "action": "applied",
+     "reason": "Confirmed by the report section 7 design process (dev s01, used to set direction), PREREG 7 and report sections 16-18 and 20. The s01 sentence now says it guided early design choices, was the rehearsal, and is used in the post hoc tune + dev analyses. The cams11 use is stated in 4.4 to avoid repeating it. Applied together with finding 1."
+    },
+    {
+     "finding": "5. 'every value selected' overreaches (Cho/Lin set values, oracle fitting values from m3-oracle-v7); 'separately for full and plain' clashes with Cho/Lin selected on plain only",
+     "action": "applied",
+     "reason": "The values set by this study are handled under finding 2. The 4.1 wording now reads 'learned or derived'. For the clash, 'separately for full and plain' was moved out of the opener and onto the learned-topology fitting options (PREREG 7). The Cho/Lin sentence now says 'plain protocol only'. I did not separately mention the oracle values taken from m3-oracle-v7: report 7 says those values were reused without retuning in M4, so they were not newly selected, and the reworded 'every tuned value' no longer claims otherwise."
+    },
+    {
+     "finding": "6. The second keep-condition comes from the oracle reference row; written loosely it invites applying a point estimate to the learned topology",
+     "action": "applied",
+     "reason": "Confirmed. PREREG 5 says the tuned gate is higher than bonus in some cell (expected oracle cams11 full), and report 12.3 gives the reference row cams11 full as 低于 and 1c cams11 full as 未能区分. The sentence now says 'the tuned gate is higher than the additive prior in some cell' and adds the verdicts '(1c \"not distinguishable\"; oracle + additive − oracle + tuned gate \"lower\")'. Source comment: PREREG 4, 5; report 12.3."
+    },
+    {
+     "finding": "7. Lin gt must be flagged as using GT adjacency in the claim 2 definition and in Table 2",
+     "action": "applied",
+     "reason": "Confirmed by PREREG 2 (Lin gt 用了 GT 邻接，单独标注) and the report 12.3 table row 2. The flag is added to the claim 2 sentence and to the Table 2 caption."
+    },
+    {
+     "finding": "8. 'more so when cluster sizes differ' extrapolates MacKinnon and Webb beyond the source",
+     "action": "applied",
+     "reason": "Confirmed. The verifier note says their result compares 50 unbalanced with 50 balanced clusters, so it does not refine the 5-30 range. The sentence now reads 'over-reject with few (5–30) clusters [CameronGelbachMiller2008] and also when cluster sizes are unbalanced [MacKinnonWebb2017Wildly]'."
+    },
+    {
+     "finding": "9. The Piaggio citation at the end of the ordered rule implies CONSORT defines the whole rule",
+     "action": "applied",
+     "reason": "Confirmed. The bibliography supports the margin and CI-vs-margin logic and the Figure 1 categories, not this study's ordering. The citation is moved to 'compares the interval with a pre-specified margin [Piaggio2012CONSORTNI]', and the ordering is marked 'in this study's order'."
+    },
+    {
+     "finding": "10. Verdict-label sentences in the claims paragraph lack per-sentence source comments",
+     "action": "applied",
+     "reason": "Confirmed against the writing rule. Each sentence in the claims paragraph now has its own comment: claim 1 (PREREG 3), robust rows (PREREG 3), claim 2 (PREREG 2, 3), 2w (PREREG 2), script (PREREG 1). I also added a comment to the merged 3/3 sign-pattern sentence (PREREG 3)."
+    },
+    {
+     "finding": "11. The cams11 choice omits s01 and the ten-scene check required by outline 4.4",
+     "action": "applied",
+     "reason": "Confirmed by outline 4.4 and PREREG 7 (依据 s01、s14 的重叠统计并在全部 10 个场景上核对). The text now reads 'the cams11 camera choice (from s01 and s14 overlap statistics, checked on all ten scenes)'."
+    },
+    {
+     "finding": "12. Subsection budgets overrun (4.3 ~423 vs 300, 4.4 ~344 vs 250); trim 4.3 and 4.4 (hand-off F1 definition already in Section 3)",
+     "action": "applied",
+     "reason": "I applied the trim but adapted it. Excluding comments and table cells, 4.3 went from 429 to 391 and 4.4 from 350 to 323, and the section total is 1,151 (within about 1,000 +15%). The robust-verdict definitions for 1b, 1c, the reference row, 3a and 3b are merged into one sentence. The tune-expectation sentence, the comparison-category breakdown and the closing transition are removed, the sign-pattern note is merged into the few-clusters sentence, and the Table 2 caption is shortened. I rejected one premise: outline section 3 does not define hand-off F1, and outline 4.4 asks for 'hand-off F1 definition and why it is co-reported'. The definition is therefore kept in 4.4, compressed to one sentence. App. G does not hold the comparison breakdown (it holds PREREG 2 tables (1)-(4) and the system-level comparisons), so the breakdown was dropped, not moved there. 4.3 stays above 300 because the outline requires every listed element in it."
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "5 Confirmatory results",
+   "target": 1400,
+   "findings": [
+    {
+     "quote": "Of the verdicts expected in PREREG 4, one differs: 1a in cams11 full was expected to be undetermined and is not worse than A01 (borderline robust verdict higher).",
+     "problem": "PREREG 4 also contains a hand-off F1 verdict expectation that did not hold, so 'one differs' is too strong. The expected-verdict paragraph includes 'the tuned gate's mean is higher than bonus in all 8 cells' (hand-off F1). Report 12.4 shows this held in 7 of 8 cells, with the learned topology cams16 full at +0.003 as the exception. The cams11 plain hand-off expectation ('small positive or near 0') also differs: all three rows came out higher.",
+     "evidence": "PREREG_m4_test.md line 72 lists the expected verdicts, including the hand-off F1 expectation. Report 12.4 (line 1133) gives the 7/8 result. Report 12.4 (line 1131) covers cams11 plain. Report 12.3 (line 1105-1106) restricts 'one differs' to the IDF1 verdicts.",
+     "fix": "Narrow the sentence to IDF1: 'Of the IDF1 verdicts expected in PREREG 4, one differs: ...'. Or add in 5.7: 'PREREG 4 expected the tuned gate's hand-off F1 mean to exceed the additive prior's in all eight cells; this held in seven, the exception being the learned topology in cams16 full (+0.003).' <!--src: report 12.4; PREREG 4-->",
+     "severity": "minor"
+    },
+    {
+     "quote": "against Cho it is higher for both bin widths only in cams16 full and cams11 plain. <!--src: report 12.4-->",
+     "problem": "The draft leaves out a pre-specified caveat. Report 12.4 and PREREG 4 both say the cams11 plain 'higher' against Cho wide bins is not used as a basis, because that row's λ was chosen at 0.02, close to A01. As written, cams11 plain reads as a usable 'higher' against both bin widths.",
+     "evidence": "Report 12.4 line 1129: the cams11 plain wide-bin 'higher' is not used as a basis under the PREREG (that row's λ is 0.02, close to A01). PREREG_m4_test.md line 88 says the same.",
+     "fix": "Append: 'the cams11 plain result against the 3 s bins is not used as a basis, as pre-specified (that row's λ was chosen at 0.02, close to A01).' <!--src: report 12.4; PREREG 4-->",
+     "severity": "minor"
+    },
+    {
+     "quote": "On the GT tracklet front end every row has n_gt = n_pred, so IDP = IDR = IDF1, and Table 3 lists IDF1 only. Hand-off F1 counts hand-off pairs (1128 true pairs in cams11, 2948 in cams16); its precision and recall use different hit definitions, and both are given per scene in App. G.",
+     "problem": "'Table 3 lists IDF1 only' contradicts the draft's own Table 3 caption, which lists IDF1 and hand-off F1. It also departs from the approved outline, which assigns hand-off P/R/F1 to Table 3. Separately, App. G (appendix table 1) holds both pooled and per-scene hand-off P/R, not per-scene only.",
+     "evidence": "Outline line 252: 'Main table: IDF1, IDP, IDR, hand-off P/R/F1, all rows | 12.2 | Table 3'. Report 12.2 line 1022 places pooled and per-scene hand-off P and R in appendix 1 (reports/m4_test_appendix1_m4-v5.csv).",
+     "fix": "Write 'Table 3 gives one identity column (IDF1) and hand-off P, R and F1'. Or, if Table 3 keeps only F1, say 'lists IDF1 and hand-off F1; pooled and per-scene hand-off precision and recall are in App. G' and record the deviation from outline Table 3.",
+     "severity": "minor"
+    },
+    {
+     "quote": "1b is thus lower in 1 of 4 cells, which supports only the reading that the gate's position relative to appearance depends on the cell. Its direction had been seen on the test scenes before this run (Section 4.4).",
+     "problem": "The sentence carries a result count and a verdict label but no <!--src:--> comment, against the writing rule. The same gap appears in 5.4: 'On neither topology is one usage higher in every cell. The counter-example is one cell.' Both sentences carry verdict labels and have no source comment.",
+     "evidence": "The writing rules require an HTML source comment after every sentence with a result number or verdict label. The values are in report 12.3 (lines 1083, 1101); the prior test-side sighting of 1b is in PREREG 7 (line 125).",
+     "fix": "Append '<!--src: report 12.3; PREREG 7-->' after the 1b sentences. Append '<!--src: report 12.3-->' after 'The counter-example is one cell.'",
+     "severity": "minor"
+    },
+    {
+     "quote": "On the oracle topology the tuned gate had the larger selection family (140 cells against 100), so the cell is read as conditional on the disclosed budgets (Section 4.2).",
+     "problem": "The tuning-budget caveat is applied only to the one cell that favours the gate. On the learned topology, the 1c cells where the additive prior is 'higher' had the larger family (1056 / 297 cells against 140), and no caveat is given there. This one-sided disclosure departs from outline 4.2 and the task rule, which require the asymmetry to be described in both directions.",
+     "evidence": "Outline 4.2: 'so the gate has the larger family on the oracle topology (including the counter-example cell) and the additive row the larger family on the learned topology; all budgets reported'. Report 11.4 line 618: em_bonus 1056 / 297 cells; 11.2/15.6: gate 140 cells, additive 100.",
+     "fix": "State both directions in 5.4: 'On the learned topology the additive row had the larger selection family (1056 / 297 cells against 140); on the oracle topology the tuned gate had the larger one (140 against 100). All verdicts in this subsection are conditional on these budgets (Section 4.2).' <!--src: PREREG 7; report 11.2, 11.4-->",
+     "severity": "major"
+    },
+    {
+     "quote": "The preferred usage therefore depends on whether identity consistency or hand-off detection is the target.",
+     "problem": "This states a general practical rule without cells or scope and with an inferential 'therefore'. It rests on hand-off F1, which is co-reported and does not decide claims. It also ignores that on the learned topology the full cells do not distinguish the two usages on hand-off F1. Plan 2.1 item 4 warns against such general hand-off rules, and the outline keeps the practical reading in 8.1, limited to the half-rule.",
+     "evidence": "Plan 2.1 item 4: '所以不写“门控的交接 F1 不低于加性先验”这样的一般规则'; outline 8.1 allows only the half-rule with both qualifiers; outline 5 item 4 (D): 'co-reported, does not decide claims'.",
+     "fix": "Delete the sentence, or replace it with a per-cell description: 'In these cells the two metrics order the usages differently (GT tracklet front end, values tuned on labelled scenes of the same network); Section 8 discusses this without a general rule.'",
+     "severity": "major"
+    },
+    {
+     "quote": "against Cho it is higher for both bin widths only in cams16 full and cams11 plain.",
+     "problem": "The cams11 plain 'higher' against the Cho wide-bin row is counted as a hand-off advantage, but PREREG 4 and report 12.4 say that cell is not to be used as evidence for 'hand-off F1 higher', because that row's λ was selected at 0.02, close to A01.",
+     "evidence": "PREREG 4 line 88: 'plain +0.072 ... 来自宽分箱 Cho + bonus plain 选在 λ = 0.02（接近 A01，交接少）... 不作为“交接 F1 更高”的依据'; report 12.4: 'cams11 plain 对宽分箱的“更高”按预注册不作为依据'.",
+     "fix": "Add: 'The cams11 plain result against the 3 s Cho row is, as pre-specified, not used as evidence of a higher hand-off F1 (that row's λ was selected at 0.02, close to A01).' <!--src: PREREG 4; report 12.4-->",
+     "severity": "major"
+    },
+    {
+     "quote": "In cams16 full the 1a difference is about one half to 60% of the tune means (+0.052 standard, +0.043 nested); these were recorded as expectations, not expected gains.",
+     "problem": "Tune-side numbers are placed in the same sentence as a confirmatory test value without the 'pre-test, tune' scope label. The 5.4 sentence 'The negative sign was expected from tune (−0.016, 0/6)' does the same. These sentences also contradict the section's opening sentence ('All results in this section come from the single pre-specified test run'). The clause 'recorded as expectations, not expected gains' is confusing and sits close to the banned use of tune effect sizes as expected gains.",
+     "evidence": "Outline 'Evidence levels': section 11 tune-side controls are P and are 'never mixed with C in one table or sentence'; plan 2.2: '用 tune 的效应量当预期收益' and '事后计算的数与确证性判定混写' banned; PREREG 4 line 61: '预期写在这里是为了事后对照，不是结论'.",
+     "fix": "Either drop both tune comparisons, which the outline does not assign to Section 5, or move them into one separate sentence labelled as pre-specified expectations: 'PREREG 4 recorded pre-test tune means as expectations (pre-test, tune; not expected gains): 1a in cams16 full +0.052 / +0.043 (standard / nested); reference row in cams11 full −0.016 (0/6).' Keep the test values in their own sentences, and change the opening sentence to 'All confirmatory results...'.",
+     "severity": "major"
+    },
+    {
+     "quote": "1b is thus lower in 1 of 4 cells, which supports only the reading that the gate's position relative to appearance depends on the cell.",
+     "problem": "This is an interpretive generalisation, 'depends on the cell'. It implies a cell-by-condition effect that was not tested: there are per-comparison intervals only and no interaction test. Results should state the per-cell verdicts and stop there.",
+     "evidence": "Writing rules: claims per cell, never as general rules; plan 2.2 bans gate-vs-appearance statements without cells; PREREG 3 has no between-cell test.",
+     "fix": "Replace with: '1b is lower in 1 of 4 cells (cams11 plain); no cell-independent statement about the tuned gate relative to A01 is made.' <!--src: report 12.3-->",
+     "severity": "minor"
+    },
+    {
+     "quote": "These absolute differences are small; Section 8.4 lists this as a limitation.",
+     "problem": "'small' is an evaluative generality word with no bound or count, placed directly after confirmatory values.",
+     "evidence": "Task rule (d): no generality words without counts or bounds. Outline 8.4 handles 'small absolute margins (12.2)' as a limitation in the Discussion.",
+     "fix": "Replace with: 'Section 8.4 discusses the absolute size of these differences as a limitation.'",
+     "severity": "minor"
+    },
+    {
+     "quote": "On the GT tracklet front end every row has n_gt = n_pred, so IDP = IDR = IDF1, and Table 3 lists IDF1 only. Hand-off F1 counts hand-off pairs (1128 true pairs in cams11, 2948 in cams16); its precision and recall use different hit definitions, and both are given per scene in App. G.",
+     "problem": "There are three problems. (1) 'Table 3 lists IDF1 only' contradicts the caption ('Pooled IDF1 and hand-off F1'). (2) The outline's Table 3 row lists IDF1, IDP, IDR and hand-off P/R/F1 for all rows, but hand-off P/R are dropped from Table 3 without saying so. (3) Appendix table 1 holds both pooled and per-scene hand-off P/R, not per-scene only.",
+     "evidence": "Outline section 5 row 1: 'Main table: IDF1, IDP, IDR, hand-off P/R/F1, all rows | 12.2 | Table 3'. Report 12.2: '合并和逐场景的交接 P、R 与全部 27 行见附表 1'.",
+     "fix": "Write: 'Table 3 gives IDF1 (equal to IDP and IDR here) and hand-off F1; pooled and per-scene hand-off precision and recall for all 27 rows are in App. G (appendix table 1).' If the outline's full Table 3 is wanted, add the hand-off P/R columns instead.",
+     "severity": "minor"
+    },
+    {
+     "quote": "Fig. 4 shows per-row IDF1 means over all history subsets of k = 1, 2, 4 and 6 tune scenes.",
+     "problem": "The outline's item 7 for Fig. 4 also includes the camera-link P/R/F1 per k in all four cells (pre-specified, PREREG 6). The draft text and the Fig. 4 caption both leave it out.",
+     "evidence": "Outline section 5, item 7: 'per-row IDF1 means per k (k = 1, 2, 4, 6) and link P/R/F1 per k, all four cells (pre-specified, PREREG 6)'. Report 12.6 gives the link F1 values (e.g. cams16 full 0.559 at k = 1 to 0.788 at k = 6).",
+     "fix": "Add one descriptive sentence and caption clause, for example: 'Under full, the learned topology's camera-link F1 rises from 0.559 (k = 1) to 0.788 (k = 6) in cams16 and from 0.587 to 0.682 in cams11 (0.708 at k = 4) (descriptive, not tested).' <!--src: report 12.6-->",
+     "severity": "minor"
+    },
+    {
+     "quote": "Section 6 reports tune-side analyses of these questions, none of them confirmatory.",
+     "problem": "Section 6 is not tune-side only. The Lin open-value sensitivity (section 20), which covers the 'opponent values' named in the same sentence, is post hoc, tune + dev. Section 6 also contains pre-test tune controls.",
+     "evidence": "Outline section 6 header: 'pre-test tune controls; post hoc tune / tune + dev'; outline table: Lin open-value sensitivity, scope 'post hoc, tune + dev'.",
+     "fix": "Write: 'Section 6 reports exploratory analyses of these questions (pre-test, tune; post hoc, tune only; post hoc, tune + dev), none of them confirmatory.'",
+     "severity": "minor"
+    }
+   ],
+   "log": [
+    {
+     "finding": "1. 'one differs' too strong: PREREG 4 hand-off expectation (gate mean > additive in all 8 cells) held in only 7/8",
+     "action": "applied",
+     "reason": "Verified PREREG line 72 and report 12.4 (7/8, exception learned topology cams16 full +0.003). Narrowed the 5.3 sentence to 'IDF1 verdicts', which report 12.3 lines 1105-1106 support. Added a 5.7 sentence on the hand-off expectation holding in seven of eight. The cams11 plain opponent hand-off expectation was not added, to keep length down; the narrowing already makes the claim correct."
+    },
+    {
+     "finding": "2. Missing pre-specified caveat on the cams11 plain 'higher' against the Cho 3 s bins (λ = 0.02)",
+     "action": "applied",
+     "reason": "Confirmed by report 12.4 line 1129, PREREG 4 line 88 and plan 2.1 table ('另 cams11 plain 不作依据'). Added a separate sentence after the per-opponent hand-off sentence."
+    },
+    {
+     "finding": "3. 'Table 3 lists IDF1 only' contradicts the caption and outline Table 3 (hand-off P/R/F1); App. G holds pooled and per-scene P/R",
+     "action": "applied",
+     "reason": "Outline line 252 assigns IDF1, IDP, IDR and hand-off P/R/F1 to Table 3, and report 12.2 places pooled and per-scene P/R in appendix table 1. Following the approved outline, the caption and text now say Table 3 gives IDF1 (= IDP = IDR) and hand-off P, R and F1. App. G is pointed to for pooled and per-scene values of all 27 rows."
+    },
+    {
+     "finding": "4. Missing src comments after the 1b count sentence and after 'The counter-example is one cell'",
+     "action": "applied",
+     "reason": "Both sentences carry verdict labels or counts. Added <!--src: report 12.3--> and <!--src: PREREG 7--> to the 1b sentences. The 5.4 counter-example sentence was rewritten and given <!--src: report 12.3-->."
+    },
+    {
+     "finding": "5. Tuning-budget caveat applied only to the gate-favouring cell; must be two-directional",
+     "action": "applied",
+     "reason": "Outline 4.2 lines 227-229 state both directions (gate larger on oracle, additive larger on learned). PREREG 7 gives 1056/297; report 11.2/11.4/15.6 give 140 vs 100. Section 5.4 now states both directions and makes all verdicts in the subsection conditional on the budgets."
+    },
+    {
+     "finding": "6. 'The preferred usage therefore depends on whether identity consistency or hand-off detection is the target' is a general rule",
+     "action": "applied",
+     "reason": "Plan 2.1 item 4 rules out a general hand-off rule, and hand-off F1 does not decide claims. Replaced with a per-cell description ('In those five cells the two metrics order the two usages differently; Section 8 discusses this without a general rule')."
+    },
+    {
+     "finding": "7. cams11 plain vs Cho 3 s hand-off 'higher' counted as an advantage contrary to PREREG 4",
+     "action": "applied",
+     "reason": "Same issue as finding 2, verified against the same sources. Fixed by the same added sentence."
+    },
+    {
+     "finding": "8. Tune numbers mixed with confirmatory values in one sentence (+0.052/+0.043; −0.016 0/6); opening sentence says all results come from test",
+     "action": "applied",
+     "reason": "The outline's evidence rules forbid mixing pre-test tune (P) numbers with C in one sentence, and outline section 5 does not assign these comparisons. Dropped the magnitude sentence and the tune number in 5.4; the latter now reads 'This negative sign was expected in PREREG 4' with no tune value. The opening sentence was changed to 'All confirmatory results'."
+    },
+    {
+     "finding": "9. '1b ... depends on the cell' is an untested interpretive generalisation",
+     "action": "applied",
+     "reason": "There is no between-cell test (PREREG 3). Replaced with '1b is lower in 1 of 4 cells (cams11 plain); no cell-independent statement about the tuned gate relative to A01 is made.'"
+    },
+    {
+     "finding": "10. 'These absolute differences are small' is an evaluative word without a bound",
+     "action": "applied",
+     "reason": "Replaced with 'Section 8.4 discusses the absolute size of these differences as a limitation', matching outline 8.4."
+    },
+    {
+     "finding": "11. Duplicate of finding 3 (Table 3 content; P/R location)",
+     "action": "applied",
+     "reason": "Same verification and fix as finding 3."
+    },
+    {
+     "finding": "12. Fig. 4 text and caption omit the camera-link P/R/F1 per k required by outline item 7",
+     "action": "applied",
+     "reason": "Outline line 258 requires link P/R/F1 per k. Added them to the text and caption. Added a descriptive sentence with report 12.6 values (cams16 0.559 -> 0.788; cams11 0.587 -> 0.708 at k = 4 -> 0.682 at k = 6). The checker's 'rises from 0.587 to 0.682' wording was adapted because cams11 falls back at k = 6."
+    },
+    {
+     "finding": "13. 'Section 6 reports tune-side analyses' is inaccurate; Section 6 includes tune + dev analyses",
+     "action": "applied",
+     "reason": "The outline Section 6 header lists pre-test tune controls and post hoc tune / tune + dev analyses. The sentence now names the three scopes."
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "6 Exploratory analyses",
+   "target": 800,
+   "findings": [
+    {
+     "quote": "Post hoc contrast categories follow the analysis specifications: \"larger\" when the six-fold mean is positive and at most one fold is negative, \"smaller\" for the reverse, \"not separated\" otherwise, flagged \"(below 0.010)\" when the absolute mean is under 0.010.",
+     "problem": "The sentence presents this as the category rule for all post hoc analyses in Section 6, but it is the rule of sections 16-18, 20 and 21 only. Two parts are wrong as written. (a) Section 13 uses a different, three-condition reading with the 0.010 threshold, giving 'additive less sensitive', 'no clear difference' or 'gate less sensitive'. Section 14 requires 5 positive folds. Section 15 reads its movement contrasts with its own spec rule, under which cams16 plain deletion 0.2 (+0.009, 6/0/0) is 'moves less than 0.010', not a category. (b) In sections 20 and 21 the '(below 0.010)' flag goes only on 'larger' and 'smaller'. 'Not separated' is never flagged.",
+     "evidence": "Report 20.1 notation (line 4445) and 21.1 notation (line 4852): '均值绝对值小于 0.010 时，在\"大于\"\"小于\"后加注（小于 0.010），\"分不出\"不加注（与第 16 – 18、20 节相同）'. Report 13.1 (line 1258): '按规格的判读标准（三条同时满足才下结论；门槛 0.010…）'. Report 14.6 (line 1458): '\"差\"的判读要求 5 折为正'. Report 15.3 table (line 1515): cams16 plain 随机删 0.2 +0.009（6 / 0 / 0）, '均值移动不到 0.010'.",
+     "fix": "Scope the rule and correct the flag: 'In Sections 6.4 and 6.5 (and for the Δ categories of Section 15), contrast categories follow the analysis specifications: \"larger\" when …, \"smaller\" for the reverse, \"not separated\" otherwise; \"larger\" and \"smaller\" are flagged \"(below 0.010)\" when the absolute mean is under 0.010. The mis-set-value analysis (6.2) uses its own pre-specified reading (report 13.1).'",
+     "severity": "minor"
+    },
+    {
+     "quote": "**Table 5.** Post hoc, tune only: sensitivity to mis-set values (GT tracklet front end; reference points tuned on labelled tune scenes of the same network).",
+     "problem": "The approved outline defines Table 5 as covering both the mis-set-value sensitivity and the same-threshold control. The drafted Table 5 has only the 13.1 sensitivity columns. The same-threshold result (13.2) appears only in the text, so its table locator is missing and the caption does not match the outline ID.",
+     "evidence": "Outline line 350: 'Table 5 | Post hoc, tune only: sensitivity to mis-set values, same-threshold control (GT tracklet front end; reference points tuned on labelled tune scenes of the same network) | P | 13'. Outline line 276: 'Sensitivity to mis-set values, same-threshold control | 13 | post hoc, tune | text + Table 5'.",
+     "fix": "Either add a same-threshold panel to Table 5, copying the 13.2 rows (for example the per-threshold signs or means of ours − A01, ours − Cho (1.0 s), Lin all and Lin gt + additive for the four cells, values from report 13.2), or keep the table as is and change its caption and the outline reference so the same-threshold control is stated as text only. In that case the 13.2 sentence should not point to Table 5.",
+     "severity": "minor"
+    },
+    {
+     "quote": "All of the above assumes labelled tuning scenes and a GT tracklet front end; Section 7 states what a construction site can supply in their place.",
+     "problem": "This suggests a construction site can stand in for labelled tuning scenes and the GT front end, and that Section 7 shows how. Neither is true. Section 7 is a placeholder (Q4), and no identity-free value rule exists yet.",
+     "evidence": "Plan 5.1 item 3: all claims stay limited to values tuned on labelled scenes of the same network and the same front end, and the limitations must say a site cannot provide this. Plan 2.2 bans 'label-free' without the qualifier, because no label-free value rule exists. Outline 8.2 says 'a site has neither labelled tuning scenes nor a GT front end'. Outline 7 says plan 3.3 step 3 needs an identity-free rule and 'no such rule exists yet'.",
+     "fix": "Replace with: 'All of the above assumes labelled tuning scenes of the same network and a GT tracklet front end. A construction site has neither (Sections 8.2 and 8.4).' Alternatively drop the forward pointer to Section 7.",
+     "severity": "major"
+    },
+    {
+     "quote": "ours kept the larger tune mean IDF1 in both cams16 cells and in cams11 full; in cams11 plain the topology's contribution to IDF1 was near zero.",
+     "problem": "The opening paragraph defines 'larger' as a post hoc category: six-fold mean positive and at most one fold negative. The placebo (11.3) does not use that rule, and in cams11 full it does not meet it. Read with the section's own definition, the sentence overstates cams11 full.",
+     "evidence": "Report 11.3: when the shuffled topology selects its own values, ours − shuffled under the actual nested selection range (em_bonus) in cams11 full is '+0.002–0.017 (4–5/6)'. Four of six positive means two folds are negative, which the stated rule would call 'not separated'. Plan 2.1 item 8 only says ours is above the shuffled rows in these cells, as an interpretation.",
+     "fix": "Avoid the defined category word, e.g. 'the tune mean IDF1 of ours stayed above that of the shuffled rows in both cams16 cells and in cams11 full'. Or give the cams11 full fold counts (4–5/6) so readers see it does not meet the 'larger' rule.",
+     "severity": "minor"
+    },
+    {
+     "quote": "Post hoc contrast categories follow the analysis specifications: \"larger\" when the six-fold mean is positive and at most one fold is negative, \"smaller\" for the reverse, \"not separated\" otherwise, flagged \"(below 0.010)\" when the absolute mean is under 0.010.",
+     "problem": "The sentence presents one rule as covering every post hoc analysis in Section 6. That rule is the one in sections 16–21 (used here for 20 and 21). Sections 13, 14 and 15 use different readings, so the rule is applied too widely, including to the 'additive larger' category quoted in 6.3.",
+     "evidence": "Report 20.1 and 21.1 give this rule, 'the same as sections 16–18'. Report 13.1 uses a three-criterion reading ('additive less sensitive / no clear difference'). Report 14.6 says the 'larger' reading 'requires 5 folds positive', so zero folds count against it. Report 15.3 Δ categories flag '(difference below 0.010)' on 'not separated' too, e.g. '−0.002 (3/0/3); 分不出（差别小于 0.010）'. Its movement categories use 'moves about X' or 'mean moves less than 0.010'.",
+     "fix": "Scope the sentence: 'In the clock and Lin analyses (6.4, 6.5) the categories follow those specifications: …'. Add that 6.2 uses its own pre-specified reading (Table 5) and that 6.3 uses the categories of its own specification.",
+     "severity": "minor"
+    },
+    {
+     "quote": "Measured instead as the drop from each usage's own selected point to its worst neighbour, the additive prior drops more in all 8 cases (0.020–0.062 against 0.001–0.026).",
+     "problem": "The drop comparison is stated without the caveats the report attaches to it. Without them, readers will take 'additive is more sensitive to mis-setting' as a finding.",
+     "evidence": "Report 13.1, in the same bullet that gives these ranges, says 'λ and α grid steps are not comparable (13.4)'. Report 13.4 adds that the selected points are grid maxima, so neighbours are smaller by construction. It also says the selection optimism is larger at the additive prior's selected point, so the additive prior's drop is overestimated more.",
+     "fix": "Add one sentence: 'A one-step move in λ (5 values) is not comparable with one in α (7 values), and both selected points are grid maxima, with the additive prior's drop inflated more by selection optimism (report 13.4).' Put the source in an HTML comment.",
+     "severity": "minor"
+    },
+    {
+     "quote": "The offsets are synthetic; they do not estimate any site's clock error, and MTMMC's own synchronisation was not measured (report 11.8, 21.4). Details are in App. C.",
+     "problem": "The paper text cites the internal progress report, which readers cannot access. The writing rules route sources through HTML comments.",
+     "evidence": "The writing rule says to append source comments such as <!--src: report 12.3-->. Every other sentence in the draft follows it. This is the only prose reference to 'report' sections.",
+     "fix": "Remove '(report 11.8, 21.4)' from the prose and append <!--src: report 11.8, 21 intro, 21.4--> after the sentence.",
+     "severity": "minor"
+    },
+    {
+     "quote": "**Table 5.** Post hoc, tune only: sensitivity to mis-set values (GT tracklet front end; reference points tuned on labelled tune scenes of the same network).",
+     "problem": "The approved outline puts both the mis-set-value sensitivity and the same-threshold control in Table 5. The draft table has only the first; the same-threshold control is in the text alone.",
+     "evidence": "Outline, Figures and tables: 'Table 5 | Post hoc, tune only: sensitivity to mis-set values, same-threshold control …'. Outline section 6 row: 'Sensitivity to mis-set values, same-threshold control | 13 | post hoc, tune | text + Table 5'.",
+     "fix": "Add a second panel (Table 5b) with the same-threshold sign results from report 13.2, by cell and comparison, copied from the report. Otherwise, flag the deviation from the outline to the orchestrator and author.",
+     "severity": "minor"
+    },
+    {
+     "quote": "This is an interpretation, not a test, and the test run has no placebo row.",
+     "problem": "'This' points to the previous sentence, which states tune means, not an interpretation. The interpretation the report and plan label as one (that the gain comes from topology content) is never stated, so the label attaches to the wrong statement.",
+     "evidence": "Report 11.3: 'bonus 的增益来自拓扑内容…（这是解读…）'. Plan 2.1 item 8: '拓扑内容的贡献（只有 tune 证据，11.3；是解读，不是检验）'.",
+     "fix": "State the interpretation and label it, e.g. 'This study reads this as a contribution of the topology content rather than of the extra score term; this is an interpretation, not a test, and the test run has no placebo row.'",
+     "severity": "minor"
+    }
+   ],
+   "log": [
+    {
+     "finding": "1: The category rule is stated for all of Section 6, and '(below 0.010)' is also put on 'not separated'",
+     "action": "applied",
+     "reason": "Checked against the report. 20.1 (line 4445) and 21.1 (line 4852) give the rule and attach the flag only to 大于/小于 ('分不出不加注'). 13.1 uses a three-condition reading. 14.6 requires 5 positive folds. 15.3 has its own categories, including '分不出（差别小于 0.010）'. The rule is now scoped to 6.4 and 6.5, the flag applies to 'larger'/'smaller' only, and 6.2 and 6.3 point to their own specifications' readings."
+    },
+    {
+     "finding": "2: Table 5 lacks the same-threshold control that the outline assigns to it",
+     "action": "applied",
+     "reason": "Outline lines 276 and 350 confirm that Table 5 covers both the mis-set-value sensitivity and the same-threshold control. Panel (b) was added with every non-gate row copied verbatim from the report 13.2 table. Tuned-gate rows are left out because 13.2 says they are not interpreted. The caption now matches the outline wording, and the text points to Tables 5a and 5b."
+    },
+    {
+     "finding": "3: The closing sentence says Section 7 states what a site can supply in place of labelled scenes and the GT front end",
+     "action": "applied",
+     "reason": "Section 7 is a placeholder (outline Q4), and the outline says no identity-free value rule exists yet. Outline 8.2 says a site has neither labelled tuning scenes nor a GT front end. Replaced with 'A construction site has neither the labelled tuning scenes nor the GT tracklet front end that all of the above assumes (Sections 8.2 and 8.4)', with a src comment."
+    },
+    {
+     "finding": "4: 'kept the larger tune mean IDF1' clashes with the defined category 'larger'; cams11 full is 4–5/6",
+     "action": "applied",
+     "reason": "Report 11.3 gives em_bonus nested for cams11 full as +0.002–0.017 (4–5/6). That does not meet the 'at most one negative fold' rule, and 11.3 does not use that rule anyway. Reworded to 'the tune mean IDF1 of ours stayed above that of the shuffled rows'."
+    },
+    {
+     "finding": "5: The one category rule is applied too widely, including to 'additive larger' in 6.3",
+     "action": "applied",
+     "reason": "Same issue as finding 1 and the same fix. 6.3's 'additive larger' is a section 15 category, and 6.3 is now covered by the 'own specifications' readings' clause."
+    },
+    {
+     "finding": "6: The drop comparison is stated without the report's caveats",
+     "action": "applied",
+     "reason": "Report 13.1 says λ and α grid steps are not comparable (13.4). 13.4 says the selected points are grid maxima and that selection optimism is larger at the additive prior's point, so its drop is overestimated more. Added one sentence with <!--src: report 13.1, 13.4-->."
+    },
+    {
+     "finding": "7: The prose cites '(report 11.8, 21.4)'",
+     "action": "applied",
+     "reason": "The in-prose report reference was removed and moved into an src comment (11.8, 21 intro, 21.4, 21.5). The wording was also aligned with 11.8, which says MTMMC's actual sync error was 未核验 ('not verified'), not 'not measured'."
+    },
+    {
+     "finding": "8: Table 5 omits the same-threshold control (duplicate of finding 2)",
+     "action": "applied",
+     "reason": "Same change as finding 2: Table 5 panel (b), copied from report 13.2."
+    },
+    {
+     "finding": "9: 'This is an interpretation' points to a sentence of tune means, and the interpretation itself is never stated",
+     "action": "applied",
+     "reason": "Report 11.3 states the interpretation: the bonus gain comes from topology content rather than from an added score term (这是解读). The sentence now states it explicitly and labels it as an interpretation, not a test, keeping the note that the test run has no placebo row."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "7 Construction-site study",
+   "target": 120,
+   "findings": [
+    {
+     "quote": "topology inference that reads no identity labels, with values set by an identity-free rule fixed before scoring",
+     "problem": "This wording presents the identity-free value rule as if it already exists. The approved outline adds in the same sentence that no such rule exists yet. The writer note says this was left out on purpose, but readers do not see the writer note. A reader of the placeholder would assume the site study has a label-free value rule, which plan 5.1 item 3 and plan section 4 say it does not have.",
+     "evidence": "outline 7: \"with values set by an identity-free rule fixed before scoring (plan 3.3 step 3; no such rule exists yet, plan 2.2)\"; plan 4: \"工地上没有标签，目前没有不读标签的取值规则\"; plan 5.1 item 3 (value-rule option 乙 not done).",
+     "fix": "Change to: \"... with values set by an identity-free rule fixed before scoring (no such rule exists yet; it must be specified before any site scoring) ...\" and keep <!--src: outline 7; plan 3.3 step 3, 4-->.",
+     "severity": "minor"
+    },
+    {
+     "quote": "Data release: the owner has granted full usage permission; the raw video will be released after face de-identification, together with the annotations. ReID features stay local.",
+     "problem": "The release is stated as settled, but the author has not yet confirmed worker consent and ethics approval. That is an open Q5 follow-up, and plan 3.3 step 5 says that if any permission or ethics item fails, the paper moves to tier 丙 (no AiC). The writer note admits this was left out. In addition, the outline and the configuration record limit the local-only rule to ReID features computed from the raw (not de-identified) video.",
+     "evidence": "outline Q5: \"Follow-up for the author: worker consent / ethics-approval status for the declaration\"; outline Declarations: \"ReID features computed from the raw (not de-identified) video stay local\"; plan 3.3 step 5 (\"任何一项不成立，按丙档处理\"); paper_configuration_record line 48.",
+     "fix": "Rewrite as: \"... together with the annotations; worker consent / ethics-approval wording is still to be confirmed with the author. ReID features computed from the raw (not de-identified) video stay local.\"",
+     "severity": "minor"
+    },
+    {
+     "quote": "The section waits on the author's adjacency sketch and the camera clock offsets.",
+     "problem": "The placeholder leaves out the outline's caveat that the precheck counts are low, so the section may shrink, and that how much of the benchmark is merged is still undecided. It keeps only the two blockers. Leaving the counts out is fine, but without the caveat the placeholder overstates what Section 7 will contain.",
+     "evidence": "outline 7: \"The precheck counts (... section 9) are low, so this section may shrink; how much of the benchmark is merged is still to be decided.\"; plan 5.1 item 1 (both defined thresholds give 0 pseudo-matches; steps 3-4 may need much longer clips) and item 9 (extent of merge decided after the precheck).",
+     "fix": "Add one sentence without numbers: \"The site precheck counts are low, so this section may shrink; how much of the construction-video benchmark is merged is still to be decided.\" <!--src: outline 7; plan 5.1 items 1, 9-->",
+     "severity": "minor"
+    }
+   ],
+   "log": [
+    {
+     "finding": "1: the identity-free value rule reads as if it already exists",
+     "action": "applied",
+     "reason": "Outline 7 says 'no such rule exists yet, plan 2.2'. Plan 2.2 (line 76) and plan 4 (line 164) say the same, and plan 5.1 item 3 chose option 甲, so 乙 is not done. Added '(no such rule exists yet; it must be specified before any site scoring)'."
+    },
+    {
+     "finding": "2: data release stated as settled; ethics item left out; local-only rule too broad",
+     "action": "applied",
+     "reason": "Outline Declarations (lines 334-335) and Q5 (line 369) keep worker consent and ethics-approval wording open, and limit the local-only rule to ReID features computed from the raw (not de-identified) video. Added the open-item sentence and narrowed the ReID sentence. The tier 丙 consequence (plan 3.3 step 5) is kept in the writer note only, not in the placeholder."
+    },
+    {
+     "finding": "3: missing caveat that the low precheck counts may shrink the section and the merge extent is undecided",
+     "action": "applied",
+     "reason": "Outline 7 (line 293) states both points; plan 5.1 items 1 and 9 agree. Added one sentence with no numbers, and extended the source comment."
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "title": "8 Discussion",
+   "target": 1000,
+   "findings": [
+    {
+     "quote": "Under mis-set values (post hoc, tune only; Table 5), the additive prior lost more than the gate at the worst neighbouring grid point in all 8 cases. <!--src: report 13.3; plan 2.1 addendum on report 13-->",
+     "problem": "The number is copied correctly, but the sentence reports only the out-of-spec drop count. It leaves out the pre-specified reading of the same analysis and the bias that report 13.4 attaches to this drop. On its own the sentence reads as a tune-side result against the additive prior, and the cited sources do not support that reading.",
+     "evidence": "Report 13.1 reading, first bullet: under the pre-specified rule, 2 of 8 cases are 'additive prior less sensitive', 6 have 'no clear difference' and 0 are 'gate less sensitive'. Second bullet: the drop comparison (additive 0.020-0.062, gate 0.001-0.026) is a different quantity from that rule. Report 13.4, third bullet: the additive pick carries more selection optimism, so its drop is overestimated more. Plan 2.1 addendum (line 49) gives the 6/8 'no clear difference' result together with the 8/8 drop.",
+     "fix": "Give both quantities and the caveat, e.g.: 'Under mis-set values (post hoc, tune only; Table 5), the pre-specified reading found no clear difference in 6 of 8 cases and the additive prior less sensitive in 2. The drop from each usage's own pick to its worst neighbouring grid point was larger for the additive prior in all 8 cases, a drop that is overestimated more for the additive prior because its pick carries more selection optimism. <!--src: report 13.1, 13.4; plan 2.1 addendum on report 13-->'",
+     "severity": "minor"
+    },
+    {
+     "quote": "The further post hoc analyses in report sections 17 and 18 add at most one appendix row each.",
+     "problem": "This is a placement note from the outline and plan 5.1 item 2 ('17, 18 at most one appendix row'), written into the paper as if it were a finding. 'Report sections 17 and 18' points to an internal report that readers cannot see. The sentence also states no result. What section 17 found (GT-history cross did not restore the relation) bears directly on the front-end limitation.",
+     "evidence": "Outline 8.4: '17, 18 at most one appendix row; Appendix B'. Plan 5.1 item 2 has the same wording as a placement decision. Plan section 4 (line 165): section 17's cross did not restore the relation, and section 18 only describes categories without giving causes.",
+     "fix": "Drop the sentence, or replace it with a scoped pointer to the paper's own locator, e.g.: 'Two further post hoc, tune + dev analyses (App. B) did not restore the GT-front-end pattern: replacing the history side with GT tracklets lowered the topology rows, and splitting zones from topology data was only descriptive. <!--src: report 17.4, 18.2-->'",
+     "severity": "minor"
+    },
+    {
+     "quote": "This is a single cell, and on the oracle topology the gate had the larger tuning family (140 cells against 100; Section 4.2). <!--src: report 11.2, 11.4--> The cell is therefore read as a boundary observation that is conditional on those budgets.",
+     "problem": "The budget asymmetry is disclosed only where it counts against the gate's win (oracle, cams11 full). The draft leaves out the other half that outline 4.2 requires: on the learned topology the additive row had the larger family (1056 full / 297 plain against the gate's 140), and the half-rule rests on exactly those cells. 'Conditional on those budgets' also hints that the budget explains the gate's win, which is a causal reading. The Budgets bullet in 8.4 has the same gap: it gives 140 for the gate only 'on the oracle topology' and never says the gate also had 140 on the learned topology.",
+     "evidence": "Outline 4.2: 'so the gate has the larger family on the oracle topology (including the counter-example cell) and the additive row the larger family on the learned topology; all budgets reported'. Report 11.2: the gate grid is α ∈ {0.5,…,1.0} × 20 min_score = 140, used for both topologies. Report 11.4: em_bonus 1056 / 297 cells. The task rules say budgets 'must be described as in outline 4.2'.",
+     "fix": "In 8.1, after the half-rule paragraph or with the counter-example, add one sentence covering both directions, e.g. 'Tuning families were unequal in both directions: on the learned topology the additive row was selected from 1056 (full) / 297 (plain) cells against 140 for the gate; on the oracle topology the gate had 140 against 100 (Section 4.2).' Replace 'conditional on those budgets' with 'observed under those budgets'. In the 8.4 Budgets bullet, write 'the tuned gate 140 on both topologies; the additive prior 100 on the oracle topology'.",
+     "severity": "major"
+    },
+    {
+     "quote": "For such deployments, the per-cell results show only that the choice between filtering and adding is not neutral on this network. With the learned topology, the additive prior had the higher IDF1 in three cells and the usages were not distinguishable in cams11 full; with the oracle topology, the tuned gate was higher in cams11 full.",
+     "problem": "Calling this study's usage choice 'filtering' turns the gate arm into a pure filter. The arm is a topology window with an α·cos + (1−α)·Aff_st score inside it, and the previous paragraph has just said so. The oracle half of the sentence also gives only the counter-example cell and leaves out that the additive prior was higher in the other three oracle cells, which reads as selective.",
+     "evidence": "Task rules: 'The gate arm is a hard topology window with a small time term inside it ... not a pure filter'; outline 3.4: 'describe the arm as a hard window with a small time term inside it, not as a pure filter'. Report 12.3 reference row: higher in cams11 plain, cams16 full and cams16 plain; lower in cams11 full.",
+     "fix": "Write 'the choice between a tuned topology window and an additive prior is not neutral on this network', and complete the oracle clause: 'with the oracle topology, the tuned gate was higher in cams11 full and the additive prior higher in the other three cells.' <!--src: report 12.3-->",
+     "severity": "minor"
+    },
+    {
+     "quote": "With the learned topology, the hand-off F1 of the additive prior relative to the tuned gate is not distinguishable in both full cells (cams11 −0.011, cams16 +0.003) and lower in both plain cells (−0.085, −0.048). <!--src: report 12.4-->",
+     "problem": "Hand-off F1 is evidence level D (pre-specified, co-reported, does not decide claims). Here it sits in the same paragraph as the confirmatory IDF1 verdicts with no label. A reader could take it as part of the confirmatory reading.",
+     "evidence": "Outline evidence levels: 'D pre-specified, not deciding claims: 12.4 hand-off F1 (co-reported, not co-primary ...)'; report 12.4 heading: '并列报告，不参与主张成立与否'.",
+     "fix": "Insert the label, e.g. 'Hand-off F1, co-reported under the pre-specified rules but not deciding any claim, is not distinguishable ...'.",
+     "severity": "minor"
+    },
+    {
+     "quote": "In five of these six cells, hand-off F1 favours the tuned gate, and in one it is not distinguishable.",
+     "problem": "'Favours' is outside the verdict vocabulary for robust comparisons, which is 'higher' / 'lower' / 'not distinguishable'.",
+     "evidence": "Writing rules: robust comparisons use 'higher' (高于), 'lower' (低于), 'not distinguishable' (未能区分). Report 12.4 labels these cells 'bonus 更低'.",
+     "fix": "'In five of these six cells, the hand-off F1 of the additive prior is lower than that of the tuned gate, and in one it is not distinguishable.'",
+     "severity": "minor"
+    },
+    {
+     "quote": "Under mis-set values (post hoc, tune only; Table 5), the additive prior lost more than the gate at the worst neighbouring grid point in all 8 cases.",
+     "problem": "This reports only the one statistic that goes against the additive prior and leaves out the analysis's pre-set reading, under which 6 of the 8 cases showed no clear difference. It also drops the caveat that frozen points are grid maxima, so drops at their neighbours are partly built in. As written it overstates the post hoc result.",
+     "evidence": "Report 13.3: '按规格的判读 8 个情形里 6 个没有清楚的差别，相对各自选点的降幅 8 个情形都是加性先验更大'; plan 2.1 addendum on report 13 says the same; report 13.4: frozen points are grid maxima, so neighbours are smaller by construction.",
+     "fix": "'Under mis-set values (post hoc, tune only; Table 5), 6 of 8 cases showed no clear difference under the pre-set reading; at the worst neighbouring grid point the additive prior lost more than the gate in all 8 cases (frozen points are grid maxima, so some loss is built in).' <!--src: report 13.3, 13.4-->",
+     "severity": "minor"
+    },
+    {
+     "quote": "22 of 36 main contrasts changed category under frozen values, 8 of them from \"greater\" to \"smaller\", all among the 15 contrasts where the additive row's frozen threshold was one step higher.",
+     "problem": "Without its context, the threshold clause invites a causal reading (the threshold explains the switches), and the '8 switches' can read as the prior being harmful on a predicted front end. Outline App. B pairs this list with the threshold-reselection result and the 'not read as the prior being harmful' qualifier. Report 16.4 also says 10 'smaller' contrasts cannot be explained by the threshold and that causes were not analysed.",
+     "evidence": "Outline App. B: 'after threshold reselection (R1) the 6 for our row become \"not distinguishable\", the 2 oracle-additive − A01 plain ones stay \"smaller\"; not read as the prior being harmful'. Plan 2.2 (after section 16) bans 'harmful' and causal readings. Report 16.4: '共 10 项不能用阈值高一格来说明；它们的原因没有分析'.",
+     "fix": "Add: 'after threshold reselection, the six involving this study's row became not distinguishable and the two oracle-additive − A01 plain contrasts stayed smaller; causes were not analysed, and the result is not read as the prior being harmful (App. B).' <!--src: report 16.4–16.5-->",
+     "severity": "minor"
+    },
+    {
+     "quote": "A site has neither labelled tuning scenes nor a GT front end (plan 5.1 items 2–3).",
+     "problem": "Internal planning and report documents are cited in the visible body text, which a journal reader cannot resolve. The same happens in 8.4: 'report sections 17 and 18', '(plan 3.2 item 6)', '(report 13; plan 5.1 item 3)', '(report 12.2; PREREG 3)', '(PREREG 7; report 11.2, 11.4)'. Source pointers belong in HTML comments, and visible references should use paper section, table and appendix IDs.",
+     "evidence": "Writing rules: sources go in '<!--src: ...-->' comments, and figures and tables are referred to by outline IDs. The plan and report are unpublished internal files.",
+     "fix": "Move every 'plan …' and 'report …' pointer into <!--src: ...--> comments and refer to paper elements instead: 'Section 4.2', 'Section 6', 'Table 5', 'App. B', 'App. C'. For 'report sections 17 and 18', write 'two further post hoc analyses add at most one row each to App. B'. PREREG may stay visible only if it is cited as the deposited pre-specification document described in Section 4.4.",
+     "severity": "minor"
+    },
+    {
+     "quote": "### 8.3 Relation to prior partial comparisons",
+     "problem": "Subsection lengths drift from the approved allocation. 8.3 has about 226 words against a 150-word target (+51%), 8.4 about 382 against 300 (+27%) and 8.1 about 250 against 300 (−17%). The section total, about 1,126 words, is within 1,000 ±15%, but the outline approved the per-subsection budget (Q1).",
+     "evidence": "Outline 8: '8.1 Practical reading (300)', '8.2 Construction relevance (250)', '8.3 ... (150)', '8.4 Limitations (300)'; author decision Q1: 'Structure and word allocation: approved'. Word count excludes HTML comments.",
+     "fix": "Shorten 8.3 to about 150–170 words. For example, drop the restated sentence 'With the learned topology, the cams11 full cell does not distinguish the two usages' (already in 8.1) and compress the Wang/Ren sentence. Trim 8.4 by moving parenthetical source lists into comments.",
+     "severity": "minor"
+    }
+   ],
+   "log": [
+    {
+     "finding": "1 (minor): the mis-set-values sentence reports only the 8/8 drop and leaves out the pre-specified reading and the 13.4 bias",
+     "action": "applied",
+     "reason": "Checked against report 13.1, first reading bullet (2 of 8 'additive prior less sensitive', 6 'no clear difference', 0 'gate less sensitive'), 13.1 second bullet (the drop is a different quantity) and 13.4 third bullet (the additive pick carries more selection optimism, so its drop is overestimated more). The Tuning bullet now gives both quantities and the caveat. Merged with finding 7."
+    },
+    {
+     "finding": "2 (minor): 'report sections 17 and 18 add at most one appendix row each' is a placement note, points to an internal report and states no result",
+     "action": "applied",
+     "reason": "Outline App. B and plan 5.1 item 2 confirm this is a placement decision. Report 17.5 and plan section 4 confirm that the section 17 GT-history cross did not restore the relation, and report 18.7 that section 18 is descriptive only. The sentence is replaced by a scoped statement with the source in a comment. The detail on zones versus data was left out to stay within the word budget."
+    },
+    {
+     "finding": "3 (major): the budget asymmetry is disclosed only in the oracle direction, and 'conditional on those budgets' hints at a cause",
+     "action": "applied",
+     "reason": "Outline 4.2 asks for both directions. Report 11.2 gives a gate grid of 7 α × 20 min_score = 140 cells, and report 11.4 gives em_bonus 1056 / 297 cells and the additive grid of 100. 8.1 now states both directions before the counter-example and says the cell was 'observed under these budgets'. The 8.4 Budgets bullet now gives the tuned gate 140 cells on both topologies and the additive prior 100 on the oracle topology."
+    },
+    {
+     "finding": "4 (minor): 'filtering and adding' makes the gate a pure filter, and the oracle clause leaves out the three cells where the additive prior is higher",
+     "action": "applied",
+     "reason": "Outline 3.4 and the task rules describe the gate as a window with a score inside it, not a pure filter. In report 12.3 the reference row is higher in cams11 plain, cams16 full and cams16 plain. Both fixes were made."
+    },
+    {
+     "finding": "5 (minor): hand-off F1 (evidence level D) appears next to the confirmatory IDF1 verdicts without a label",
+     "action": "applied",
+     "reason": "The report 12.4 heading says hand-off F1 is co-reported and does not decide whether a claim holds, and the outline lists it as level D. A labelling sentence was added, and the hand-off F1 text is now its own paragraph."
+    },
+    {
+     "finding": "6 (minor): 'favours' is outside the verdict vocabulary",
+     "action": "applied",
+     "reason": "Report 12.4 labels these cells 'bonus 更低' and one 未能区分. The sentence now reads 'the hand-off F1 of the additive prior is lower than that of the tuned gate, with one not distinguishable'. The six cells were checked: the learned topology is lower in cams11 plain and cams16 plain and not distinguishable in cams16 full; the oracle topology is lower in all three."
+    },
+    {
+     "finding": "7 (minor): the 8/8 drop sentence leaves out the 6/8 pre-specified reading and the grid-maxima caveat",
+     "action": "applied",
+     "reason": "This duplicates finding 1. Report 13.3 and 13.4 confirm both points (frozen points are grid maxima, so the drops are partly built in). Folded into the same rewrite of the Tuning bullet."
+    },
+    {
+     "finding": "8 (minor): the threshold clause on the 8 switches invites a causal or 'harmful' reading without the R1 result",
+     "action": "applied",
+     "reason": "Report 16.4 (line 1753) shows that after threshold reselection 6 contrasts become 分不出 and the 2 oracle-additive − A01 plain contrasts stay 小于. Report 16.4 (line 2062) says the causes were not analysed. Outline App. B gives the 'not read as the prior being harmful' qualifier. The sentence was added with the source in a comment."
+    },
+    {
+     "finding": "9 (minor): internal plan and report pointers appear in the visible body text",
+     "action": "applied",
+     "reason": "Every visible 'plan …', 'report …' and 'PREREG …' pointer was moved into <!--src--> comments. The visible text now refers to paper elements only: Section 4.2, 4.3, 4.4, 6, 8.4, Table 3, Table 5, App. B, App. C."
+    },
+    {
+     "finding": "10 (minor): subsection word counts drift from the approved allocation",
+     "action": "applied",
+     "reason": "Partly applied, with an adaptation. The section was trimmed to 1144 words, within 1,000 ±15%. 8.3 came down from about 226 to 194 words, still over 150, because outline 8.3 explicitly lists the learned-topology cams11 full sentence. That sentence was compressed into the Specker sentence rather than dropped. 8.4 came down to about 397 words. It stays over 300 because findings 1, 2, 3, 7 and 8 require added content in that subsection."
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "title": "9 Conclusion",
+   "target": 250,
+   "findings": [
+    {
+     "quote": "Under the same additive scoring, claims 2 and 2w both held in the two cams16 cells: the learned topology was not worse than Cho (1.0 s and 3 s bins), Lin all and Lin gt, which uses GT adjacency.",
+     "problem": "This is a positive statement about Cho, but it leaves out the disclosure that Cho's paper does not give the bin width. The cited source requires that disclosure. The sentence also drops the margin from the required non-inferiority wording.",
+     "evidence": "PREREG 2 (line 30): any positive statement about Cho ('不差于 Cho' / '高于 Cho') is written only when it holds for both Cho bin widths, '并说明 Cho 论文没有给出分箱宽度'. Plan 2.1 item 5 repeats this: 'Cho 论文没有给出分箱宽度'. Writing rule: non-inferiority is written as 'not worse than <comparator> (non-inferiority margin 0.010)'.",
+     "fix": "Rewrite as: '...the learned topology was not worse (non-inferiority margin 0.010) than Cho at both the 1.0 s and the 3 s bin width (Cho's paper does not give the bin width), Lin all and Lin gt (which uses GT adjacency).' Keep <!--src: report 12.3; PREREG 2-->.",
+     "severity": "minor"
+    },
+    {
+     "quote": "The oracle topology with the additive prior was higher than A01 in all four cells. The learned topology was lower than it in cams11 full, cams11 plain and cams16 full, and not distinguishable from it in cams16 plain.",
+     "problem": "'it' can be read as A01, the nearest noun. Read that way, the sentence is false: 1a is not 'lower' than A01 in any cell. The subject 'The learned topology' also leaves out the scoring. Comparison 3b is learned topology + additive prior against oracle topology + additive prior.",
+     "evidence": "Report 12.3, table row '3b 本文 − oracle + bonus': 低于 / 低于 / 低于 / 未能区分. Row '1a 本文 − A01': 成立 / 未定 / 成立 / 成立, so it is never 'lower' than A01.",
+     "fix": "Rewrite as: 'The learned topology with the additive prior was lower than the oracle topology with the additive prior in cams11 full, cams11 plain and cams16 full, and not distinguishable from it in cams16 plain. <!--src: report 12.3-->'",
+     "severity": "minor"
+    },
+    {
+     "quote": "Relative to appearance only (A01), the learned topology with the additive prior was not worse than A01 (non-inferiority margin 0.010) in cams11 full, cams16 full and cams16 plain, and undetermined in cams11 plain. The tuned gate on the same topology was higher than A01 in cams11 full, lower in cams11 plain and not distinguishable in both cams16 cells.",
+     "problem": "The outline says the conclusion restates plan 2.1 item 2. That item requires both usages to be listed under the same robust rule, side by side. The draft gives the non-inferiority verdict for the additive prior next to the robust verdict for the gate. In cams11 full the gate then reads 'higher' while the additive prior reads only 'not worse', although its own robust verdict there is also 'higher' (borderline). The pairing is uneven.",
+     "evidence": "Plan 2.1 item 2: robust verdicts for learned + additive are 'cams16 两格高于、cams11 full 高于（边界）、cams11 plain 未能区分', and '两种用法用同一条稳健规则并排列出'. Report 12.3 row 1a gives cams11 full as '成立，稳健判定为高于（边界）'. Outline section 9: 'Per-cell restatement of items 2, 3, 5, 6'.",
+     "fix": "After the non-inferiority sentence, add: 'Under the same robust rule used for the gate, it was higher than A01 in both cams16 cells and in cams11 full (borderline), and not distinguishable in cams11 plain. <!--src: report 12.3-->'",
+     "severity": "minor"
+    },
+    {
+     "quote": "Before adopting either usage, a construction site would need labelled tuning scenes or a value rule that reads no identities, a check of its tracklet front end, and an audit of its camera clocks. <!--src: plan 5.1 items 2-3-->",
+     "problem": "Plan 5.1 items 2-3 cover only the predicted front end (item 2) and the value rule (item 3). They say nothing about camera clocks, so the cited source does not support the clock-audit requirement.",
+     "evidence": "Plan 5.1 item 2 is the predicted-front-end limitation and item 3 is value rule 甲. Clock synchronisation is a limitation in report 12.7 ('时钟同步未实测'), in PREREG 7, and in outline 8.4 ('clock synchronisation not measured (11.8, 21)').",
+     "fix": "Change the comment to <!--src: plan 5.1 items 2-3; report 12.7; PREREG 7--> (or add report 11.8 and 21 as in outline 8.4).",
+     "severity": "minor"
+    },
+    {
+     "quote": "Neither usage had the higher IDF1 in every cell. With both the learned and the oracle topology, the additive prior was higher than the tuned gate in cams11 plain, cams16 full and cams16 plain.",
+     "problem": "Several result sentences with verdict labels have no <!--src:--> comment of their own. In paragraphs 2, 3 and 5 one comment comes after the last sentence only. Paragraph 4's comment covers its first sentence only after the second sentence. The rule requires a source comment after every sentence that contains a result number or a verdict label.",
+     "evidence": "Writing rule: 'After every sentence that contains a result number or a verdict label, append an HTML comment naming its source'. Draft sentences without their own comment: '...undetermined in cams11 plain.' (para 2), 'Neither usage had the higher IDF1 in every cell.' and '...cams16 full and cams16 plain.' (para 3), '...Lin gt, which uses GT adjacency.' (para 4), '...higher than A01 in all four cells.' (para 5).",
+     "fix": "Add <!--src: report 12.3--> after each of these sentences. For the claim-2 sentence use <!--src: report 12.3; PREREG 2-->.",
+     "severity": "minor"
+    },
+    {
+     "quote": "The oracle topology with the additive prior was higher than A01 in all four cells. The learned topology was lower than it in cams11 full, cams11 plain and cams16 full, and not distinguishable from it in cams16 plain.",
+     "problem": "The pronoun 'it' has two possible referents: the oracle topology with the additive prior, or A01, which is the nearer noun. Read as A01, the sentence says the learned topology was lower than appearance only in three cells. That contradicts the 1a verdicts in the paragraph above, where the learned topology is not worse than A01 in cams11 full, cams16 full and cams16 plain. The sentence also leaves out that the learned topology is scored with the additive prior, so it does not clearly state claim 3b.",
+     "evidence": "Report 12.3, row '3b 本文 − oracle + bonus': 低于 / 低于 / 低于 / 未能区分. This compares the learned topology plus additive prior with the oracle topology plus additive prior, not with A01. The cells csv column 3b reads lower, lower, lower, undistinguished. Row 1a reads 成立 / 未定 / 成立 / 成立.",
+     "fix": "Name both arms: 'With the additive prior, the learned topology was lower than the oracle topology in cams11 full, cams11 plain and cams16 full, and not distinguishable from it in cams16 plain. <!--src: report 12.3-->'. If wanted, add outline item 6's reading: 'so the oracle topology is an upper bound in those three cells'.",
+     "severity": "major"
+    },
+    {
+     "quote": "Relative to appearance only (A01), the learned topology with the additive prior was not worse than A01 (non-inferiority margin 0.010) in cams11 full, cams16 full and cams16 plain, and undetermined in cams11 plain.",
+     "problem": "The rule requires a source comment after every sentence that contains a verdict label. Several such sentences have none, because each paragraph carries only one comment at its end. The uncommented sentences are this one (claim 1a), 'Neither usage had the higher IDF1 in every cell.', 'With both the learned and the oracle topology, the additive prior was higher than the tuned gate in cams11 plain, cams16 full and cams16 plain.', the claim 2 sentence 'Under the same additive scoring, claims 2 and 2w both held ...', and 'The oracle topology with the additive prior was higher than A01 in all four cells.'",
+     "evidence": "Writing rules: 'After every sentence that contains a result number or a verdict label, append an HTML comment naming its source.' In the draft, each of paragraphs 2 to 5 has a single <!--src--> comment, placed after its last sentence.",
+     "fix": "Put <!--src: report 12.3--> after each sentence that contains a verdict. For the claim 2 / 2w sentence, use <!--src: report 12.3; PREREG 2-->.",
+     "severity": "minor"
+    },
+    {
+     "quote": "Before adopting either usage, a construction site would need labelled tuning scenes or a value rule that reads no identities, a check of its tracklet front end, and an audit of its camera clocks. <!--src: plan 5.1 items 2-3-->",
+     "problem": "The source comment does not cover the whole sentence. Plan 5.1 item 2 covers the predicted front end and item 3 the value rule, but neither mentions camera clocks. The clock-audit requirement comes from elsewhere: the site timestamp audit (plan 3.3, outline 7) and the limitation 'clock synchronisation not measured' (outline 8.4, report 11.8 and 21).",
+     "evidence": "In PLAN_next_20261116.md 5.1, item 2 is 预测前端 (the predicted front end) and item 3 is 取值规则 (the value rule). Neither mentions clocks. Outline 8.4 lists 'clock synchronisation not measured (11.8, 21)', and outline 7 lists 'timestamp audit of the NVR channels' (plan 3.3).",
+     "fix": "Change the comment to <!--src: plan 5.1 items 2-3; plan 3.3; outline 8.4-->, or point to the Discussion limitation (Section 8.4) as the source of the clock requirement.",
+     "severity": "minor"
+    }
+   ],
+   "log": [
+    {
+     "finding": "1. Claim-2 sentence lacks the Cho bin-width disclosure and the margin",
+     "action": "applied",
+     "reason": "PREREG 2 (line 30) and plan line 9 / 2.1 item 5 require any positive statement about Cho to hold for both bins and to state that Cho's paper does not give the bin width; the non-inferiority wording requires the margin. Rewritten as 'not worse (non-inferiority margin 0.010) than Cho at both the 1.0 s and the 3 s bin width', followed by a separate disclosure sentence: 'Cho's paper does not give the bin width.'"
+    },
+    {
+     "finding": "2. Ambiguous 'it' in the 3b sentence; arms not named",
+     "action": "applied",
+     "reason": "Report 12.3 row 3b compares learned+bonus with oracle+bonus (低于/低于/低于/未能区分), and row 1a is never 'lower'. The sentence now names both arms. Merged with finding 6."
+    },
+    {
+     "finding": "3. Additive and gate verdicts against A01 not given under the same robust rule",
+     "action": "applied",
+     "reason": "Plan 2.1 item 2 lists the robust verdicts for learned+additive (cams16 both higher, cams11 full higher (borderline), cams11 plain not distinguishable) and asks for both usages side by side under one robust rule. This matches report 12.3 row 1a. Added the robust sentence and introduced the gate sentence with 'Under the same rule'."
+    },
+    {
+     "finding": "4. Clock-audit requirement not supported by plan 5.1 items 2-3",
+     "action": "applied",
+     "reason": "Confirmed: 5.1 item 2 covers the predicted front end and item 3 the value rule, with no mention of clocks. The comment now reads 'plan 5.1 items 2-3; report 11.8, 21; PREREG 7'. PREREG 7 line 130 states that clock sync was not measured, and outline 8.4 cites 11.8 and 21. Report 12.7 was not added because I did not check that it contains the clock statement. Merged with finding 8."
+    },
+    {
+     "finding": "5. Verdict sentences without their own src comment",
+     "action": "applied",
+     "reason": "The writing rule requires a comment after every sentence with a verdict label. Every result sentence now has its own comment. Merged with finding 7."
+    },
+    {
+     "finding": "6. Ambiguous 'it' in 3b (major duplicate of 2)",
+     "action": "applied",
+     "reason": "Same fix as finding 2. The optional 'upper bound' clause from report 12.3 was left out to keep the section close to the 250-word target."
+    },
+    {
+     "finding": "7. Missing per-sentence src comments (duplicate of 5)",
+     "action": "applied",
+     "reason": "Same fix as finding 5. The claim-2 sentence carries 'report 12.3; PREREG 2'."
+    },
+    {
+     "finding": "8. Clock source comment incomplete (duplicate of 4)",
+     "action": "applied",
+     "reason": "Same fix as finding 4. I cited report 11.8 and 21 directly, as outline 8.4 does, rather than plan 3.3 or the outline itself."
+    }
+   ]
+  },
+  {
+   "id": "sd",
+   "title": "Declarations",
+   "target": 250,
+   "findings": [
+    {
+     "quote": "The pre-specified rules (commit b8ebe1d) and the sha256 of the rules file will be deposited with a third party. The deposit postdates the test run [AUTHOR TO CONFIRM: repository and date]. <!--src: PREREG 7; plan 5.1 item 5-->",
+     "problem": "Wrong source tag. PREREG section 7 lists known limitations. It does not mention commit b8ebe1d or the third-party deposit, and PREREG cannot name b8ebe1d because b8ebe1d is the commit that confirmed PREREG itself. The draft also calls b8ebe1d simply 'the pre-specified rules'. In the sources it is the confirmation commit, which changes only the title, status line and confirmation record.",
+     "evidence": "PREREG_m4_test.md line 122 is the '## 7. 已知局限' heading (limitations only); a grep of the whole PREREG finds no b8ebe1d. Report 12.1, M4_progress_20261112.md lines 986 and 992: 'PREG_m4_test.md（用户 2026-11-15 最终确认，确认提交 b8ebe1d）' and the row '确认提交（只改预注册的标题、状态行、确认记录） | b8ebe1d'. Plan PLAN_next_20261116.md line 187 (5.1 item 5) gives the deposit: the b8ebe1d hash plus the PREREG sha256, disclosed as made after the test run. Outline lines 237 and 373 say 'confirmation commit b8ebe1d'. git log b8ebe1d: 'Prereg: final confirmation by the user (title, status line, confirmation record only)'.",
+     "fix": "Change the tag to <!--src: report 12.1; plan 5.1 item 5-->. Reword the sentence to 'The hash of the commit that confirmed the pre-specified rules (b8ebe1d) and the sha256 of the rules file will be deposited with a third party.'",
+     "severity": "minor"
+    },
+    {
+     "quote": "The MTMMC data [Woo2024MTMMC] are available from their providers under the MTMMC licence and are not redistributed with this paper. Whether that licence covers use in a journal article is still being checked [AUTHOR TO CONFIRM].",
+     "problem": "The sentence says MTMMC has a named \"MTMMC licence\", and [Woo2024MTMMC] is cited for it. The bibliography entry says the dataset names no licence. Access is only on formal request, under a usage agreement, for non-commercial academic use. The following sentence repeats the mistake with \"that licence\".",
+     "evidence": "annotated_bibliography.md, Woo2024MTMMC key findings: \"Access only on formal request with a usage agreement, non-commercial academic use (App. I); no dataset licence named.\" The verifier upheld this: \"App. G lists licences of other datasets only, consistent with 'no dataset licence named' for MTMMC\". The potential-use line reads: \"data-availability statement (access by request)\".",
+     "fix": "\"The MTMMC data [Woo2024MTMMC] are available from the dataset authors on formal request, under a usage agreement for non-commercial academic use, and are not redistributed with this paper. Whether that agreement covers use in a journal article is still being checked [AUTHOR TO CONFIRM].\"",
+     "severity": "major"
+    },
+    {
+     "quote": "The pre-specified rules (commit b8ebe1d) and the sha256 of the rules file will be deposited with a third party. The deposit postdates the test run [AUTHOR TO CONFIRM: repository and date]. <!--src: PREREG 7; plan 5.1 item 5-->",
+     "problem": "There are two problems. (1) The plan and outline name b8ebe1d as the confirmation commit, and the deposit is its hash plus the PREREG file's sha256. The draft says \"the pre-specified rules (commit b8ebe1d)\" will be deposited, which suggests the rules text goes to the third party and that b8ebe1d is the commit containing the rules. (2) The source tag points to PREREG 7, but PREREG section 7 (known limitations) says nothing about the deposit or the missing third-party timestamp. That is in PREREG 8 step 1.",
+     "evidence": "Plan 5.1 item 5: \"由你把 b8ebe1d 的哈希和预注册文件的 sha256 存到第三方…同时披露存档晚于 test 运行\". Outline 4.4: \"third-party deposit of confirmation commit b8ebe1d and the PREREG sha256\". Report 12.1 table: \"确认提交（只改预注册的标题、状态行、确认记录）| b8ebe1d\". PREREG line 140 (section 8 step 1): \"仓库没有远端，提交时间是本机时钟；用户若把确认提交的哈希和本文件的 sha256 另存到第三方…\". PREREG section 7 (lines 122-136) has no deposit text.",
+     "fix": "\"The hash of the confirmation commit of the pre-specified rules (b8ebe1d) and the sha256 of the rules file will be deposited with a third party; the deposit postdates the test run [AUTHOR TO CONFIRM: repository and date]. <!--src: PREREG 8 step 1; plan 5.1 item 5; report 12.1-->\"",
+     "severity": "minor"
+    }
+   ],
+   "log": [
+    {
+     "finding": "Checker 1: wrong source tag (PREREG 7) and b8ebe1d mislabelled as 'the pre-specified rules' rather than the confirmation commit",
+     "action": "applied",
+     "reason": "Verified. A grep of PREREG finds no b8ebe1d. The third-party deposit is in PREREG line 140, section 8 step 1, not in section 7. Plan 5.1 item 5 (line 187) names the deposit as the b8ebe1d hash plus the PREREG sha256. The sentence now reads 'The hash of the commit that confirmed the pre-specified rules (b8ebe1d) and the sha256 of the rules file'. The tag is now 'PREREG 8 step 1; plan 5.1 item 5; report 12.1'."
+    },
+    {
+     "finding": "Checker 2: MTMMC has no named licence; access is by formal request under a usage agreement for non-commercial academic use",
+     "action": "applied",
+     "reason": "Verified in annotated_bibliography.md line 1681: 'Access only on formal request with a usage agreement, non-commercial academic use (App. I); no dataset licence named.' Line 1685 gives the use as 'data-availability statement (access by request)'. The checker's wording was adopted, and 'that licence' became 'that agreement'."
+    },
+    {
+     "finding": "Checker 3: same b8ebe1d / deposit-content issue; tag should be PREREG 8 step 1, not PREREG 7",
+     "action": "applied",
+     "reason": "Same defect as checker 1, verified against PREREG line 140 and plan line 187. One combined fix covers both. The two-sentence structure was kept and the semicolon was not used, to keep sentences short. The tag includes PREREG 8 step 1, as this checker proposed."
+    }
+   ]
+  }
+ ],
+ "front_findings": [
+  {
+   "quote": "additive versus gate (1c): D/H/H/H. <!--src: report 12.3--> ... Oracle versus appearance-only (3a): H/H/H/H. Learned versus oracle (3b): L/L/L/D.",
+   "problem": "The abstract leaves out the counter-example cell: on the oracle topology in cams11 full, the tuned gate's IDF1 is higher than the additive prior's. The approved outline and the plan both require this cell in the abstract. The writer notes say it was cut to fit the word limit.",
+   "evidence": "Outline section 5 evidence map (line 254): 'Item 3: additive vs tuned gate per cell, learned and oracle topology; the counter-example cell in text and abstract'. PLAN 2.1 item 3: '反例格写进正文和摘要'. Report 12.3 reference row 'oracle + bonus − oracle + 调参门控': 低于 / 高于 / 高于 / 高于 (cells csv column 1o: lower, higher, higher, higher). Writer notes: 'Left out to fit: ... the oracle reference row'.",
+   "fix": "After the 1c codes, add '; same on oracle topology: L/H/H/H' with <!--src: report 12.3-->. To stay within 150 words (checked by whitespace token count, 150), drop the parenthetical '(11 or 16 cameras; full adds same-camera and overlapping-view links)', change 'unless the gate is named' to 'unless gate named', and fold in the claim 2 changes from the next finding. If the author wants to keep the cams11/cams16 and full/plain definitions, the outline (line 52) says the length conflict goes back to the author before any other shortening.",
+   "severity": "major"
+  },
+  {
+   "quote": "Learned versus re-implemented Cho and Lin topologies (2; 2w, adding wider Cho bins): U/U/N/N; U/U/N/N.",
+   "problem": "The claim 2 sentence gives a positive verdict about Cho in cams16 ('N', not worse) but does not say that the Cho paper states no bin width. It also does not flag that Lin gt uses ground-truth adjacency. PREREG 2 requires both notes wherever claim 2 is stated, and the abstract is named explicitly.",
+   "evidence": "PREREG 2 line 27: claim 2 must hold for Cho, Lin all and Lin gt, with Lin gt labelled separately ('Lin gt 用了 GT 邻接，单独标注'). PREREG 2 line 30: '摘要、结论和正文表格里 2 与 2w 总是并排给出 ... 关于 Cho 的任何正面说法 ... 并说明 Cho 论文没有给出分箱宽度'. Outline line 255: 'Item 5: ... 2 and 2w side by side, Lin gt flagged'. Plan line 9 repeats both notes.",
+   "fix": "Rewrite as: 'Learned versus Cho and Lin (2; 2w, adding wider Cho bins; Cho states no bin width; one Lin variant uses ground-truth adjacency): U/U/N/N; U/U/N/N.' <!--src: report 12.3; PREREG 2-->. Combined with the cuts in the previous finding, the abstract comes to 150 tokens.",
+   "severity": "major"
+  },
+  {
+   "quote": "Learned topology not worse than Cho and Lin in both cams16 cells; cams11 undetermined <!--src: report 12.3-->",
+   "problem": "This highlight makes a positive non-inferiority statement but names no metric (it holds for IDF1 only) and no margin. The required wording is 'not worse than <comparator> (non-inferiority margin 0.010)'. It also omits the two PREREG 2 notes on positive Cho statements: both bin widths and that the Cho paper states no width. A highlight is read on its own, so readers have no other context.",
+   "evidence": "Task verdict vocabulary: '\"not worse than <comparator> (non-inferiority margin 0.010)\" for 成立'. PREREG 2 line 30 (Cho positive statements need both bin widths and the bin-width disclosure). Report 12.4: on hand-off F1, the cams16 plain comparison with Cho is 'not distinguishable', so without the metric the highlight could also be read as a hand-off claim. Writer notes confirm that the margin and 're-implemented' were dropped.",
+   "fix": "Use 'cams16: IDF1 not worse than Cho (two bins), Lin (margin 0.010); cams11 undetermined' (83 characters). The Lin gt ground-truth-adjacency flag and the Cho bin-width note then stay in the abstract (previous finding).",
+   "severity": "major"
+  },
+  {
+   "quote": "Learned topology: additive higher than gate, except cams11 full (not distinguishable) <!--src: report 12.3-->",
+   "problem": "The highlight does not say which metric it is about. The verdict holds for IDF1 only. On the co-reported hand-off F1, the additive prior on the learned topology is lower than the tuned gate in cams11 plain and cams16 plain, so the unqualified sentence is wrong for one of the two reported metrics. It also comes close to the banned 'additive is higher than gating' rule.",
+   "evidence": "Report 12.3, 1c: 未能区分 / 高于 / 高于 / 高于 (IDF1). Report 12.4: 'bonus 与调参门控的取舍（本文拓扑）：full 两格未能区分 ... plain 两格 bonus “更低”（−0.085、−0.048）'. Plan 2.2 bans 'additive better/higher than gating' stated without cells.",
+   "fix": "Use 'Learned topology: additive IDF1 higher than gate, cams11 full not distinguishable' (81 characters).",
+   "severity": "minor"
+  }
+ ],
+ "front_log": [
+  {
+   "finding": "Abstract omits the oracle-topology counter-example cell (additive vs tuned gate, cams11 full)",
+   "action": "applied",
+   "reason": "Confirmed: outline evidence map item 3 and PLAN 2.1 item 3 require the counter-example cell in the abstract; cells csv column 1o reads lower/higher/higher/higher, matching report 12.3. Added '; same on oracle topology: L/H/H/H' after 1c. To fit, dropped the camera-set/protocol parenthetical and wrote 'unless gate named'; also cut 'are listed' to reach 149 tokens (the suggested edits alone gave 151). The dropped definition is not required by PREREG 2 / Q3; writer notes flag that restoring it would be a length conflict for the author."
+  },
+  {
+   "finding": "Claim 2 sentence lacks the Cho bin-width disclosure and the Lin gt ground-truth-adjacency flag",
+   "action": "applied",
+   "reason": "Confirmed in PREREG 2 lines 27 and 30 and outline item 5. Rewrote as suggested ('Learned versus Cho and Lin (2; 2w, adding wider Cho bins; Cho states no bin width; one Lin variant uses ground-truth adjacency): U/U/N/N; U/U/N/N'). Dropping 're-implemented' here is acceptable since the body states it; claim 2 values unchanged (cells csv columns 2 and 2w)."
+  },
+  {
+   "finding": "Highlight 4 lacks metric, margin and both-bin-width coverage",
+   "action": "applied",
+   "reason": "Confirmed: verdict vocabulary requires the margin; PREREG 2 line 30 requires positive Cho statements to cover both bin widths; cells csv shows 2 and 2w both 'holds' in cams16 full and plain. Used 'cams16: IDF1 not worse than Cho (two bins), Lin (margin 0.010); cams11 undetermined' (83 characters); source comment extended to PREREG 2."
+  },
+  {
+   "finding": "Highlight 3 does not name the metric; hand-off F1 shows the opposite in the plain cells",
+   "action": "applied",
+   "reason": "Confirmed in report 12.4 line 1133 (bonus 'lower' on hand-off F1 in both plain cells, -0.085 and -0.048, learned topology). Used 'Learned topology: additive IDF1 higher than gate, cams11 full not distinguishable' (81 characters)."
+  }
+ ]
+}

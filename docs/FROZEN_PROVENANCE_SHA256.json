@@ -1,0 +1,30 @@
+{
+  "frozen_commit": "4a3f458",
+  "spec_commit": "b8ebe1d",
+  "files_sha256": {
+    "src/cnt/__init__.py": "8d67b1e7a7e52875bd94e85312fef4692b5a987bfcd404fe321319d1480f94ef",
+    "src/cnt/assoc.py": "670242ee888c218d8d3209e718741810e1e3b7434ee492bfa178d5b8c2898ddb",
+    "src/cnt/cho.py": "7b0cf33b3a031c55f8cb5ef2f44b1614aeea4e995272042220426b00a698a9aa",
+    "src/cnt/evaluate.py": "009ef684ae57e19f9383d6f3b183a65e1f8c148f67e1741e5575fc3d804429e5",
+    "src/cnt/gt.py": "9f37112796608ae0158f1d5e45c95a8d94c53a9d8f5d3f63baccbaee333f9d4f",
+    "src/cnt/infer.py": "6e92857590f40f84047e5ff133a685babcd8df8dfc726a43917a175953700041",
+    "src/cnt/lin.py": "74248ca727df81bc02b7b18b41c7b1335e395bdafec8129914ed717f8afab695",
+    "src/cnt/nodes.py": "40ef05e5f56a83364e373d58a8a9b4726564245674508067fbb27dcbcb0fdefe",
+    "src/cnt/reid.py": "bbe3a7b6a67a0d13640c8408750c57c3cfb37a777afab5354bc410f57569a047",
+    "src/cnt/runlog.py": "1d1e598e96b4ff1aa8dba5db16f34c84eed440af62ef194bf7b9b8383c559cac",
+    "src/cnt/tracklets.py": "0153acea9767bf8c9c2c733658013150d1c1225325d2057280e0f22773118e12",
+    "src/cnt/weak.py": "5bba863580edd2c92bf729d4dc864240062dba7b0d90a55da84f88c13d52c991",
+    "configs/gt_clean.yaml": "80aae3cc76a415027b5ef33525c14defd58b1883a9e4a50de3e06ea8e35e0583",
+    "configs/m3_oracle.yaml": "b3506e9af5ee8d6d48e059824a0b8e1ae553b66340531154e28cc54a6678508e",
+    "configs/m4.yaml": "afa1f62aec7c03a78fd15450fe543f0ba252d29bdd520f493493fdef3a1babba",
+    "configs/m4_v5_draft.yaml": "db00363468d9e4b0ee0a6df45add448936955d54b1a175c348a951808a9df468",
+    "configs/splits.yaml": "f8fa97a3ffd28b8fba563b575fafb994e750139dcfecb484b167837ff911714d",
+    "configs/ablation/m3_oracle_v5.yaml": "31695d25144c96534812b5bfeae569b1a0e4d4c44b9cdc078173485d6f7cdc56",
+    "configs/ablation/m3_oracle_v5thr_re.yaml": "8e519f003e30d46471fe7d7cec41efe4326e31e9881d25fef34228a647b9f690",
+    "configs/ablation/m3_oracle_v6.yaml": "526c30672c8d7476cd805a111f4ef91af910d9651f80d744c9d63f1e2504a4c0",
+    "configs/ablation/m3_oracle_v6thr_nore.yaml": "9f42e92494181dfbea62b67d403dcadd9899d59f1647dc4d6e931fe620b0159f",
+    "configs/ablation/m3_oracle_v6thr_ov.yaml": "b12121d06e0da976112533e6d122ce75624773ccc7d37df9eb8eb93f0c79323d",
+    "configs/ablation/m3_oracle_v7thr_noov.yaml": "a51ce8c69fd318b6d33f2467b4944aaef16a6d816385f8446ef919dbd7ba93f6",
+    "PREREG_m4_test.md@b8ebe1d": "bfd7ac4ad12fa4b0773bf6ce015687b2992f558832931bbcb73ade2a756d6669"
+  }
+}

@@ -1,0 +1,8 @@
+20:43:47 m4_run s14 rc=0
+20:47:20 m4_run s17 rc=0
+20:53:40 m4_run s19 rc=0
+20:54:05 selfcheck1 rc=0
+20:54:31 m4_test_table rc=0
+21:52:26 m4_test_block_bootstrap rc=0
+21:52:28 verdicts_selfcheck2 rc=0
+01:18:34 m4_history_test rc=0

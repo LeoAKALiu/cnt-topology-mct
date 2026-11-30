@@ -1,0 +1,145 @@
+﻿site,camera,kind,path,offset_s,filename_time,synced,ok,method,dhav_clock,top,bottom
+constructionvideos[Dxx_start],D01,contact,constructionvideos/D01_20231016055534.mp4,9002.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D02,contact,constructionvideos/D02_20231016073240.mp4,3176.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D03,contact,constructionvideos/D03_20231016081824.mp4,432.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D04,contact,constructionvideos/D04_20231016075008.mp4,2128.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D05,contact,constructionvideos/D05_20231016073605.mp4,2971.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D06,contact,constructionvideos/D06_20231016073905.mp4,2791.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D07,contact,constructionvideos/D07_20231016061539.mp4,7797.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D08,contact,constructionvideos/D08_20231016074026.mp4,2710.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D09,contact,constructionvideos/D09_20231016081557.mp4,579.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D10,contact,constructionvideos/D10_20231016073905.mp4,2791.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D11,contact,constructionvideos/D11_20231016073543.mp4,2993.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D12,contact,constructionvideos/D12_20231016080337.mp4,1319.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D13,contact,constructionvideos/D13_20231016080632.mp4,1144.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D14,contact,constructionvideos/D14_20231016072500.mp4,3636.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D15,contact,constructionvideos/D15_20231016080226.mp4,1390.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D16,contact,constructionvideos/D16_20231016080658.mp4,1118.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D17,contact,constructionvideos/D17_20231016081649.mp4,527.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D18,contact,constructionvideos/D18_20231016082130.mp4,246.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D19,contact,constructionvideos/D19_20231016081323.mp4,733.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D20,contact,constructionvideos/D20_20231016082009.mp4,327.0,2023-10-16 08:25:36,True,True,seek,,,
+constructionvideos[Dxx_start],D01,osd_start,constructionvideos/D01_20231016055534.mp4,2.0,2023-10-16 05:55:36,,True,seek,,0.0022973191214470286,0.0006056201550387597
+constructionvideos[Dxx_start],D01,osd_mid,constructionvideos/D01_20231016055534.mp4,9380.9,2023-10-16 08:31:54,,True,seek,,0.0022973191214470286,0.0006056201550387597
+constructionvideos[Dxx_start],D01,osd_end,constructionvideos/D01_20231016055534.mp4,18759.8,2023-10-16 11:08:13,,True,seek,,0.0022973191214470286,0.0006056201550387597
+constructionvideos[Dxx_start],D02,osd_start,constructionvideos/D02_20231016073240.mp4,2.0,2023-10-16 07:32:42,,True,seek,,0.0015746124031007752,0.0008963178294573643
+constructionvideos[Dxx_start],D02,osd_mid,constructionvideos/D02_20231016073240.mp4,4044.4,2023-10-16 08:40:04,,True,seek,,0.0015746124031007752,0.0008963178294573643
+constructionvideos[Dxx_start],D02,osd_end,constructionvideos/D02_20231016073240.mp4,8086.8,2023-10-16 09:47:26,,True,seek,,0.0015746124031007752,0.0008963178294573643
+constructionvideos[Dxx_start],D03,osd_start,constructionvideos/D03_20231016081824.mp4,2.0,2023-10-16 08:18:26,,True,seek,,0.0,0.0
+constructionvideos[Dxx_start],D03,osd_mid,constructionvideos/D03_20231016081824.mp4,4348.4,2023-10-16 09:30:52,,True,seek,,0.0,0.0
+constructionvideos[Dxx_start],D03,osd_end,constructionvideos/D03_20231016081824.mp4,8694.9,2023-10-16 10:43:18,,True,seek,,0.0,0.0
+constructionvideos[L+start+ms],,contact,constructionvideos/L20220321173158833.mp4,1798.9,2022-03-21 18:01:56,False,True,seek,,,
+constructionvideos[L+start+ms],,osd_start,constructionvideos/L20220321173158833.mp4,2.0,2022-03-21 17:32:00,,True,seek,,0.0028585271317829457,0.001409076227390181
+constructionvideos[L+start+ms],,osd_mid,constructionvideos/L20220321173158833.mp4,1798.9,2022-03-21 18:01:56,,True,seek,,0.0028585271317829457,0.001409076227390181
+constructionvideos[L+start+ms],,osd_end,constructionvideos/L20220321173158833.mp4,3595.9,2022-03-21 18:31:53,,True,seek,,0.0028585271317829457,0.001409076227390181
+constructionvideos[chNN_start],ch02,contact,constructionvideos/ch02_20231031083318.mp4,850.5,2023-10-31 08:47:28,True,True,seek,,,
+constructionvideos[chNN_start],ch04,contact,constructionvideos/ch04_20231031083459.mp4,749.5,2023-10-31 08:47:28,True,True,seek,,,
+constructionvideos[chNN_start],ch11,contact,constructionvideos/ch11_20231031083813.mp4,555.5,2023-10-31 08:47:28,True,True,seek,,,
+constructionvideos[chNN_start],ch12,contact,constructionvideos/ch12_20231031083319.mp4,849.5,2023-10-31 08:47:28,True,True,seek,,,
+constructionvideos[chNN_start],ch13,contact,constructionvideos/ch13_20231031083842.mp4,526.5,2023-10-31 08:47:28,True,True,seek,,,
+constructionvideos[chNN_start],ch14,contact,constructionvideos/ch14_20231031083309.mp4,859.5,2023-10-31 08:47:28,True,True,seek,,,
+constructionvideos[chNN_start],ch16,contact,constructionvideos/ch16_20231031083337.mp4,831.5,2023-10-31 08:47:28,True,True,seek,,,
+constructionvideos[chNN_start],ch18,contact,constructionvideos/ch18_20231031082349.mp4,1419.5,2023-10-31 08:47:28,True,True,seek,,,
+constructionvideos[chNN_start],ch22,contact,constructionvideos/ch22_20231031082750.mp4,1178.5,2023-10-31 08:47:28,True,True,seek,,,
+constructionvideos[chNN_start],ch26,contact,constructionvideos/ch26_20231031083315.mp4,853.5,2023-10-31 08:47:28,True,True,seek,,,
+constructionvideos[chNN_start],ch27,contact,constructionvideos/ch27_20231031084228.mp4,300.5,2023-10-31 08:47:28,True,True,seek,,,
+constructionvideos[chNN_start],ch32,contact,constructionvideos/ch32_20231031081518.mp4,1930.5,2023-10-31 08:47:28,True,True,seek,,,
+constructionvideos[chNN_start],ch02,osd_start,constructionvideos/ch02_20231031083318.mp4,2.0,2023-10-31 08:33:20,,True,seek,,0.004778343023255814,0.003724563953488372
+constructionvideos[chNN_start],ch02,osd_mid,constructionvideos/ch02_20231031083318.mp4,808.6,2023-10-31 08:46:46,,True,seek,,0.004778343023255814,0.003724563953488372
+constructionvideos[chNN_start],ch02,osd_end,constructionvideos/ch02_20231031083318.mp4,1615.3,2023-10-31 09:00:13,,True,seek,,0.004778343023255814,0.003724563953488372
+constructionvideos[chNN_start],ch04,osd_start,constructionvideos/ch04_20231031083459.mp4,2.0,2023-10-31 08:35:01,,True,seek,,0.00022483648255813954,0.0023210392441860464
+constructionvideos[chNN_start],ch04,osd_mid,constructionvideos/ch04_20231031083459.mp4,564.7,2023-10-31 08:44:23,,True,seek,,0.00022483648255813954,0.0023210392441860464
+constructionvideos[chNN_start],ch04,osd_end,constructionvideos/ch04_20231031083459.mp4,1127.3,2023-10-31 08:53:46,,True,seek,,0.00022483648255813954,0.0023210392441860464
+constructionvideos[chNN_start],ch11,osd_start,constructionvideos/ch11_20231031083813.mp4,2.0,2023-10-31 08:38:15,,True,seek,,0.00166015625,0.0
+constructionvideos[chNN_start],ch11,osd_mid,constructionvideos/ch11_20231031083813.mp4,653.1,2023-10-31 08:49:06,,True,seek,,0.00166015625,0.0
+constructionvideos[chNN_start],ch11,osd_end,constructionvideos/ch11_20231031083813.mp4,1304.3,2023-10-31 08:59:57,,True,seek,,0.00166015625,0.0
+constructionvideos[chan T start T end],0003,contact,constructionvideos/0003T20231120085402T20231120085516.mp4,37.1,2023-11-20 08:54:39,False,True,seek,,,
+constructionvideos[chan T start T end],0004,contact,constructionvideos/0004T20231113110455T20231113112138.mp4,500.8,2023-11-13 11:13:15,False,True,seek,,,
+constructionvideos[chan T start T end],0005,contact,constructionvideos/0005T20231120081146T20231120091828.mp4,3552.0,2023-11-20 09:10:58,True,True,seek,,,
+constructionvideos[chan T start T end],0006,contact,constructionvideos/0006T20231120081153T20231120091217.mp4,3545.0,2023-11-20 09:10:58,True,True,seek,,,
+constructionvideos[chan T start T end],0007,contact,constructionvideos/0007T20231120075825T20231120080113.mp4,84.0,2023-11-20 07:59:48,False,True,seek,,,
+constructionvideos[chan T start T end],0008,contact,constructionvideos/0008T20231113111526T20231113111532.mp4,4.9,2023-11-13 11:15:30,False,True,seek,,,
+constructionvideos[chan T start T end],0005,osd_start,constructionvideos/0005T20231120081146T20231120091828.mp4,2.0,2023-11-20 08:11:48,,True,seek,,4.8449612403100775e-05,0.0
+constructionvideos[chan T start T end],0005,osd_mid,constructionvideos/0005T20231120081146T20231120091828.mp4,2000.2,2023-11-20 08:45:06,,True,seek,,4.8449612403100775e-05,0.0
+constructionvideos[chan T start T end],0005,osd_end,constructionvideos/0005T20231120081146T20231120091828.mp4,3998.4,2023-11-20 09:18:24,,True,seek,,4.8449612403100775e-05,0.0
+constructionvideos[chan T start T end],0006,osd_start,constructionvideos/0006T20231120081153T20231120091217.mp4,2.0,2023-11-20 08:11:55,,True,seek,,0.001481750645994832,0.0027333656330749355
+constructionvideos[chan T start T end],0006,osd_mid,constructionvideos/0006T20231120081153T20231120091217.mp4,1812.2,2023-11-20 08:42:05,,True,seek,,0.001481750645994832,0.0027333656330749355
+constructionvideos[chan T start T end],0006,osd_end,constructionvideos/0006T20231120081153T20231120091217.mp4,3622.3,2023-11-20 09:12:15,,True,seek,,0.001481750645994832,0.0027333656330749355
+constructionvideos[chan_unixepoch],8082,contact,constructionvideos/8082_1701336035.mp4,22.5,2023-11-30 17:20:57,True,True,seek,,,
+constructionvideos[chan_unixepoch],8083,contact,constructionvideos/8083_1701336044.mp4,13.5,2023-11-30 17:20:57,True,True,seek,,,
+constructionvideos[chan_unixepoch],8084,contact,constructionvideos/8084_1701336071.mp4,2.7,2023-11-30 17:21:13,False,True,seek,,,
+constructionvideos[chan_unixepoch],8085,contact,constructionvideos/8085_1701336093.mp4,16.0,2023-11-30 17:21:49,False,True,seek,,,
+constructionvideos[chan_unixepoch],8082,osd_start,constructionvideos/8082_1701336035.mp4,2.0,2023-11-30 17:20:37,,True,seek,,0.0,0.0
+constructionvideos[chan_unixepoch],8082,osd_mid,constructionvideos/8082_1701336035.mp4,20.6,2023-11-30 17:20:55,,True,seek,,0.0,0.0
+constructionvideos[chan_unixepoch],8082,osd_end,constructionvideos/8082_1701336035.mp4,39.1,2023-11-30 17:21:14,,True,seek,,0.0,0.0
+constructionvideos[chan_unixepoch],8083,osd_start,constructionvideos/8083_1701336044.mp4,2.0,2023-11-30 17:20:46,,True,seek,,0.0,0.0
+constructionvideos[chan_unixepoch],8083,osd_mid,constructionvideos/8083_1701336044.mp4,25.4,2023-11-30 17:21:09,,True,seek,,0.0,0.0
+constructionvideos[chan_unixepoch],8083,osd_end,constructionvideos/8083_1701336044.mp4,48.8,2023-11-30 17:21:32,,True,seek,,0.0,0.0
+constructionvideos[date-time],,contact,constructionvideos/20211216-104053.mp4,790.5,2021-12-16 10:54:03,False,True,seek,,,
+constructionvideos[date-time],,osd_start,constructionvideos/20211216-104053.mp4,2.0,2021-12-16 10:40:55,,True,seek,,0.00016149870801033592,0.0007751937984496124
+constructionvideos[date-time],,osd_mid,constructionvideos/20211216-104053.mp4,790.5,2021-12-16 10:54:03,,True,seek,,0.00016149870801033592,0.0007751937984496124
+constructionvideos[date-time],,osd_end,constructionvideos/20211216-104053.mp4,1579.0,2021-12-16 11:07:12,,True,seek,,0.00016149870801033592,0.0007751937984496124
+constructionvideos[name-date-time],15栋塔吊,contact,constructionvideos/15栋塔吊-20220518-174559.mp4,55.0,2022-05-18 17:46:53,False,False,failed,,,
+constructionvideos[name-date-time],16栋塔吊球机,contact,constructionvideos/16栋塔吊球机-20220520-154628.mp4,59.8,2022-05-20 15:47:27,False,False,failed,,,
+constructionvideos[name-date-time],1号塔吊,contact,constructionvideos/1号塔吊-20220520-133705.mp4,59.7,2022-05-20 13:38:04,False,True,seek,,,
+constructionvideos[name-date-time],1号塔机-吊钩可视化,contact,constructionvideos/1号塔机-吊钩可视化-20220516-223608.mp4,68.0,2022-05-16 22:37:16,True,True,seek,,,
+constructionvideos[name-date-time],26号楼鹰眼2,contact,constructionvideos/26号楼鹰眼2-20220520-104833.mp4,36.1,2022-05-20 10:49:09,False,True,chunk,,,
+constructionvideos[name-date-time],26号楼鹰眼3,contact,constructionvideos/26号楼鹰眼3-20220520-184805.mp4,86.9,2022-05-20 18:49:31,False,True,seek,,,
+constructionvideos[name-date-time],3号塔吊球机,contact,constructionvideos/3号塔吊球机-20220519-151311.mp4,58.8,2022-05-19 15:14:09,False,False,failed,,,
+constructionvideos[name-date-time],制高点,contact,constructionvideos/制高点-20220519-095716.mp4,45.8,2022-05-19 09:58:01,False,True,seek,,,
+constructionvideos[name-date-time],塔吊4,contact,constructionvideos/塔吊4-20220516-223615.mp4,61.0,2022-05-16 22:37:16,True,True,chunk,,,
+constructionvideos[name-date-time],塔吊5,contact,constructionvideos/塔吊5-20220516-223617.mp4,59.0,2022-05-16 22:37:16,True,True,seek,,,
+constructionvideos[name-date-time],塔吊球机,contact,constructionvideos/塔吊球机-20220520-154630.mp4,59.3,2022-05-20 15:47:29,False,True,seek,,,
+constructionvideos[name-date-time],塔吊球机2,contact,constructionvideos/塔吊球机2-20220520-155544.mp4,48.3,2022-05-20 15:56:32,False,True,seek,,,
+constructionvideos[name-date-time],塔吊球机3,contact,constructionvideos/塔吊球机3-20220520-155545.mp4,48.5,2022-05-20 15:56:33,False,True,seek,,,
+constructionvideos[name-date-time],1号塔机-吊钩可视化,osd_start,constructionvideos/1号塔机-吊钩可视化-20220516-223608.mp4,2.0,2022-05-16 22:36:10,,True,seek,,0.004998385012919896,0.0013525516795865633
+constructionvideos[name-date-time],1号塔机-吊钩可视化,osd_mid,constructionvideos/1号塔机-吊钩可视化-20220516-223608.mp4,67.5,2022-05-16 22:37:15,,True,seek,,0.004998385012919896,0.0013525516795865633
+constructionvideos[name-date-time],1号塔机-吊钩可视化,osd_end,constructionvideos/1号塔机-吊钩可视化-20220516-223608.mp4,132.9,2022-05-16 22:38:20,,True,seek,,0.004998385012919896,0.0013525516795865633
+constructionvideos[name-date-time],塔吊4,osd_start,constructionvideos/塔吊4-20220516-223615.mp4,2.0,2022-05-16 22:36:17,,True,chunk,,0.006351902173913043,0.026644021739130434
+constructionvideos[name-date-time],塔吊4,osd_mid,constructionvideos/塔吊4-20220516-223615.mp4,60.2,2022-05-16 22:37:15,,True,chunk,,0.006351902173913043,0.026644021739130434
+constructionvideos[name-date-time],塔吊4,osd_end,constructionvideos/塔吊4-20220516-223615.mp4,118.3,2022-05-16 22:38:13,,True,chunk,,0.006351902173913043,0.026644021739130434
+constructionvideos[name-date-time],塔吊5,osd_start,constructionvideos/塔吊5-20220516-223617.mp4,2.0,2022-05-16 22:36:19,,True,seek,,0.004885335917312662,0.037063953488372096
+constructionvideos[name-date-time],塔吊5,osd_mid,constructionvideos/塔吊5-20220516-223617.mp4,62.0,2022-05-16 22:37:19,,True,seek,,0.004885335917312662,0.037063953488372096
+constructionvideos[name-date-time],塔吊5,osd_end,constructionvideos/塔吊5-20220516-223617.mp4,122.0,2022-05-16 22:38:19,,True,chunk,,0.004885335917312662,0.037063953488372096
+xian,K13341058,contact,,,,,False,skipped: no file with start+end+duration,,,
+xian,AD3361863,contact,xian/AD3361863_20231224110006_20231224113000.mp4,932.0,2023-12-24 11:15:38,True,True,seek,,,
+xian,AF5939160,contact,xian/AF5939160_20231224110117_20231224113000.mp4,861.0,2023-12-24 11:15:38,True,True,seek,,,
+xian,AF5939247,contact,xian/AF5939247_20231218080116_20231218083000.mp4,861.5,2023-12-18 08:15:37,False,True,seek,,,
+xian,G64279480,contact,xian/G64279480_20231217080005_20231217083000.mp4,897.0,2023-12-17 08:15:02,False,True,seek,,,
+xian,J72304585,contact,xian/J72304585_20231224110006_20231224113000.mp4,932.0,2023-12-24 11:15:38,True,True,seek,,,
+xian,J72304606,contact,xian/J72304606_20231217080004_20231217083000.mp4,897.5,2023-12-17 08:15:01,False,True,seek,,,
+xian,J72304719,contact,xian/J72304719_20231217080004_20231217083000.mp4,897.5,2023-12-17 08:15:01,False,True,seek,,,
+xian,J72304762,contact,xian/J72304762_20231224110005_20231224113000.mp4,933.0,2023-12-24 11:15:38,True,True,seek,,,
+xian,K13341054,contact,xian/K13341054_20231224110007_20231224113000.mp4,931.0,2023-12-24 11:15:38,True,True,seek,,,
+xian,K13341241,contact,xian/K13341241_20231224110005_20231224113000.mp4,933.0,2023-12-24 11:15:38,True,True,seek,,,
+xian,K13341268,contact,xian/K13341268_20231217081809_20231217083000.mp4,3.8,2023-12-17 08:18:12,False,True,seek,,,
+xian,AD3361863,osd_start,xian/AD3361863_20231224110006_20231224113000.mp4,2.0,2023-12-24 11:00:08,,True,seek,,0.0069313226744186045,0.0035973837209302326
+xian,AD3361863,osd_mid,xian/AD3361863_20231224110006_20231224113000.mp4,896.5,2023-12-24 11:15:02,,True,seek,,0.0069313226744186045,0.0035973837209302326
+xian,AD3361863,osd_end,xian/AD3361863_20231224110006_20231224113000.mp4,1791.0,2023-12-24 11:29:57,,True,seek,,0.0069313226744186045,0.0035973837209302326
+xian,AF5939160,osd_start,xian/AF5939160_20231224110117_20231224113000.mp4,2.0,2023-12-24 11:01:19,,True,seek,,8.175872093023256e-05,0.0
+xian,AF5939160,osd_mid,xian/AF5939160_20231224110117_20231224113000.mp4,861.0,2023-12-24 11:15:38,,True,seek,,8.175872093023256e-05,0.0
+xian,AF5939160,osd_end,xian/AF5939160_20231224110117_20231224113000.mp4,1720.0,2023-12-24 11:29:57,,True,seek,,8.175872093023256e-05,0.0
+xian,J72304585,osd_start,xian/J72304585_20231224110006_20231224113000.mp4,2.0,2023-12-24 11:00:08,,True,seek,,0.00970203488372093,0.0011082848837209302
+xian,J72304585,osd_mid,xian/J72304585_20231224110006_20231224113000.mp4,896.5,2023-12-24 11:15:02,,True,seek,,0.00970203488372093,0.0011082848837209302
+xian,J72304585,osd_end,xian/J72304585_20231224110006_20231224113000.mp4,1791.0,2023-12-24 11:29:57,,True,seek,,0.00970203488372093,0.0011082848837209302
+漳州,8PX临时道路1-1,contact,漳州/8PX临时道路1-1/8PX临时道路1-1_20250220101246/8PX临时道路1-1_20250218083000-20250218113000_3.mp4,1005.0,2025-02-18 09:31:01,True,True,chunk,,,
+漳州,8PX塔吊监控1-固,contact,漳州/8PX塔吊-1/8PX塔吊监控1-固_20250221082904/8PX塔吊监控1-固_20250218083000-20250218113000_4.mp4,566.0,2025-02-18 09:31:01,True,True,chunk,2025-02-18 09:31:01,,
+漳州,8PX塔吊监控2-固,contact,漳州/8PX塔吊-2/8PX塔吊监控2-固_20250221083008/8PX塔吊监控2-固_20250218083000-20250218113000_4.mp4,573.0,2025-02-18 09:31:01,True,True,chunk,2025-02-18 09:31:01,,
+漳州,核五路8PX观望台1,contact,漳州/核五路8PX观望台1/核五路8PX观望台1_20250220134057/核五路8PX观望台1_20250218083000-20250218113000_3.mp4,1007.0,2025-02-18 09:31:01,True,True,chunk,,,
+漳州,漳州-3#常规岛2号塔吊特写,contact,漳州/3#常规岛2号塔吊/漳州-3#常规岛2号塔吊特写_20250220151835/漳州-3#常规岛2号塔吊特写_20250218083000-20250218113000_3.mp4,1021.0,2025-02-18 09:31:01,True,True,seek,,,
+漳州,漳州-3#核岛7E塔吊球机,contact,漳州/7E塔吊/漳州-3#核岛7E塔吊球机_20250220151634/漳州-3#核岛7E塔吊球机_20250218083000-20250218113000_3.mp4,1001.0,2025-02-18 09:31:01,True,True,seek,,,
+漳州,漳州-4号常规岛2#塔吊球机,contact,漳州/4#常规岛2号塔吊/漳州-4号常规岛2#塔吊球机_20250221082749/漳州-4号常规岛2#塔吊球机_20250218083000-20250218113000_6.mp4,233.0,2025-02-18 09:31:01,True,True,seek,,,
+漳州,纬一路-3,contact,漳州/纬一路-3/纬一路-3_20250220092320/纬一路-3_20250218083000-20250218113000_2.mp4,1578.0,2025-02-18 09:31:01,True,True,chunk,,,
+漳州,纬一路-经一路拐角枪机,contact,漳州/纬一路-经一路拐角枪机/纬一路-经一路拐角枪机_20250220090652/纬一路-经一路拐角枪机_20250218083000-20250218113000_4.mp4,640.0,2025-02-18 09:31:01,True,True,chunk,,,
+漳州,纬三路二号岗亭2,contact,漳州/纬三路二号岗亭2/纬三路二号岗亭2_20250220134327/纬三路二号岗亭2_20250218083000-20250218113000_4.mp4,603.0,2025-02-18 09:31:01,True,True,chunk,,,
+漳州,经三路-1,contact,漳州/经三路-1/经三路-1_20250220133936/经三路-1_20250218083000-20250218113000_3.mp4,889.0,2025-02-18 09:31:01,True,True,chunk,,,
+漳州,门禁34号机组西侧出入口,contact,漳州/34号机组西侧出入口/门禁34号机组西侧出入口_20250220092053/门禁34号机组西侧出入口_20250218083000-20250218113000_6.mp4,182.0,2025-02-18 09:31:01,True,True,chunk,,,
+漳州,8PX临时道路1-1,osd_start,漳州/8PX临时道路1-1/8PX临时道路1-1_20250220101246/8PX临时道路1-1_20250218083000-20250218113000_3.mp4,2.0,2025-02-18 09:14:18,,True,chunk,,0.006302234738372093,3.179505813953488e-05
+漳州,8PX临时道路1-1,osd_mid,漳州/8PX临时道路1-1/8PX临时道路1-1_20250220101246/8PX临时道路1-1_20250218083000-20250218113000_3.mp4,663.8,2025-02-18 09:25:19,,True,chunk,,0.006302234738372093,3.179505813953488e-05
+漳州,8PX临时道路1-1,osd_end,漳州/8PX临时道路1-1/8PX临时道路1-1_20250220101246/8PX临时道路1-1_20250218083000-20250218113000_3.mp4,1325.6,2025-02-18 09:36:21,,True,chunk,,0.006302234738372093,3.179505813953488e-05
+漳州,8PX塔吊监控1-固,osd_start,漳州/8PX塔吊-1/8PX塔吊监控1-固_20250221082904/8PX塔吊监控1-固_20250218083000-20250218113000_4.mp4,2.0,2025-02-18 09:21:37,,True,chunk,2025-02-18 09:21:37,0.0015867248062015505,0.002547642118863049
+漳州,8PX塔吊监控1-固,osd_mid,漳州/8PX塔吊-1/8PX塔吊监控1-固_20250221082904/8PX塔吊监控1-固_20250218083000-20250218113000_4.mp4,516.0,2025-02-18 09:30:11,,True,chunk,2025-02-18 09:30:11,0.0015867248062015505,0.002547642118863049
+漳州,8PX塔吊监控1-固,osd_end,漳州/8PX塔吊-1/8PX塔吊监控1-固_20250221082904/8PX塔吊监控1-固_20250218083000-20250218113000_4.mp4,1030.0,2025-02-18 09:38:45,,True,chunk,2025-02-18 09:38:27,0.0015867248062015505,0.002547642118863049
+漳州,8PX塔吊监控2-固,osd_start,漳州/8PX塔吊-2/8PX塔吊监控2-固_20250221083008/8PX塔吊监控2-固_20250218083000-20250218113000_4.mp4,2.0,2025-02-18 09:21:30,,True,chunk,2025-02-18 09:21:30,0.0017885981912144702,0.0026849160206718348
+漳州,8PX塔吊监控2-固,osd_mid,漳州/8PX塔吊-2/8PX塔吊监控2-固_20250221083008/8PX塔吊监控2-固_20250218083000-20250218113000_4.mp4,515.0,2025-02-18 09:30:03,,True,chunk,2025-02-18 09:30:03,0.0017885981912144702,0.0026849160206718348
+漳州,8PX塔吊监控2-固,osd_end,漳州/8PX塔吊-2/8PX塔吊监控2-固_20250221083008/8PX塔吊监控2-固_20250218083000-20250218113000_4.mp4,1028.0,2025-02-18 09:38:36,,True,chunk,2025-02-18 09:38:18,0.0017885981912144702,0.0026849160206718348

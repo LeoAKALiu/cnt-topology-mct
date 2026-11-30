@@ -1,0 +1,106 @@
+{
+  "site": "xian",
+  "applied_at": "2026-11-28 06:28:11",
+  "n_records": 8,
+  "n_cropped": 7,
+  "n_split": 0,
+  "n_dropped": 1,
+  "records": [
+    {
+      "window_id": "xian_20231218",
+      "cam": "G64279480",
+      "orig_tracklet_id": "xian_20231218__G64279480__t00184",
+      "new_tracklet_ids": "xian_20231218__G64279480__t00184",
+      "action": "cropped",
+      "n_deleted_crops": 1,
+      "n_splits": 0,
+      "raw_n_boxes": 47,
+      "clean_n_boxes": 45,
+      "note": ""
+    },
+    {
+      "window_id": "xian_20231218",
+      "cam": "J72304585",
+      "orig_tracklet_id": "xian_20231218__J72304585__t00166",
+      "new_tracklet_ids": "",
+      "action": "dropped",
+      "n_deleted_crops": 0,
+      "n_splits": 0,
+      "raw_n_boxes": 217,
+      "clean_n_boxes": 0,
+      "note": ""
+    },
+    {
+      "window_id": "xian_20231218",
+      "cam": "J72304606",
+      "orig_tracklet_id": "xian_20231218__J72304606__t00004",
+      "new_tracklet_ids": "xian_20231218__J72304606__t00004",
+      "action": "cropped",
+      "n_deleted_crops": 4,
+      "n_splits": 0,
+      "raw_n_boxes": 38,
+      "clean_n_boxes": 26,
+      "note": ""
+    },
+    {
+      "window_id": "xian_20231218",
+      "cam": "J72304606",
+      "orig_tracklet_id": "xian_20231218__J72304606__t00008",
+      "new_tracklet_ids": "xian_20231218__J72304606__t00008",
+      "action": "cropped",
+      "n_deleted_crops": 1,
+      "n_splits": 0,
+      "raw_n_boxes": 25,
+      "clean_n_boxes": 24,
+      "note": ""
+    },
+    {
+      "window_id": "xian_20231218",
+      "cam": "J72304719",
+      "orig_tracklet_id": "xian_20231218__J72304719__t00017",
+      "new_tracklet_ids": "xian_20231218__J72304719__t00017",
+      "action": "cropped",
+      "n_deleted_crops": 3,
+      "n_splits": 0,
+      "raw_n_boxes": 31,
+      "clean_n_boxes": 24,
+      "note": ""
+    },
+    {
+      "window_id": "xian_20231218",
+      "cam": "J72304719",
+      "orig_tracklet_id": "xian_20231218__J72304719__t00035",
+      "new_tracklet_ids": "xian_20231218__J72304719__t00035",
+      "action": "cropped",
+      "n_deleted_crops": 2,
+      "n_splits": 0,
+      "raw_n_boxes": 25,
+      "clean_n_boxes": 22,
+      "note": ""
+    },
+    {
+      "window_id": "xian_20231218",
+      "cam": "J72304719",
+      "orig_tracklet_id": "xian_20231218__J72304719__t00044",
+      "new_tracklet_ids": "xian_20231218__J72304719__t00044",
+      "action": "cropped",
+      "n_deleted_crops": 1,
+      "n_splits": 0,
+      "raw_n_boxes": 28,
+      "clean_n_boxes": 27,
+      "note": ""
+    },
+    {
+      "window_id": "xian_20231218",
+      "cam": "J72304719",
+      "orig_tracklet_id": "xian_20231218__J72304719__t00062",
+      "new_tracklet_ids": "xian_20231218__J72304719__t00062",
+      "action": "cropped",
+      "n_deleted_crops": 1,
+      "n_splits": 0,
+      "raw_n_boxes": 39,
+      "clean_n_boxes": 37,
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,708 @@
+{
+  "site": "suhexi",
+  "graph_semantics": "empirical_worker_transition_graph_from_human_visual_matching",
+  "excluded_cameras": [],
+  "review_counts": {
+    "total": 150,
+    "same": 32,
+    "diff": 112,
+    "unsure": 6,
+    "unreviewed": 0,
+    "skipped_dropped_tracklet": 0
+  },
+  "tracklet_cleaning_summary": {
+    "n_edited_tracklets": 30,
+    "n_deleted_crops": 57,
+    "n_split_tracklets": 0,
+    "n_dropped_tracklets": 6
+  },
+  "n_adjacent_undirected_edges": 11,
+  "n_directed_edges": 16,
+  "undirected_edges": [
+    {
+      "cam_u": "K98467919",
+      "cam_v": "K98467934",
+      "n_same": 1,
+      "n_diff": 4,
+      "n_unsure": 0,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 57.6,
+      "dt_median_s": 57.6,
+      "dt_max_s": 57.6,
+      "windows": [
+        "suhexi_20231216"
+      ],
+      "pair_ids_same": [
+        "suhexi__suhexi_20231216__0027"
+      ]
+    },
+    {
+      "cam_u": "K98467919",
+      "cam_v": "L32858653",
+      "n_same": 2,
+      "n_diff": 4,
+      "n_unsure": 0,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 38.0,
+      "dt_median_s": 40.0,
+      "dt_max_s": 42.0,
+      "windows": [
+        "suhexi_20231216"
+      ],
+      "pair_ids_same": [
+        "suhexi__suhexi_20231216__0120",
+        "suhexi__suhexi_20231216__0147"
+      ]
+    },
+    {
+      "cam_u": "K98467919",
+      "cam_v": "L32858681",
+      "n_same": 1,
+      "n_diff": 3,
+      "n_unsure": 1,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 174.0,
+      "dt_median_s": 174.0,
+      "dt_max_s": 174.0,
+      "windows": [
+        "suhexi_20231216"
+      ],
+      "pair_ids_same": [
+        "suhexi__suhexi_20231216__0046"
+      ]
+    },
+    {
+      "cam_u": "K98467919",
+      "cam_v": "L32859191",
+      "n_same": 6,
+      "n_diff": 0,
+      "n_unsure": 0,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 0.2,
+      "dt_median_s": 0.7,
+      "dt_max_s": 1.4,
+      "windows": [
+        "suhexi_20231216"
+      ],
+      "pair_ids_same": [
+        "suhexi__suhexi_20231216__0007",
+        "suhexi__suhexi_20231216__0035",
+        "suhexi__suhexi_20231216__0062",
+        "suhexi__suhexi_20231216__0090",
+        "suhexi__suhexi_20231216__0117",
+        "suhexi__suhexi_20231216__0145"
+      ]
+    },
+    {
+      "cam_u": "K98467919",
+      "cam_v": "L32859255",
+      "n_same": 2,
+      "n_diff": 3,
+      "n_unsure": 0,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 12.6,
+      "dt_median_s": 16.3,
+      "dt_max_s": 20.0,
+      "windows": [
+        "suhexi_20231216"
+      ],
+      "pair_ids_same": [
+        "suhexi__suhexi_20231216__0014",
+        "suhexi__suhexi_20231216__0043"
+      ]
+    },
+    {
+      "cam_u": "K98467934",
+      "cam_v": "L32858686",
+      "n_same": 1,
+      "n_diff": 3,
+      "n_unsure": 1,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 161.2,
+      "dt_median_s": 161.2,
+      "dt_max_s": 161.2,
+      "windows": [
+        "suhexi_20231216"
+      ],
+      "pair_ids_same": [
+        "suhexi__suhexi_20231216__0129"
+      ]
+    },
+    {
+      "cam_u": "L32858653",
+      "cam_v": "L32858686",
+      "n_same": 2,
+      "n_diff": 4,
+      "n_unsure": 0,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 53.6,
+      "dt_median_s": 54.7,
+      "dt_max_s": 55.8,
+      "windows": [
+        "suhexi_20231216"
+      ],
+      "pair_ids_same": [
+        "suhexi__suhexi_20231216__0003",
+        "suhexi__suhexi_20231216__0033"
+      ]
+    },
+    {
+      "cam_u": "L32858653",
+      "cam_v": "L32859191",
+      "n_same": 4,
+      "n_diff": 2,
+      "n_unsure": 0,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 27.0,
+      "dt_median_s": 39.6,
+      "dt_max_s": 44.4,
+      "windows": [
+        "suhexi_20231216"
+      ],
+      "pair_ids_same": [
+        "suhexi__suhexi_20231216__0004",
+        "suhexi__suhexi_20231216__0031",
+        "suhexi__suhexi_20231216__0059",
+        "suhexi__suhexi_20231216__0116"
+      ]
+    },
+    {
+      "cam_u": "L32858653",
+      "cam_v": "L32859255",
+      "n_same": 6,
+      "n_diff": 0,
+      "n_unsure": 0,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 3.2,
+      "dt_median_s": 7.8,
+      "dt_max_s": 30.6,
+      "windows": [
+        "suhexi_20231216"
+      ],
+      "pair_ids_same": [
+        "suhexi__suhexi_20231216__0002",
+        "suhexi__suhexi_20231216__0030",
+        "suhexi__suhexi_20231216__0058",
+        "suhexi__suhexi_20231216__0085",
+        "suhexi__suhexi_20231216__0113",
+        "suhexi__suhexi_20231216__0140"
+      ]
+    },
+    {
+      "cam_u": "L32858686",
+      "cam_v": "L32859255",
+      "n_same": 2,
+      "n_diff": 4,
+      "n_unsure": 0,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 75.0,
+      "dt_median_s": 113.0,
+      "dt_max_s": 151.0,
+      "windows": [
+        "suhexi_20231216"
+      ],
+      "pair_ids_same": [
+        "suhexi__suhexi_20231216__0005",
+        "suhexi__suhexi_20231216__0032"
+      ]
+    },
+    {
+      "cam_u": "L32859191",
+      "cam_v": "L32859255",
+      "n_same": 5,
+      "n_diff": 1,
+      "n_unsure": 0,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 15.0,
+      "dt_median_s": 23.0,
+      "dt_max_s": 31.8,
+      "windows": [
+        "suhexi_20231216"
+      ],
+      "pair_ids_same": [
+        "suhexi__suhexi_20231216__0001",
+        "suhexi__suhexi_20231216__0029",
+        "suhexi__suhexi_20231216__0057",
+        "suhexi__suhexi_20231216__0086",
+        "suhexi__suhexi_20231216__0114"
+      ]
+    }
+  ],
+  "directed_edges": [
+    {
+      "src": "K98467919",
+      "dst": "K98467934",
+      "n_same": 1,
+      "edge_type": "transit",
+      "dt_min_s": 57.6,
+      "dt_median_s": 57.6,
+      "dt_max_s": 57.6,
+      "windows": [
+        "suhexi_20231216"
+      ]
+    },
+    {
+      "src": "K98467919",
+      "dst": "L32858653",
+      "n_same": 2,
+      "edge_type": "transit",
+      "dt_min_s": 38.0,
+      "dt_median_s": 40.0,
+      "dt_max_s": 42.0,
+      "windows": [
+        "suhexi_20231216"
+      ]
+    },
+    {
+      "src": "K98467919",
+      "dst": "L32859255",
+      "n_same": 2,
+      "edge_type": "transit",
+      "dt_min_s": 12.6,
+      "dt_median_s": 16.3,
+      "dt_max_s": 20.0,
+      "windows": [
+        "suhexi_20231216"
+      ]
+    },
+    {
+      "src": "L32858653",
+      "dst": "L32858686",
+      "n_same": 1,
+      "edge_type": "transit",
+      "dt_min_s": 55.8,
+      "dt_median_s": 55.8,
+      "dt_max_s": 55.8,
+      "windows": [
+        "suhexi_20231216"
+      ]
+    },
+    {
+      "src": "L32858653",
+      "dst": "L32859191",
+      "n_same": 1,
+      "edge_type": "transit",
+      "dt_min_s": 36.4,
+      "dt_median_s": 36.4,
+      "dt_max_s": 36.4,
+      "windows": [
+        "suhexi_20231216"
+      ]
+    },
+    {
+      "src": "L32858653",
+      "dst": "L32859255",
+      "n_same": 3,
+      "edge_type": "transit",
+      "dt_min_s": 4.0,
+      "dt_median_s": 11.6,
+      "dt_max_s": 14.2,
+      "windows": [
+        "suhexi_20231216"
+      ]
+    },
+    {
+      "src": "L32858681",
+      "dst": "K98467919",
+      "n_same": 1,
+      "edge_type": "transit",
+      "dt_min_s": 174.0,
+      "dt_median_s": 174.0,
+      "dt_max_s": 174.0,
+      "windows": [
+        "suhexi_20231216"
+      ]
+    },
+    {
+      "src": "L32858686",
+      "dst": "K98467934",
+      "n_same": 1,
+      "edge_type": "transit",
+      "dt_min_s": 161.2,
+      "dt_median_s": 161.2,
+      "dt_max_s": 161.2,
+      "windows": [
+        "suhexi_20231216"
+      ]
+    },
+    {
+      "src": "L32858686",
+      "dst": "L32858653",
+      "n_same": 1,
+      "edge_type": "transit",
+      "dt_min_s": 53.6,
+      "dt_median_s": 53.6,
+      "dt_max_s": 53.6,
+      "windows": [
+        "suhexi_20231216"
+      ]
+    },
+    {
+      "src": "L32858686",
+      "dst": "L32859255",
+      "n_same": 1,
+      "edge_type": "transit",
+      "dt_min_s": 75.0,
+      "dt_median_s": 75.0,
+      "dt_max_s": 75.0,
+      "windows": [
+        "suhexi_20231216"
+      ]
+    },
+    {
+      "src": "L32859191",
+      "dst": "K98467919",
+      "n_same": 6,
+      "edge_type": "transit",
+      "dt_min_s": 0.2,
+      "dt_median_s": 0.7,
+      "dt_max_s": 1.4,
+      "windows": [
+        "suhexi_20231216"
+      ]
+    },
+    {
+      "src": "L32859191",
+      "dst": "L32858653",
+      "n_same": 3,
+      "edge_type": "transit",
+      "dt_min_s": 27.0,
+      "dt_median_s": 42.8,
+      "dt_max_s": 44.4,
+      "windows": [
+        "suhexi_20231216"
+      ]
+    },
+    {
+      "src": "L32859191",
+      "dst": "L32859255",
+      "n_same": 4,
+      "edge_type": "transit",
+      "dt_min_s": 15.0,
+      "dt_median_s": 26.8,
+      "dt_max_s": 31.8,
+      "windows": [
+        "suhexi_20231216"
+      ]
+    },
+    {
+      "src": "L32859255",
+      "dst": "L32858653",
+      "n_same": 3,
+      "edge_type": "transit",
+      "dt_min_s": 3.2,
+      "dt_median_s": 3.6,
+      "dt_max_s": 30.6,
+      "windows": [
+        "suhexi_20231216"
+      ]
+    },
+    {
+      "src": "L32859255",
+      "dst": "L32858686",
+      "n_same": 1,
+      "edge_type": "transit",
+      "dt_min_s": 151.0,
+      "dt_median_s": 151.0,
+      "dt_max_s": 151.0,
+      "windows": [
+        "suhexi_20231216"
+      ]
+    },
+    {
+      "src": "L32859255",
+      "dst": "L32859191",
+      "n_same": 1,
+      "edge_type": "transit",
+      "dt_min_s": 23.0,
+      "dt_median_s": 23.0,
+      "dt_max_s": 23.0,
+      "windows": [
+        "suhexi_20231216"
+      ]
+    }
+  ],
+  "all_reviewed_camera_pairs": [
+    {
+      "cam_u": "K98467919",
+      "cam_v": "K98467934",
+      "n_same": 1,
+      "n_diff": 4,
+      "n_unsure": 0,
+      "adjacent_empirical": true,
+      "dt_median_s": 57.6,
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "K98467919",
+      "cam_v": "L32858653",
+      "n_same": 2,
+      "n_diff": 4,
+      "n_unsure": 0,
+      "adjacent_empirical": true,
+      "dt_median_s": 40.0,
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "K98467919",
+      "cam_v": "L32858679",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "K98467919",
+      "cam_v": "L32858681",
+      "n_same": 1,
+      "n_diff": 3,
+      "n_unsure": 1,
+      "adjacent_empirical": true,
+      "dt_median_s": 174.0,
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "K98467919",
+      "cam_v": "L32858686",
+      "n_same": 0,
+      "n_diff": 6,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "K98467919",
+      "cam_v": "L32859191",
+      "n_same": 6,
+      "n_diff": 0,
+      "n_unsure": 0,
+      "adjacent_empirical": true,
+      "dt_median_s": 0.7,
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "K98467919",
+      "cam_v": "L32859255",
+      "n_same": 2,
+      "n_diff": 3,
+      "n_unsure": 0,
+      "adjacent_empirical": true,
+      "dt_median_s": 16.3,
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "K98467934",
+      "cam_v": "L32858653",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "K98467934",
+      "cam_v": "L32858679",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "K98467934",
+      "cam_v": "L32858681",
+      "n_same": 0,
+      "n_diff": 4,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "K98467934",
+      "cam_v": "L32858686",
+      "n_same": 1,
+      "n_diff": 3,
+      "n_unsure": 1,
+      "adjacent_empirical": true,
+      "dt_median_s": 161.2,
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "K98467934",
+      "cam_v": "L32859191",
+      "n_same": 0,
+      "n_diff": 6,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "K98467934",
+      "cam_v": "L32859255",
+      "n_same": 0,
+      "n_diff": 4,
+      "n_unsure": 1,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "L32858653",
+      "cam_v": "L32858679",
+      "n_same": 0,
+      "n_diff": 6,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "L32858653",
+      "cam_v": "L32858681",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "L32858653",
+      "cam_v": "L32858686",
+      "n_same": 2,
+      "n_diff": 4,
+      "n_unsure": 0,
+      "adjacent_empirical": true,
+      "dt_median_s": 54.7,
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "L32858653",
+      "cam_v": "L32859191",
+      "n_same": 4,
+      "n_diff": 2,
+      "n_unsure": 0,
+      "adjacent_empirical": true,
+      "dt_median_s": 39.6,
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "L32858653",
+      "cam_v": "L32859255",
+      "n_same": 6,
+      "n_diff": 0,
+      "n_unsure": 0,
+      "adjacent_empirical": true,
+      "dt_median_s": 7.8,
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "L32858679",
+      "cam_v": "L32858681",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "L32858679",
+      "cam_v": "L32858686",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "L32858679",
+      "cam_v": "L32859191",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "L32858679",
+      "cam_v": "L32859255",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "L32858681",
+      "cam_v": "L32858686",
+      "n_same": 0,
+      "n_diff": 4,
+      "n_unsure": 1,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "L32858681",
+      "cam_v": "L32859191",
+      "n_same": 0,
+      "n_diff": 4,
+      "n_unsure": 1,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "L32858681",
+      "cam_v": "L32859255",
+      "n_same": 0,
+      "n_diff": 4,
+      "n_unsure": 1,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "L32858686",
+      "cam_v": "L32859191",
+      "n_same": 0,
+      "n_diff": 6,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "L32858686",
+      "cam_v": "L32859255",
+      "n_same": 2,
+      "n_diff": 4,
+      "n_unsure": 0,
+      "adjacent_empirical": true,
+      "dt_median_s": 113.0,
+      "windows": "suhexi_20231216"
+    },
+    {
+      "cam_u": "L32859191",
+      "cam_v": "L32859255",
+      "n_same": 5,
+      "n_diff": 1,
+      "n_unsure": 0,
+      "adjacent_empirical": true,
+      "dt_median_s": 23.0,
+      "windows": "suhexi_20231216"
+    }
+  ],
+  "clock_offset_observations": []
+}

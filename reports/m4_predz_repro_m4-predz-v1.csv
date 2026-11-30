@@ -1,0 +1,5 @@
+cell,scene,camera_set,reference,rows,max_abs_diff
+zg_dg,s10,cams11,m4_predx_grid_m4-predx-v1.csv,1242,0.0
+zp_dp,s10,cams11,m4_pred_grid_m4-pred-v1.csv,1242,0.0
+zg_dg,s16,cams16,m4_predx_grid_m4-predx-v1.csv,1242,0.0
+zp_dp,s16,cams16,m4_pred_grid_m4-pred-v1.csv,1242,0.0

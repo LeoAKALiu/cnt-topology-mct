@@ -1,0 +1,26 @@
+﻿window_id,site,camera,cam_label_cn,n_files,n_decoded_frames,n_osd_valid_reads,n_segments_total,n_segments_osd,n_grid_slots,n_grid_ok,grid_coverage_pct,grid_osd_pct,n_replay_slots_dedup,grid_err_med_ms,grid_err_max_ms,offset_min_s,offset_max_s,grid_csv
+suhexi_20231216,suhexi,K98467919,c02 | 东面围墙1号球机 | 1号门附近和主通道,1,44828,533,1,1,8950,8950,100.0,100.0,0,13.3,22.0,58026.772,58026.772,D:\cnt-exp\data\site_dataset_v1\suhexi_20231216\clock\grid_5fps_K98467919.csv
+suhexi_20231216,suhexi,K98467934,项目部附近角落球机 | 14号楼,1,17962,580,1,1,8950,8934,99.82,100.0,0,59.5,61.3,58020.507,58020.507,D:\cnt-exp\data\site_dataset_v1\suhexi_20231216\clock\grid_5fps_K98467934.csv
+suhexi_20231216,suhexi,L32858653,c06 | 东面2号门车牌识别 | 2号门工地内部车辆进出口,1,17952,580,1,1,8950,8941,99.9,100.0,0,39.7,60.5,58023.045,58023.045,D:\cnt-exp\data\site_dataset_v1\suhexi_20231216\clock\grid_5fps_L32858653.csv
+suhexi_20231216,suhexi,L32858679,西面围墙4号球机 | 1标段材料加工区域,1,17971,348,1,1,8950,8940,99.89,100.0,0,39.3,61.0,58020.84,58020.84,D:\cnt-exp\data\site_dataset_v1\suhexi_20231216\clock\grid_5fps_L32858679.csv
+suhexi_20231216,suhexi,L32858681,西面围墙3号球机 | 9号楼前面,1,35922,296,1,1,8950,8950,100.0,100.0,0,9.7,39.9,58023.858,58023.858,D:\cnt-exp\data\site_dataset_v1\suhexi_20231216\clock\grid_5fps_L32858681.csv
+suhexi_20231216,suhexi,L32858686,c07 | 东面围墙3号球机 | 6号楼附近,1,17961,339,1,1,8950,8929,99.77,100.0,0,58.7,60.5,58019.784,58019.784,D:\cnt-exp\data\site_dataset_v1\suhexi_20231216\clock\grid_5fps_L32858686.csv
+suhexi_20231216,suhexi,L32859191,c08 | 东面1号门车牌识别 | 1号门工地内部车辆进出口,1,21562,568,1,1,8950,8942,99.91,100.0,0,21.0,59.0,58022.241,58022.241,D:\cnt-exp\data\site_dataset_v1\suhexi_20231216\clock\grid_5fps_L32859191.csv
+suhexi_20231216,suhexi,L32859255,c09 | 东面围墙2号球机 | 2号门工地内部主通道,1,17962,367,1,1,8950,8941,99.9,100.0,0,50.9,104.0,58021.912,58021.912,D:\cnt-exp\data\site_dataset_v1\suhexi_20231216\clock\grid_5fps_L32859255.csv
+xian_20231218,xian,AF5939160,西安-地面点位AF5939160,1,42863,550,1,1,8950,8597,96.06,100.0,0,10.0,141.7,28880.258,28880.258,D:\cnt-exp\data\site_dataset_v1\xian_20231218\clock\grid_5fps_AF5939160.csv
+xian_20231218,xian,AF5939247,西安-地面点位AF5939247,1,42963,503,1,1,8950,8617,96.28,100.0,0,10.0,123.5,28875.964,28875.964,D:\cnt-exp\data\site_dataset_v1\xian_20231218\clock\grid_5fps_AF5939247.csv
+xian_20231218,xian,G64279480,西安-地面点位G64279480,1,16348,165,1,1,8950,3268,36.51,100.0,0,6.7,20.0,28809.472,28809.472,D:\cnt-exp\data\site_dataset_v1\xian_20231218\clock\grid_5fps_G64279480.csv
+xian_20231218,xian,J72304585,site-XA workface-W1,1,44825,543,1,1,8950,8949,99.99,100.0,0,13.8,120.0,28806.54,28806.54,D:\cnt-exp\data\site_dataset_v1\xian_20231218\clock\grid_5fps_J72304585.csv
+xian_20231218,xian,J72304606,西安-门卫车辆出入口,1,44875,576,1,1,8950,8950,100.0,100.0,0,14.2,20.2,28804.9,28804.9,D:\cnt-exp\data\site_dataset_v1\xian_20231218\clock\grid_5fps_J72304606.csv
+xian_20231218,xian,J72304719,西安-地面点位J72304719,1,44875,569,1,1,8950,8938,99.87,100.0,0,12.4,100.0,28802.412,28802.412,D:\cnt-exp\data\site_dataset_v1\xian_20231218\clock\grid_5fps_J72304719.csv
+xian_20231218,xian,J72304762,西安-地面点位J72304762,1,44799,529,1,1,8950,8942,99.91,100.0,0,6.8,120.0,28804.06,28804.06,D:\cnt-exp\data\site_dataset_v1\xian_20231218\clock\grid_5fps_J72304762.csv
+jinan_20231031,jinan_ch,ch02,site-JN-cam02-yard,3,81372,3422,40,40,18000,9001,50.01,100.0,6840,16.0,142.4,28514.41,30924.026,D:\cnt-exp\data\site_dataset_v1\jinan_20231031\clock\grid_5fps_ch02.csv
+jinan_20231031,jinan_ch,ch04,3#门禁,5,83441,3481,41,41,18000,11659,64.77,100.0,4819,20.0,140.0,28797.9,32137.46,D:\cnt-exp\data\site_dataset_v1\jinan_20231031\clock\grid_5fps_ch04.csv
+jinan_20231031,jinan_ch,ch11,生活区大门,2,82562,3458,50,50,18000,11420,63.44,100.0,4712,18.6,144.9,28614.829,31219.446,D:\cnt-exp\data\site_dataset_v1\jinan_20231031\clock\grid_5fps_ch11.csv
+jinan_20231031,jinan_ch,ch12,现场东1,5,78235,2985,54,51,18000,8486,47.14,100.0,6339,10.5,148.9,28423.999,32187.75,D:\cnt-exp\data\site_dataset_v1\jinan_20231031\clock\grid_5fps_ch12.csv
+jinan_20231031,jinan_ch,ch13,停车场,3,82552,3107,62,62,18000,9101,50.56,100.0,7201,9.8,148.2,26134.601,31777.401,D:\cnt-exp\data\site_dataset_v1\jinan_20231031\clock\grid_5fps_ch13.csv
+jinan_20231031,jinan_ch,ch14,现场东2,2,79374,3202,56,53,18000,8134,45.19,100.0,7007,9.8,144.5,28395.024,31591.876,D:\cnt-exp\data\site_dataset_v1\jinan_20231031\clock\grid_5fps_ch14.csv
+jinan_20231031,jinan_ch,ch16,钢筋料场,3,82836,3346,19,19,18000,16559,91.99,100.0,31,15.1,146.0,28800.2,30817.02,D:\cnt-exp\data\site_dataset_v1\jinan_20231031\clock\grid_5fps_ch16.csv
+jinan_20231031,jinan_ch,ch18,西南门内,2,84456,1079,18,17,18000,16873,93.74,99.98,39,11.9,143.7,28799.932,30229.532,D:\cnt-exp\data\site_dataset_v1\jinan_20231031\clock\grid_5fps_ch18.csv
+jinan_20231031,jinan_ch,ch22,料场1,4,84084,1041,104,38,18000,15942,88.57,100.0,304,10.5,149.6,28799.511,31935.691,D:\cnt-exp\data\site_dataset_v1\jinan_20231031\clock\grid_5fps_ch22.csv
+jinan_20231031,jinan_ch,ch32,项目部大门,2,82681,2955,82,78,18000,9292,51.62,100.0,6218,12.3,145.7,28423.286,30212.596,D:\cnt-exp\data\site_dataset_v1\jinan_20231031\clock\grid_5fps_ch32.csv

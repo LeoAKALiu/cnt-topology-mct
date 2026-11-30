@@ -1,0 +1,267 @@
+{
+  "site": "xian",
+  "graph_semantics": "empirical_worker_transition_graph_from_human_visual_matching",
+  "excluded_cameras": [],
+  "review_counts": {
+    "total": 48,
+    "same": 1,
+    "diff": 42,
+    "unsure": 5,
+    "unreviewed": 0,
+    "skipped_dropped_tracklet": 0
+  },
+  "tracklet_cleaning_summary": {
+    "n_edited_tracklets": 8,
+    "n_deleted_crops": 13,
+    "n_split_tracklets": 0,
+    "n_dropped_tracklets": 1
+  },
+  "n_adjacent_undirected_edges": 1,
+  "n_directed_edges": 1,
+  "undirected_edges": [
+    {
+      "cam_u": "AF5939247",
+      "cam_v": "J72304719",
+      "n_same": 1,
+      "n_diff": 1,
+      "n_unsure": 0,
+      "edge_type": "overlap_or_adjacent",
+      "dt_min_s": -0.6,
+      "dt_median_s": -0.6,
+      "dt_max_s": -0.6,
+      "windows": [
+        "xian_20231218"
+      ],
+      "pair_ids_same": [
+        "xian__xian_20231218__0029"
+      ]
+    }
+  ],
+  "directed_edges": [
+    {
+      "src": "J72304719",
+      "dst": "AF5939247",
+      "n_same": 1,
+      "edge_type": "overlap",
+      "dt_min_s": -0.6,
+      "dt_median_s": -0.6,
+      "dt_max_s": -0.6,
+      "windows": [
+        "xian_20231218"
+      ]
+    }
+  ],
+  "all_reviewed_camera_pairs": [
+    {
+      "cam_u": "AF5939160",
+      "cam_v": "AF5939247",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 1,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "AF5939160",
+      "cam_v": "G64279480",
+      "n_same": 0,
+      "n_diff": 3,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "AF5939160",
+      "cam_v": "J72304585",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "AF5939160",
+      "cam_v": "J72304606",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "AF5939160",
+      "cam_v": "J72304719",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "AF5939160",
+      "cam_v": "J72304762",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "AF5939247",
+      "cam_v": "G64279480",
+      "n_same": 0,
+      "n_diff": 6,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "AF5939247",
+      "cam_v": "J72304585",
+      "n_same": 0,
+      "n_diff": 1,
+      "n_unsure": 1,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "AF5939247",
+      "cam_v": "J72304606",
+      "n_same": 0,
+      "n_diff": 1,
+      "n_unsure": 1,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "AF5939247",
+      "cam_v": "J72304719",
+      "n_same": 1,
+      "n_diff": 1,
+      "n_unsure": 0,
+      "adjacent_empirical": true,
+      "dt_median_s": -0.6,
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "AF5939247",
+      "cam_v": "J72304762",
+      "n_same": 0,
+      "n_diff": 1,
+      "n_unsure": 1,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "G64279480",
+      "cam_v": "J72304585",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "G64279480",
+      "cam_v": "J72304606",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "G64279480",
+      "cam_v": "J72304719",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "G64279480",
+      "cam_v": "J72304762",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "J72304585",
+      "cam_v": "J72304606",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "J72304585",
+      "cam_v": "J72304719",
+      "n_same": 0,
+      "n_diff": 1,
+      "n_unsure": 1,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "J72304585",
+      "cam_v": "J72304762",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "J72304606",
+      "cam_v": "J72304719",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "J72304606",
+      "cam_v": "J72304762",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    },
+    {
+      "cam_u": "J72304719",
+      "cam_v": "J72304762",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "xian_20231218"
+    }
+  ],
+  "clock_offset_observations": []
+}

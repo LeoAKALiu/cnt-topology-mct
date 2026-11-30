@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "D:\cnt-exp\reports\m4_linsens.py", line 290, in <module>
+    selftest() if a == ['--selftest'] else probe() if a == ['--probe'] else main()
+                                                                            ^^^^^^
+  File "D:\cnt-exp\reports\m4_linsens.py", line 269, in main
+    print(f'{cs} {sn} 2_lin_{an} {rule}: frozen {b["class"]} ({b.diff_tune:+.4f}, {b.wzl}); same class in {len(g) - 1 - len(ch)} of {len(g) - 1} variants; '
+  File "D:\cnt-exp\src\cnt\runlog.py", line 36, in write
+    st.write(s)
+  File "C:\Users\leobo\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 32-34: character maps to <undefined>

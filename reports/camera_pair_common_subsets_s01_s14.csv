@@ -1,0 +1,17 @@
+size,cameras,s01_transition_edges,s01_connected,s01_transitions,s14_transition_edges,s14_connected,s14_transitions,rank
+11,c01 c03 c04 c06 c07 c09 c10 c11 c13 c14 c15,18,True,449,18,True,400,1
+11,c01 c03 c04 c06 c08 c09 c10 c11 c13 c14 c15,17,True,479,17,True,433,2
+11,c02 c03 c05 c06 c07 c09 c10 c11 c13 c14 c15,17,True,465,18,True,416,3
+11,c01 c02 c03 c06 c07 c09 c10 c11 c13 c14 c15,17,True,459,18,True,409,4
+11,c03 c04 c05 c06 c07 c09 c10 c11 c13 c14 c15,17,True,456,18,True,406,5
+11,c01 c03 c04 c06 c07 c09 c10 c11 c12 c14 c15,16,True,512,17,True,461,6
+11,c02 c03 c05 c06 c08 c09 c10 c11 c13 c14 c15,16,True,494,17,True,449,7
+11,c01 c02 c03 c06 c08 c09 c10 c11 c13 c14 c15,16,True,489,17,True,442,8
+11,c03 c04 c05 c06 c08 c09 c10 c11 c13 c14 c15,16,True,485,17,True,439,9
+11,c01 c03 c04 c06 c08 c09 c10 c11 c12 c14 c15,15,True,542,16,True,494,10
+11,c02 c03 c05 c06 c07 c09 c10 c11 c12 c14 c15,15,True,528,17,True,477,11
+11,c01 c02 c03 c06 c07 c09 c10 c11 c12 c14 c15,15,True,522,17,True,470,12
+11,c03 c04 c05 c06 c07 c09 c10 c11 c12 c14 c15,15,True,519,17,True,467,13
+11,c02 c03 c05 c06 c08 c09 c10 c11 c12 c14 c15,14,True,557,16,True,510,14
+11,c01 c02 c03 c06 c08 c09 c10 c11 c12 c14 c15,14,True,552,16,True,503,15
+11,c03 c04 c05 c06 c08 c09 c10 c11 c12 c14 c15,14,True,548,16,True,500,16

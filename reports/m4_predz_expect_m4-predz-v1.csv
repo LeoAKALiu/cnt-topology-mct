@@ -1,0 +1,7 @@
+row,rule,z_less,z_greater,z_classes,d_less,d_greater,d_classes,contrary_part
+em_bonus,F,1,1,小于 / 分不出 / 分不出 / 大于,1,0,分不出 / 分不出 / 小于 / 分不出,True
+em_bonus,R1,3,0,小于 / 分不出 / 小于 / 小于,0,0,分不出 / 分不出 / 分不出 / 分不出,False
+em_bonus,R2,1,0,小于 / 分不出 / 分不出 / 分不出,0,0,分不出 / 分不出 / 分不出 / 分不出,True
+oracle_bonus,F,2,0,小于 / 分不出 / 分不出 / 小于,4,0,小于 / 小于 / 小于 / 小于,True
+oracle_bonus,R1,2,0,小于 / 分不出 / 分不出 / 小于,1,0,分不出 / 小于 / 分不出 / 分不出,True
+oracle_bonus,R2,1,0,分不出 / 分不出 / 分不出 / 小于,3,0,小于 / 小于 / 小于 / 分不出,True

@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "D:\cnt-exp\reports\m4_pred.py", line 309, in <module>
+    selftest() if a == ['--selftest'] else probe(a[1]) if a[:1] == ['--probe'] else main()
+                                                                                    ^^^^^^
+  File "D:\cnt-exp\reports\m4_pred.py", line 274, in main
+    with Run(f'm4_pred_{VERSION}', conf, 'manifests/tune_rgb_gt.sha256', experiment_group='M4-posttest', stage='M4',
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\cnt-exp\src\cnt\runlog.py", line 55, in __init__
+    cfg_text = yaml.safe_dump(config, sort_keys=True, allow_unicode=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leobo\AppData\Local\Programs\Python\Python312\Lib\site-packages\yaml\__init__.py", line 269, in safe_dump
+    return dump_all([data], stream, Dumper=SafeDumper, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leobo\AppData\Local\Programs\Python\Python312\Lib\site-packages\yaml\__init__.py", line 241, in dump_all
+    dumper.represent(data)
+  File "C:\Users\leobo\AppData\Local\Programs\Python\Python312\Lib\site-packages\yaml\representer.py", line 27, in represent
+    node = self.represent_data(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leobo\AppData\Local\Programs\Python\Python312\Lib\site-packages\yaml\representer.py", line 48, in represent_data
+    node = self.yaml_representers[data_types[0]](self, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leobo\AppData\Local\Programs\Python\Python312\Lib\site-packages\yaml\representer.py", line 207, in represent_dict
+    return self.represent_mapping('tag:yaml.org,2002:map', data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leobo\AppData\Local\Programs\Python\Python312\Lib\site-packages\yaml\representer.py", line 118, in represent_mapping
+    node_value = self.represent_data(item_value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leobo\AppData\Local\Programs\Python\Python312\Lib\site-packages\yaml\representer.py", line 58, in represent_data
+    node = self.yaml_representers[None](self, data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leobo\AppData\Local\Programs\Python\Python312\Lib\site-packages\yaml\representer.py", line 231, in represent_undefined
+    raise RepresenterError("cannot represent an object", data)
+yaml.representer.RepresenterError: ('cannot represent an object', '2.11.0+cu128')

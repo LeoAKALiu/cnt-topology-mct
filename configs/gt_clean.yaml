@@ -1,0 +1,15 @@
+# GT cleaning + GT tracklet rules (PLAN_next_20261109 M1.3-M1.4). Every rule is counted in reports/gt_clean_summary.csv.
+version: gt-clean-v3
+frame_w: 1920
+frame_h: 1080
+clip_to_frame: true               # boxes clipped to the image; vis_ratio = clipped area / raw area
+drop_vis_zero: true               # box entirely outside the image (no pixels) -> dropped, counted
+low_vis_threshold: 0.5            # vis_ratio < 0.5 is flagged (flag_lowvis), never dropped
+ignore_gids: [0]                  # gid 0: 4-8 cameras, up to 10 boxes/frame in every factory scene -> catch-all label, not one person;
+                                  # rows kept with ignore=True, no (frame,id) dedup, no tracklets, excluded from evaluation GT
+duplicate_frame_id: keep_continuous_rest_ignore  # identical rows -> one; differing rows for one (frame,gid) -> keep the box with max IoU
+                                  # to the gid's last kept box (larger area if none), the others stay as ignore=True rows (v3; s17/c05 gid 54)
+black_frame_bytes: 12443          # rgb jpg of exactly this size is an all-black frame -> flag_black on its boxes
+tracklet_gap: 23                  # split a (cam, gid) track when consecutive frames differ by > 23 (= camera_pairs.py GAP)
+border_margin_px: 5               # touch_border_* : clipped box within 5 px of an image edge
+velocity_frames: 5                # entry_v / exit_v from the first / last 5 boxes (px per frame, foot point)

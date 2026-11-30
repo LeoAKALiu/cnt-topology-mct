@@ -1,0 +1,5 @@
+camera_set,setting,1a,1a_robust,1b,1c,1o,2_cho,2_chow,2_lin_all,2_lin_gt,2,2w,2_higher_than,3a,3b,handoff_higher_than,handoff_lower_than,borderline
+cams11,full,undecided,undistinguished,undistinguished,undistinguished,undistinguished,undecided,undecided,undecided,undecided,undecided,undecided,,higher,lower,lin_all,,
+cams11,plain,undecided,undistinguished,undistinguished,undistinguished,higher,undecided,undecided,undecided,undecided,undecided,undecided,,higher,lower,chow,,em_gatea_plain-a01_plain em_plain-cho_bonus_plain
+cams16,full,holds,higher,undistinguished,undistinguished,undistinguished,holds,undecided,holds,holds,holds,undecided,lin_all lin_gt,higher,undistinguished,cho chow lin_all lin_gt,,em_full-lin_all_bonus_full
+cams16,plain,holds,higher,undistinguished,undistinguished,higher,holds,holds,holds,holds,holds,holds,cho lin_all lin_gt,higher,undistinguished,cho lin_all lin_gt,,

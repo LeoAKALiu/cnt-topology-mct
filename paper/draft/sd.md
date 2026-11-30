@@ -1,0 +1,25 @@
+## Declarations
+
+### CRediT authorship contribution statement
+
+Bo Liu: Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Visualization, Writing – original draft, Writing – review & editing. Yujie Lu: Funding acquisition, Writing – review & editing.
+
+### Declaration of competing interest
+
+The authors declare no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+### Funding
+
+This work was supported by the National Key R&D Program of China (Grant No. 2024YFC3811100), the National Natural Science Foundation of China (Grant No. 52578373), and the Fundamental Research Funds for the Central Universities (Grant Nos. 2024-1-ZD-02 and 22120250350). This work was also sponsored by The Explorers Program of Shanghai (Basic Research Funding) under Grant 25TS1404700.
+
+### Ethics statement
+
+The external three-site construction dataset (`site-SH`, `site-JN`, and `site-XA`; 25 active cameras) records routine industrial operations under site-owner authorization. Automated three-model facial-organ ensemble redaction (`precise_face_ensemble_v4`, combining YOLOv8m-face, YOLO11m-pose, and YuNet with side-profile pose rescue, rear-pose veto, shoulder/torso veto, irreversible pixelation, Gaussian blur, cryptographic dithering, and OSD timestamp scrubbing) was applied across all 7,168 visual audit images/crops prior to human verification and archival packaging under Restricted Academic Access. Blinded human visual verification across 120 stratified crops confirmed `0/120` identifiable face leaks (`0.00%`, Wilson `95%` CI `[0.00%, 3.10%]`) and `0/120` misplaced non-face blurs. Institutional review and site-operator notice details: [WP4_SLOT: ethics_irb_and_consent — awaiting IRB exemption/approval reference and site-operator notice/consent wording]. Permission status for reproducing head-blurred MTMMC `s01` crops (`Fig. 10`): [WP4_SLOT: mtmmc_journal_permission_date — awaiting written journal publication confirmation date from MTMMC dataset authors (Nota Inc.)].
+
+### Declaration of generative AI and AI-assisted technologies in the writing process
+
+During the preparation of this work the authors used large language model assistants (OpenAI, Anthropic, Google Gemini) for literature screening assistance, experimental scripting checks, language editing, and LaTeX formatting under continuous author supervision. All experimental designs, data curations, statistical computations, numerical tables, and manuscript claims were independently verified and edited by the authors, who take full responsibility for the content of the publication.
+
+### Data and code availability
+
+The MTMMC factory benchmark [Woo2024MTMMC] is available from its authors under a non-commercial academic license. Frozen pipeline code, configuration files (commit `4a3f458`), pre-specified rules, and reproduction scripts: [WP4_SLOT: code_repo_and_b8ebe1d_deposit — awaiting public GitHub repository release URL and post-run third-party deposit URL for rules commit b8ebe1d]. For the three-site construction dataset (`site-study-v1`), derived trajectory embeddings, wall-clock alignment grids, cleaned tracklet geometry, Stage-2 empirical transition graphs, and Stage-3 blinded pairwise verification records will be deposited openly alongside `precise_face_ensemble_v4` visual audit assets under Zenodo Restricted Academic Access (non-commercial + non-re-identification covenant; raw un-redacted facial images remain withheld locally): [WP4_SLOT: zenodo_doi — awaiting reserved Zenodo DOI].

@@ -1,0 +1,4 @@
+site,n_edges_em_full,n_self_edges_em_full,self_edge_share,n_cross_cam_links_std,n_cross_cam_links_iso,triggered_self_dilution_guard,selected_add_arm,selected_gate_arm,selected_add_links,selected_add_known_tp,selected_add_known_fp,std_add_known_tp,std_add_known_fp,a01_known_tp,a01_known_fp
+suhexi,43,24,0.5581,7,7,False,em_bonus_full,em_gatea_full,81,55,21,55,21,35,16
+jinan_ch,57,52,0.9123,4,7,True,em_bonus_full_iso,em_gatea_full_iso,59,0,7,0,6,3,16
+xian,21,21,1.0,0,0,True,a01_full,a01_full,1,0,1,0,0,0,1

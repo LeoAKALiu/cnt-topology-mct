@@ -1,0 +1,228 @@
+cho:
+  cams11:
+    T_s: 24.0
+    sigma_unit_s: 60.0
+    theta_sim: 0.45
+  cams16:
+    T_s: 24.0
+    sigma_unit_s: 60.0
+    theta_sim: 0.55
+cho_fixed:
+  R: 95
+  bin_s: 1.0
+  max_iter: 10
+  n_min: 3
+  theta_conf: 0.4
+cho_wide:
+  bin_s: 3.0
+controls:
+  cams11:
+    a00: {}
+    a01_full:
+      min_score: 0.85
+    a01_plain:
+      min_score: 0.8
+    cho_bonus_full:
+      lam: 0.1
+      min_score: 0.85
+    cho_bonus_plain:
+      lam: 0.1
+      min_score: 0.8
+    chow_bonus_full:
+      lam: 0.1
+      min_score: 0.85
+    chow_bonus_plain:
+      lam: 0.02
+      min_score: 0.8
+    em_gate_full:
+      alpha: 0.6
+      min_score: 0.6
+    em_gate_plain:
+      alpha: 0.6
+      min_score: 0.65
+    em_gatea_full:
+      alpha: 0.9
+      min_score: 0.75
+    em_gatea_plain:
+      alpha: 0.95
+      min_score: 0.75
+    lin_all_bonus_full:
+      lam: 0.05
+      min_score: 0.85
+    lin_all_bonus_plain:
+      lam: 0.05
+      min_score: 0.8
+    lin_gt_bonus_full:
+      lam: 0.1
+      min_score: 0.85
+    lin_gt_bonus_plain:
+      lam: 0.05
+      min_score: 0.8
+    oracle_bonus_full:
+      lam: 0.3
+      min_score: 0.9
+    oracle_bonus_plain:
+      lam: 0.3
+      min_score: 0.85
+    oracle_gate_full:
+      alpha: 0.6
+      min_score: 0.45
+    oracle_gate_plain:
+      alpha: 0.6
+      min_score: 0.45
+    oracle_gatea_full:
+      alpha: 0.95
+      min_score: 0.7
+    oracle_gatea_plain:
+      alpha: 0.95
+      min_score: 0.55
+  cams16:
+    a00: {}
+    a01_full:
+      min_score: 0.85
+    a01_plain:
+      min_score: 0.8
+    cho_bonus_full:
+      lam: 0.1
+      min_score: 0.85
+    cho_bonus_plain:
+      lam: 0.05
+      min_score: 0.8
+    chow_bonus_full:
+      lam: 0.1
+      min_score: 0.85
+    chow_bonus_plain:
+      lam: 0.1
+      min_score: 0.85
+    em_gate_full:
+      alpha: 0.6
+      min_score: 0.6
+    em_gate_plain:
+      alpha: 0.6
+      min_score: 0.6
+    em_gatea_full:
+      alpha: 0.9
+      min_score: 0.75
+    em_gatea_plain:
+      alpha: 0.95
+      min_score: 0.75
+    lin_all_bonus_full:
+      lam: 0.05
+      min_score: 0.85
+    lin_all_bonus_plain:
+      lam: 0.01
+      min_score: 0.8
+    lin_gt_bonus_full:
+      lam: 0.1
+      min_score: 0.85
+    lin_gt_bonus_plain:
+      lam: 0.02
+      min_score: 0.8
+    oracle_bonus_full:
+      lam: 0.1
+      min_score: 0.85
+    oracle_bonus_plain:
+      lam: 0.2
+      min_score: 0.85
+    oracle_gate_full:
+      alpha: 0.6
+      min_score: 0.6
+    oracle_gate_plain:
+      alpha: 0.6
+      min_score: 0.55
+    oracle_gatea_full:
+      alpha: 0.8
+      min_score: 0.7
+    oracle_gatea_plain:
+      alpha: 0.95
+      min_score: 0.65
+em:
+  cams11:
+    full:
+      e0_overlap: false
+      lam: 0.2
+      min_trans_signed: 3
+      n_iter: 0
+      s0: 0.8
+      signed_share: 0.0
+    plain:
+      lam: 0.1
+      n_iter: 0
+      s0: 0.75
+  cams16:
+    full:
+      e0_overlap: true
+      lam: 0.1
+      min_trans_signed: 10
+      n_iter: 2
+      s0: 0.8
+      signed_share: 0.25
+    plain:
+      lam: 0.1
+      n_iter: 0
+      s0: 0.75
+em_settings:
+  full:
+    overlap: true
+    reentry: true
+  plain:
+    overlap: false
+    reentry: false
+gt_clean: gt-clean-v3
+history: tune
+lin:
+  cams11:
+    all:
+      disp_min: 0.0
+      dur_min_s: 5.0
+      kde_bw_s: 5.0
+      pre_dist: 0.2
+      var_unit_s: 60.0
+    gt:
+      disp_min: 0.0
+      dur_min_s: 5.0
+      kde_bw_s: 10.0
+      pre_dist: 0.2
+      var_unit_s: 60.0
+  cams16:
+    all:
+      disp_min: 0.1
+      dur_min_s: 0.0
+      kde_bw_s: 20.0
+      pre_dist: 0.1
+      var_unit_s: 60.0
+    gt:
+      disp_min: 0.1
+      dur_min_s: 0.0
+      kde_bw_s: 10.0
+      pre_dist: 0.2
+      var_unit_s: 60.0
+lin_fixed:
+  alpha: 0.7
+  beta: 0.3
+  eps: 0.5
+  gamma: 0.1
+  n_min: 3
+  rho: 0.001
+min_score:
+  cams11:
+    cho: 0.45
+    chow: 0.5
+    em_full: 0.9
+    em_plain: 0.85
+    lin_all: 0.8
+    lin_gt: 0.75
+  cams16:
+    cho: 0.5
+    chow: 0.5
+    em_full: 0.85
+    em_plain: 0.85
+    lin_all: 0.8
+    lin_gt: 0.75
+oracle_ref:
+  k: 2
+  min_trans: 3
+  p_min: 0.05
+scene: s01
+splits: splits-v1
+version: m4-v5

@@ -1,0 +1,696 @@
+{
+  "site": "jinan_ch",
+  "graph_semantics": "empirical_worker_transition_graph_from_human_visual_matching",
+  "excluded_cameras": [],
+  "review_counts": {
+    "total": 240,
+    "same": 10,
+    "diff": 188,
+    "unsure": 42,
+    "unreviewed": 0,
+    "skipped_dropped_tracklet": 0
+  },
+  "tracklet_cleaning_summary": {
+    "n_edited_tracklets": 82,
+    "n_deleted_crops": 41,
+    "n_split_tracklets": 0,
+    "n_dropped_tracklets": 59
+  },
+  "n_adjacent_undirected_edges": 7,
+  "n_directed_edges": 8,
+  "undirected_edges": [
+    {
+      "cam_u": "ch02",
+      "cam_v": "ch04",
+      "n_same": 1,
+      "n_diff": 3,
+      "n_unsure": 1,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 138.0,
+      "dt_median_s": 138.0,
+      "dt_max_s": 138.0,
+      "windows": [
+        "jinan_20231031"
+      ],
+      "pair_ids_same": [
+        "jinan_ch__jinan_20231031__0029"
+      ]
+    },
+    {
+      "cam_u": "ch02",
+      "cam_v": "ch16",
+      "n_same": 1,
+      "n_diff": 1,
+      "n_unsure": 3,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 16.8,
+      "dt_median_s": 16.8,
+      "dt_max_s": 16.8,
+      "windows": [
+        "jinan_20231031"
+      ],
+      "pair_ids_same": [
+        "jinan_ch__jinan_20231031__0103"
+      ]
+    },
+    {
+      "cam_u": "ch04",
+      "cam_v": "ch18",
+      "n_same": 1,
+      "n_diff": 4,
+      "n_unsure": 0,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 159.6,
+      "dt_median_s": 159.6,
+      "dt_max_s": 159.6,
+      "windows": [
+        "jinan_20231031"
+      ],
+      "pair_ids_same": [
+        "jinan_ch__jinan_20231031__0049"
+      ]
+    },
+    {
+      "cam_u": "ch11",
+      "cam_v": "ch12",
+      "n_same": 1,
+      "n_diff": 3,
+      "n_unsure": 1,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 57.2,
+      "dt_median_s": 57.2,
+      "dt_max_s": 57.2,
+      "windows": [
+        "jinan_20231031"
+      ],
+      "pair_ids_same": [
+        "jinan_ch__jinan_20231031__0004"
+      ]
+    },
+    {
+      "cam_u": "ch11",
+      "cam_v": "ch16",
+      "n_same": 4,
+      "n_diff": 1,
+      "n_unsure": 0,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 41.4,
+      "dt_median_s": 52.2,
+      "dt_max_s": 77.0,
+      "windows": [
+        "jinan_20231031"
+      ],
+      "pair_ids_same": [
+        "jinan_ch__jinan_20231031__0011",
+        "jinan_ch__jinan_20231031__0050",
+        "jinan_ch__jinan_20231031__0143",
+        "jinan_ch__jinan_20231031__0187"
+      ]
+    },
+    {
+      "cam_u": "ch13",
+      "cam_v": "ch22",
+      "n_same": 1,
+      "n_diff": 3,
+      "n_unsure": 1,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 108.6,
+      "dt_median_s": 108.6,
+      "dt_max_s": 108.6,
+      "windows": [
+        "jinan_20231031"
+      ],
+      "pair_ids_same": [
+        "jinan_ch__jinan_20231031__0154"
+      ]
+    },
+    {
+      "cam_u": "ch16",
+      "cam_v": "ch32",
+      "n_same": 1,
+      "n_diff": 4,
+      "n_unsure": 1,
+      "edge_type": "non_overlapping_transit",
+      "dt_min_s": 46.0,
+      "dt_median_s": 46.0,
+      "dt_max_s": 46.0,
+      "windows": [
+        "jinan_20231031"
+      ],
+      "pair_ids_same": [
+        "jinan_ch__jinan_20231031__0013"
+      ]
+    }
+  ],
+  "directed_edges": [
+    {
+      "src": "ch02",
+      "dst": "ch04",
+      "n_same": 1,
+      "edge_type": "transit",
+      "dt_min_s": 138.0,
+      "dt_median_s": 138.0,
+      "dt_max_s": 138.0,
+      "windows": [
+        "jinan_20231031"
+      ]
+    },
+    {
+      "src": "ch02",
+      "dst": "ch16",
+      "n_same": 1,
+      "edge_type": "transit",
+      "dt_min_s": 16.8,
+      "dt_median_s": 16.8,
+      "dt_max_s": 16.8,
+      "windows": [
+        "jinan_20231031"
+      ]
+    },
+    {
+      "src": "ch04",
+      "dst": "ch18",
+      "n_same": 1,
+      "edge_type": "transit",
+      "dt_min_s": 159.6,
+      "dt_median_s": 159.6,
+      "dt_max_s": 159.6,
+      "windows": [
+        "jinan_20231031"
+      ]
+    },
+    {
+      "src": "ch11",
+      "dst": "ch12",
+      "n_same": 1,
+      "edge_type": "transit",
+      "dt_min_s": 57.2,
+      "dt_median_s": 57.2,
+      "dt_max_s": 57.2,
+      "windows": [
+        "jinan_20231031"
+      ]
+    },
+    {
+      "src": "ch11",
+      "dst": "ch16",
+      "n_same": 3,
+      "edge_type": "transit",
+      "dt_min_s": 41.4,
+      "dt_median_s": 44.4,
+      "dt_max_s": 60.0,
+      "windows": [
+        "jinan_20231031"
+      ]
+    },
+    {
+      "src": "ch13",
+      "dst": "ch22",
+      "n_same": 1,
+      "edge_type": "transit",
+      "dt_min_s": 108.6,
+      "dt_median_s": 108.6,
+      "dt_max_s": 108.6,
+      "windows": [
+        "jinan_20231031"
+      ]
+    },
+    {
+      "src": "ch16",
+      "dst": "ch11",
+      "n_same": 1,
+      "edge_type": "transit",
+      "dt_min_s": 77.0,
+      "dt_median_s": 77.0,
+      "dt_max_s": 77.0,
+      "windows": [
+        "jinan_20231031"
+      ]
+    },
+    {
+      "src": "ch32",
+      "dst": "ch16",
+      "n_same": 1,
+      "edge_type": "transit",
+      "dt_min_s": 46.0,
+      "dt_median_s": 46.0,
+      "dt_max_s": 46.0,
+      "windows": [
+        "jinan_20231031"
+      ]
+    }
+  ],
+  "all_reviewed_camera_pairs": [
+    {
+      "cam_u": "ch02",
+      "cam_v": "ch04",
+      "n_same": 1,
+      "n_diff": 3,
+      "n_unsure": 1,
+      "adjacent_empirical": true,
+      "dt_median_s": 138.0,
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch02",
+      "cam_v": "ch11",
+      "n_same": 0,
+      "n_diff": 4,
+      "n_unsure": 1,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch02",
+      "cam_v": "ch12",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 6,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch02",
+      "cam_v": "ch13",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch02",
+      "cam_v": "ch14",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch02",
+      "cam_v": "ch16",
+      "n_same": 1,
+      "n_diff": 1,
+      "n_unsure": 3,
+      "adjacent_empirical": true,
+      "dt_median_s": 16.8,
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch02",
+      "cam_v": "ch18",
+      "n_same": 0,
+      "n_diff": 3,
+      "n_unsure": 2,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch02",
+      "cam_v": "ch22",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch02",
+      "cam_v": "ch32",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch04",
+      "cam_v": "ch11",
+      "n_same": 0,
+      "n_diff": 6,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch04",
+      "cam_v": "ch12",
+      "n_same": 0,
+      "n_diff": 4,
+      "n_unsure": 1,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch04",
+      "cam_v": "ch13",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch04",
+      "cam_v": "ch14",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch04",
+      "cam_v": "ch16",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch04",
+      "cam_v": "ch18",
+      "n_same": 1,
+      "n_diff": 4,
+      "n_unsure": 0,
+      "adjacent_empirical": true,
+      "dt_median_s": 159.6,
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch04",
+      "cam_v": "ch22",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch04",
+      "cam_v": "ch32",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch11",
+      "cam_v": "ch12",
+      "n_same": 1,
+      "n_diff": 3,
+      "n_unsure": 1,
+      "adjacent_empirical": true,
+      "dt_median_s": 57.2,
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch11",
+      "cam_v": "ch13",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch11",
+      "cam_v": "ch14",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch11",
+      "cam_v": "ch16",
+      "n_same": 4,
+      "n_diff": 1,
+      "n_unsure": 0,
+      "adjacent_empirical": true,
+      "dt_median_s": 52.2,
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch11",
+      "cam_v": "ch18",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch11",
+      "cam_v": "ch22",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch11",
+      "cam_v": "ch32",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch12",
+      "cam_v": "ch13",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch12",
+      "cam_v": "ch14",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 3,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch12",
+      "cam_v": "ch16",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 6,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch12",
+      "cam_v": "ch18",
+      "n_same": 0,
+      "n_diff": 4,
+      "n_unsure": 3,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch12",
+      "cam_v": "ch22",
+      "n_same": 0,
+      "n_diff": 4,
+      "n_unsure": 2,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch12",
+      "cam_v": "ch32",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch13",
+      "cam_v": "ch14",
+      "n_same": 0,
+      "n_diff": 4,
+      "n_unsure": 1,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch13",
+      "cam_v": "ch16",
+      "n_same": 0,
+      "n_diff": 4,
+      "n_unsure": 1,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch13",
+      "cam_v": "ch18",
+      "n_same": 0,
+      "n_diff": 2,
+      "n_unsure": 3,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch13",
+      "cam_v": "ch22",
+      "n_same": 1,
+      "n_diff": 3,
+      "n_unsure": 1,
+      "adjacent_empirical": true,
+      "dt_median_s": 108.6,
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch13",
+      "cam_v": "ch32",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch14",
+      "cam_v": "ch16",
+      "n_same": 0,
+      "n_diff": 4,
+      "n_unsure": 1,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch14",
+      "cam_v": "ch18",
+      "n_same": 0,
+      "n_diff": 3,
+      "n_unsure": 2,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch14",
+      "cam_v": "ch22",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch14",
+      "cam_v": "ch32",
+      "n_same": 0,
+      "n_diff": 4,
+      "n_unsure": 1,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch16",
+      "cam_v": "ch18",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch16",
+      "cam_v": "ch22",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch16",
+      "cam_v": "ch32",
+      "n_same": 1,
+      "n_diff": 4,
+      "n_unsure": 1,
+      "adjacent_empirical": true,
+      "dt_median_s": 46.0,
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch18",
+      "cam_v": "ch22",
+      "n_same": 0,
+      "n_diff": 5,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch18",
+      "cam_v": "ch32",
+      "n_same": 0,
+      "n_diff": 3,
+      "n_unsure": 2,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    },
+    {
+      "cam_u": "ch22",
+      "cam_v": "ch32",
+      "n_same": 0,
+      "n_diff": 6,
+      "n_unsure": 0,
+      "adjacent_empirical": false,
+      "dt_median_s": "",
+      "windows": "jinan_20231031"
+    }
+  ],
+  "clock_offset_observations": []
+}

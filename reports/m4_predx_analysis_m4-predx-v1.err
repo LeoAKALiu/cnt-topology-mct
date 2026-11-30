@@ -1,0 +1,12 @@
+D:\cnt-exp\reports\m4_pred_analysis.py:73: PerformanceWarning: indexing past lexsort depth may impact performance.
+  lo, hi = b[front, cs, 'a00'][ALL], b[front, cs, 'ceil'][ALL]
+D:\cnt-exp\reports\m4_pred_analysis.py:73: PerformanceWarning: indexing past lexsort depth may impact performance.
+  lo, hi = b[front, cs, 'a00'][ALL], b[front, cs, 'ceil'][ALL]
+D:\cnt-exp\reports\m4_pred_analysis.py:73: PerformanceWarning: indexing past lexsort depth may impact performance.
+  lo, hi = b[front, cs, 'a00'][ALL], b[front, cs, 'ceil'][ALL]
+D:\cnt-exp\reports\m4_pred_analysis.py:73: PerformanceWarning: indexing past lexsort depth may impact performance.
+  lo, hi = b[front, cs, 'a00'][ALL], b[front, cs, 'ceil'][ALL]
+D:\cnt-exp\reports\m4_pred_analysis.py:73: PerformanceWarning: indexing past lexsort depth may impact performance.
+  lo, hi = b[front, cs, 'a00'][ALL], b[front, cs, 'ceil'][ALL]
+D:\cnt-exp\reports\m4_pred_analysis.py:73: PerformanceWarning: indexing past lexsort depth may impact performance.
+  lo, hi = b[front, cs, 'a00'][ALL], b[front, cs, 'ceil'][ALL]

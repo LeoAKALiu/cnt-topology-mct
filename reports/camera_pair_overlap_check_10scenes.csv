@@ -1,0 +1,11 @@
+scene,std6_all_overlap,extra_overlap,c09c13_cofr,c09c13_ids,c02c05_cofr,c02c05_ids
+s01,True,,10,4,0,0
+s10,True,c02-c05,26,4,554,4
+s11,True,,25,2,0,0
+s13,True,c09-c14,0,0,330,1
+s16,True,,66,1,99,1
+s18,True,,0,0,67,2
+s20,True,c09-c13,96,7,58,1
+s14,True,,36,4,0,0
+s17,True,c09-c13,544,13,163,1
+s19,True,c02-c05,30,2,1119,8

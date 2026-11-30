@@ -1,0 +1,26 @@
+# M3: camera-level oracle topology (GT transitions of the history scenes) + association (A01-A07 of reports/T05_A_group_rebuilt.md; A05-A07 are not oracles).
+# Meanings checked against the thesis (reports/T04_parameter_register_rebuilt.csv, R-ids below).
+# v1 = draft3 + min_score chosen on the tune scenes (scripts/m3_tune_min_score.py, leave-one-tune-scene-out,
+# max mean global IDF1, grid 0..0.95 step 0.05; reports/m3_tune_min_score_grid.csv). Frozen: do not change after test runs.
+version: m3-oracle-v7   # draft3: Aff_st = w_p*p + w_t*time score; v1: + min_score; v2: + A01 app_only, A04 nodes; v3: + A05 infer; v4: + A06 weak; v5: + A07 merge; v6: + same-camera re-entry (beyond the thesis), all thresholds retuned; v7: + overlap hand-offs for A01-A06 (beyond the thesis; A07 = A05 then), all thresholds retuned
+history: tune          # P-cross: topology from the tune scenes
+reentry: true          # v6: same-camera re-entry for every group (self-edges / same-camera events); thesis and v5: off
+overlap: true          # v7: overlap hand-offs for A01-A06 (signed oracle edges / overlap events / A01 pairs); thesis, v5, v6: off (A07 only)
+min_trans: 3           # R15: oracle edge needs >= 3 GT transitions (thesis GT threshold value not given; = camera_pairs.MIN_TRANS)
+p_min: 0.05            # R26 tau_p: keep edge if p = n(src->dst)/n(src->any) >= 0.05 (thesis: node level, '>')
+k: 2                   # R27: window mean +- k*std of the edge's dt
+kde_bandwidth: silverman   # R16
+w_p: 0.5               # R30: Aff_st = w_p * p + w_t * time score
+w_t: 0.5
+alpha: 0.6             # R31: Score = alpha*cos(appearance) + (1-alpha)*Aff_st
+min_score:             # R32: drop pairs scoring below this before the Hungarian (not given in the thesis)
+  cams11: {app_only: 0.85, topo_only: 0.85, joint: 0.7, nodes: 0.45, infer: 0.7, weak: 0.7, merge: 0.7}
+  cams16: {app_only: 0.85, topo_only: 0.85, joint: 0.7, nodes: 0.6, infer: 0.45, weak: 0.45, merge: 0.45}
+tau_freq: 5            # R15: A05 edge needs MORE than 5 match events per node pair (min_trans = 6)
+infer:                 # A05, chosen on tune with min_score (scripts/m3_tune_a05.py): R14 tau_sim (thesis 0.7 is for CLEAN), R13 max gap (not given)
+  cams11: {tau_sim: 0.85, max_gap_s: .inf}
+  cams16: {tau_sim: 0.85, max_gap_s: 120}
+weak:                  # A06, R21 theta_rel chosen on tune with min_score (scripts/m3_tune_a06.py); f = cnt.weak (our definition, R20)
+  cams11: {theta_rel: 0.55}
+  cams16: {theta_rel: 0.4}
+reid_model: osnet_ain_x1_0_msmt17   # R08: off-the-shelf, MSMT17-trained, not trained on MTMMC (cnt.reid); replaces CLEAN

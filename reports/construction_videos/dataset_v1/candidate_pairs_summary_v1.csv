@@ -1,0 +1,4 @@
+﻿window_id,site,n_keep_tracks,n_neg_pairs,neg_p98,neg_p99,neg_max,n_candidates
+suhexi_20231216,suhexi,505,615,0.9249,0.9351,0.9559,202
+xian_20231218,xian,461,467,0.9316,0.9504,0.9588,122
+jinan_20231031,jinan_ch,2330,5498,0.9103,0.9333,0.9774,360

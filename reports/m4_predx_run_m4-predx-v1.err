@@ -1,0 +1,392 @@
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))
+D:\cnt-exp\src\cnt\cho.py:73: OptimizeWarning: Covariance of the parameters could not be estimated
+  (mu, sd), _ = curve_fit(mass, None, y, p0=p0, bounds=([-np.inf, 1e-3], [np.inf, np.inf]))

@@ -1,0 +1,115 @@
+# M4: unsupervised topology competitors and ours (PLAN_next_20261109.md M4; reports/M4_parameter_register.csv).
+# Front end as M3: GT tracklets (gt-clean-v3), OSNet-AIN MSMT17 features (cnt.reid), zones = cnt.nodes (GMM + BIC).
+# m4-v1 (fe96f8d): Cho tune choices frozen from reports/m4_tune_cho_grid.csv (run 20261112_m4_tune_cho_m4-v1-draft_theta0.4).
+# m4-v2: adds Lin 2024, tune choices frozen from reports/m4_tune_lin_grid.csv + m4_tune_lin_edge.csv (scripts/m4_tune_lin.py);
+# Cho values unchanged from m4-v1.
+# m4-v3: adds ours (scripts/m4_em.py, pseudo-label EM topology + bonus scoring), tune choices frozen from
+# reports/m4_tune_em_grid.csv + m4_tune_em_edge.csv (scripts/m4_tune_em.py); Cho and Lin values unchanged from m4-v2.
+# m4-v4: ours full only, fit options e0_overlap / signed_share / min_trans_signed (scripts/m4_em.py, cnt.assoc.fit) for
+# the spurious signed edges of report section 9, re-picked from reports/m4_tune_fix_grid.csv + m4_tune_fix_edge.csv
+# (scripts/m4_tune_fix.py; s0 kept); plain, Cho and Lin unchanged from m4-v3.
+# m4-v5-draft (PLAN_next_20261115.md stage 1): every method value above is configs/m4.yaml (m4-v4) verbatim; adds
+# (1) the section 'controls' (rows of scripts/m4_run.py), values from scripts/m4_controls.py (gate alpha grid, lam below
+# 0.05), and (2) the Cho wide-bin sensitivity rows: cho_wide, min_score.<camera set>.chow and controls chow_bonus_*
+# (scripts/m4_controls.py --cho-wide; run 20261115_m4_controls_chow_m4-v4, reports/m4_controls_chow_grid_m4-v4.csv).
+# Check: python -P scripts/m4_run.py --check-picks m4_v5_draft.yaml
+# Any change after a test run -> new version + full rerun; test scenes are refused while the version is a draft.
+version: m4-v5-draft
+history: tune
+cho_fixed:              # Cho 2019 (cnt.cho): paper values (C-ids in the register) and ours where the paper is silent
+  theta_conf: 0.4       # C08, Eq.6-8
+  R: 95                 # C11, Eq.9
+  bin_s: 1.0            # C06, histogram bin (not given)
+  n_min: 3              # C09, correspondences needed to fit a pair (not given)
+  max_iter: 10          # C12, iteration cap (not given; the paper converged within 2 on NLPR MCT)
+cho:                    # tune pick (scripts/m4_tune_cho.py, leave-one-tune-scene-out, max mean global IDF1)
+  cams11: {theta_sim: 0.45, T_s: 24.0, sigma_unit_s: 60.0}   # C04 / C05 / C08 (sigma unit)
+  cams16: {theta_sim: 0.55, T_s: 24.0, sigma_unit_s: 60.0}
+cho_wide: {bin_s: 3.0}  # sensitivity rows chow / chow_bonus_* (user decision 2026-11-15, report 11.9): Cho once more with
+                        # a 3 s bin (the paper gives none; on tune 1.0 s is not the best value for Cho's own row, 3 s was
+                        # the least favourable to ours of the values tried), every other Cho value as above
+lin_fixed:              # Lin 2024 (cnt.lin): paper values (Sec.4.3) and ours where the paper is silent (L-ids in the register)
+  alpha: 0.7            # Eq.4 weights
+  beta: 0.3
+  gamma: 0.1
+  eps: 0.5              # Eq.7 KDE weight (printed -0.5; sign as the text describes)
+  rho: 0.001            # KDE filter, density per second (unit not given)
+  n_min: 3              # positive transition times needed to score a zone pair (ours)
+lin:                    # tune pick per adjacency (L01: all = every camera pair, gt = history oracle camera edges)
+  cams11:
+    all: {dur_min_s: 5.0, disp_min: 0.0, pre_dist: 0.2, kde_bw_s: 5.0, var_unit_s: 60.0}
+    gt: {dur_min_s: 5.0, disp_min: 0.0, pre_dist: 0.2, kde_bw_s: 10.0, var_unit_s: 60.0}
+  cams16:
+    all: {dur_min_s: 0.0, disp_min: 0.1, pre_dist: 0.1, kde_bw_s: 20.0, var_unit_s: 60.0}   # bandwidth at the edge check's top (flat: +0.001 over 5 s)
+    gt: {dur_min_s: 0.0, disp_min: 0.1, pre_dist: 0.2, kde_bw_s: 10.0, var_unit_s: 60.0}
+em_settings:            # ours (E-ids in the register): hand-off types; oracle procedure (min_trans, p_min, k, KDE, w_p, w_t) = m3-oracle-v7
+  full: {reentry: true, overlap: true}     # as M3 v7
+  plain: {reentry: false, overlap: false}  # as Cho / Lin
+em:                     # tune pick: s0 = E0 appearance threshold and E-step threshold, lam = bonus weight, n_iter = EM iterations;
+                        # full: m4-v4 fit options (absent = m4-v3: e0_overlap true, signed_share 0, min_trans_signed = min_trans)
+  cams11:
+    full: {s0: 0.8, lam: 0.2, n_iter: 0, e0_overlap: false, signed_share: 0.0, min_trans_signed: 3}   # signed options: identical tune IDF1 at this pick
+    plain: {s0: 0.75, lam: 0.1, n_iter: 0}
+  cams16:
+    full: {s0: 0.8, lam: 0.1, n_iter: 2, e0_overlap: true, signed_share: 0.25, min_trans_signed: 10}   # options at the grid top; edge check lower
+    plain: {s0: 0.75, lam: 0.1, n_iter: 0}
+min_score:              # Hungarian back end (C15, L11, E08), same tune picks
+  cams11: {cho: 0.45, lin_all: 0.8, lin_gt: 0.75, em_full: 0.9, em_plain: 0.85, chow: 0.5}   # chow: pick of the chow
+  cams16: {cho: 0.5, lin_all: 0.8, lin_gt: 0.75, em_full: 0.85, em_plain: 0.85, chow: 0.5}   # grid, raw rows
+controls:               # Control rows of scripts/m4_run.py (names: its docstring); full / plain = em_settings. Sources:
+                        #   a01_full   min_score = configs/m3_oracle.yaml (m3-oracle-v7) app_only
+                        #   a01_plain  min_score = configs/ablation/m3_oracle_v5.yaml (m3-oracle-v5) app_only; both equal the
+                        #              pick of their tune grid (reports/m3_tune_min_score_grid[_m3-oracle-v7-draft].csv)
+                        #   *_gate_*   alpha = thesis value (configs/m3_oracle.yaml alpha, never tuned), min_score = pick of
+                        #              reports/m4_ablate_grid_m4-v4.csv (scripts/m4_ablate.pick: max mean tune IDF1, ties ->
+                        #              smaller lam, smaller min_score); oracle_gate_full = M3 v7 A04 (nodes)
+                        #   *_gatea_*  the same gate with alpha and min_score picked jointly over that grid + the gate
+                        #              rows of reports/m4_controls_grid_m4-v4.csv (alpha 0.5-1.0); controls run
+                        #              20261115_m4_controls_m4-v4, checked by --check-picks
+                        #   *_bonus_*  lam, min_score = pick of the same grid (lam grid 0.05-0.5); cho / lin: + lam 0.01, 0.02
+                        #              of the controls grid (moves two cams16 plain picks, tune IDF1 +0.0003 / +0.0008)
+                        #   em + bonus = the em_full / em_plain rows above (em, min_score)
+  cams11:
+    a00: {}
+    a01_full: {min_score: 0.85}
+    a01_plain: {min_score: 0.8}
+    oracle_gate_full: {alpha: 0.6, min_score: 0.45}
+    oracle_gate_plain: {alpha: 0.6, min_score: 0.45}
+    oracle_gatea_full: {alpha: 0.95, min_score: 0.7}
+    oracle_gatea_plain: {alpha: 0.95, min_score: 0.55}
+    oracle_bonus_full: {lam: 0.3, min_score: 0.9}
+    oracle_bonus_plain: {lam: 0.3, min_score: 0.85}
+    em_gate_full: {alpha: 0.6, min_score: 0.6}
+    em_gate_plain: {alpha: 0.6, min_score: 0.65}
+    em_gatea_full: {alpha: 0.9, min_score: 0.75}
+    em_gatea_plain: {alpha: 0.95, min_score: 0.75}
+    cho_bonus_full: {lam: 0.1, min_score: 0.85}
+    cho_bonus_plain: {lam: 0.1, min_score: 0.8}
+    lin_all_bonus_full: {lam: 0.05, min_score: 0.85}
+    lin_all_bonus_plain: {lam: 0.05, min_score: 0.8}
+    lin_gt_bonus_full: {lam: 0.1, min_score: 0.85}
+    lin_gt_bonus_plain: {lam: 0.05, min_score: 0.8}
+    chow_bonus_full: {lam: 0.1, min_score: 0.85}     # chow rows: pick of reports/m4_controls_chow_grid_m4-v4.csv
+    chow_bonus_plain: {lam: 0.02, min_score: 0.8}    # (lam 0.01-0.5 x min_score 0.75-0.95, the grid of the cho bonus rows)
+  cams16:
+    a00: {}
+    a01_full: {min_score: 0.85}
+    a01_plain: {min_score: 0.8}
+    oracle_gate_full: {alpha: 0.6, min_score: 0.6}
+    oracle_gate_plain: {alpha: 0.6, min_score: 0.55}
+    oracle_gatea_full: {alpha: 0.8, min_score: 0.7}
+    oracle_gatea_plain: {alpha: 0.95, min_score: 0.65}
+    oracle_bonus_full: {lam: 0.1, min_score: 0.85}
+    oracle_bonus_plain: {lam: 0.2, min_score: 0.85}
+    em_gate_full: {alpha: 0.6, min_score: 0.6}
+    em_gate_plain: {alpha: 0.6, min_score: 0.6}
+    em_gatea_full: {alpha: 0.9, min_score: 0.75}
+    em_gatea_plain: {alpha: 0.95, min_score: 0.75}
+    cho_bonus_full: {lam: 0.1, min_score: 0.85}
+    cho_bonus_plain: {lam: 0.05, min_score: 0.8}
+    lin_all_bonus_full: {lam: 0.05, min_score: 0.85}
+    lin_all_bonus_plain: {lam: 0.01, min_score: 0.8}
+    lin_gt_bonus_full: {lam: 0.1, min_score: 0.85}
+    lin_gt_bonus_plain: {lam: 0.02, min_score: 0.8}
+    chow_bonus_full: {lam: 0.1, min_score: 0.85}
+    chow_bonus_plain: {lam: 0.1, min_score: 0.85}

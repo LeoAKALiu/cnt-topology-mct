@@ -1,0 +1,16 @@
+size,rank,n_independent_sets_of_size,cameras,transition_edges,transition_graph_connected,n_transitions
+11,1,16,c01 c03 c04 c06 c07 c09 c10 c11 c13 c14 c15,15,False,424
+11,2,16,c03 c04 c05 c06 c07 c09 c10 c11 c13 c14 c15,15,False,422
+11,3,16,c02 c03 c05 c06 c08 c09 c10 c11 c13 c14 c15,14,False,486
+11,4,16,c01 c03 c04 c06 c08 c09 c10 c11 c13 c14 c15,14,False,461
+11,5,16,c01 c02 c03 c06 c07 c09 c10 c11 c13 c14 c15,14,False,456
+10,1,160,c01 c03 c04 c06 c07 c09 c10 c13 c14 c15,15,True,421
+10,2,160,c03 c04 c05 c06 c07 c09 c10 c13 c14 c15,15,True,419
+10,3,160,c02 c03 c05 c06 c08 c09 c10 c13 c14 c15,14,True,483
+10,4,160,c01 c03 c04 c06 c08 c09 c10 c13 c14 c15,14,True,458
+10,5,160,c01 c02 c03 c06 c07 c09 c10 c13 c14 c15,14,True,453
+9,1,696,c01 c03 c04 c06 c07 c09 c10 c13 c14,14,True,417
+9,2,696,c03 c04 c05 c06 c07 c09 c10 c13 c14,14,True,415
+9,3,696,c01 c03 c04 c06 c07 c09 c13 c14 c15,14,True,415
+9,4,696,c03 c04 c05 c06 c07 c09 c13 c14 c15,14,True,413
+9,5,696,c01 c03 c04 c06 c07 c10 c13 c15 c16,14,True,356

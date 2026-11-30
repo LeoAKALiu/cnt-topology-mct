@@ -1,0 +1,24 @@
+# Frozen 2026-11-09 (PLAN_next_20261109 M1.5). Changing this file = new version; rerun every config.
+version: splits-v1
+dataset: MTMMC
+source_fps: 23
+evaluation_fps: [23, 1]        # full frame rate, and every 23rd frame (MTMMC protocol)
+scenes:                          # split/scene paths under data/MTMMC
+  dev:  [train/s01]
+  tune: [train/s10, train/s11, train/s13, train/s16, train/s18, train/s20]
+  test: [val/s14, val/s17, val/s19]  # all 3 factory scenes of the official val split
+# s17/s19 camera layout not yet checked visually: if camera_pairs.py shows a different pair matrix
+# than s01/s14 they are dropped from P-cross and kept for P-same only.
+protocols:
+  P-cross:
+    history: tune                # unlabeled topology learning may read boxes + appearance, never gid
+    eval: test
+  P-same:
+    history_frames: [0, 3680]    # first 50 % of each scene
+    eval_frames: [3681, 7361]    # tracklets crossing 3680/3681 go to the eval half (counted)
+camera_sets:
+  cams16: [c01, c02, c03, c04, c05, c06, c07, c08, c09, c10, c11, c12, c13, c14, c15, c16]
+  cams11: [c01, c03, c04, c06, c07, c09, c10, c11, c13, c14, c15]   # the 6 main overlap pairs removed (reports/camera_pair_common_subsets_s01_s14.csv); small edge overlaps
+                                                                     # remain: c09-c13 (s17, s20), c09-c14 (s13) -> kept as is, documented (user decision 2026-11-09;
+                                                                     # reports/camera_pair_overlap_check_10scenes.csv)
+overlap_pairs: [[c01, c05], [c02, c04], [c07, c08], [c09, c16], [c12, c13], [c14, c16]]
