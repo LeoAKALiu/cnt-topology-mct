@@ -30,11 +30,14 @@ RESOLVED_EMPIRICAL_SLOTS = (
     'deid_120crop_audit',
 )
 
+RESOLVED_ADMIN_SLOTS = (
+    'code_repo_and_b8ebe1d_deposit',
+    'zenodo_doi',
+)
+
 EXPECTED_SLOTS = (
     'ethics_irb_and_consent',
     'mtmmc_journal_permission_date',
-    'code_repo_and_b8ebe1d_deposit',
-    'zenodo_doi',
 )
 
 TARGET_FILES = (
@@ -80,7 +83,7 @@ def replace_slot_in_text(text: str, slot_id: str, replacement: str) -> tuple[str
 
 
 def scan_slots() -> dict[str, list[str]]:
-    found: dict[str, list[str]] = {sid: [] for sid in RESOLVED_EMPIRICAL_SLOTS + EXPECTED_SLOTS}
+    found: dict[str, list[str]] = {sid: [] for sid in RESOLVED_EMPIRICAL_SLOTS + RESOLVED_ADMIN_SLOTS + EXPECTED_SLOTS}
     pat = re.compile(r'\[WP4\\?_SLOT:\s*([a-zA-Z0-9_\\]+)')
     for path in TARGET_FILES:
         if not os.path.exists(path):
@@ -94,8 +97,8 @@ def scan_slots() -> dict[str, list[str]]:
 
 def selftest() -> None:
     found = scan_slots()
-    for sid in RESOLVED_EMPIRICAL_SLOTS:
-        assert not found.get(sid), f'Empirical [WP4_SLOT: {sid}] should already be resolved, still in: {found[sid]}'
+    for sid in RESOLVED_EMPIRICAL_SLOTS + RESOLVED_ADMIN_SLOTS:
+        assert not found.get(sid), f'Resolved [WP4_SLOT: {sid}] should already be filled, still in: {found[sid]}'
     for sid in EXPECTED_SLOTS:
         assert found.get(sid), f'Missing remaining admin [WP4_SLOT: {sid}] across target manuscript files'
 
@@ -118,19 +121,18 @@ def selftest() -> None:
 
     print('=== WP4 Backfill Slot Inventory ===')
     print(f'  Resolved empirical slots (0 left): {list(RESOLVED_EMPIRICAL_SLOTS)}')
+    print(f'  Resolved archival slots (0 left): {list(RESOLVED_ADMIN_SLOTS)}')
     for sid in EXPECTED_SLOTS:
         print(f'  - {sid}: {sorted(set(found[sid]))}')
-    print(f'selftest passed: {len(EXPECTED_SLOTS)} remaining admin slots verified ({len(RESOLVED_EMPIRICAL_SLOTS)} empirical resolved), {total_subs} total mock substitutions cleanly resolved (dry-run)')
+    print(f'selftest passed: {len(EXPECTED_SLOTS)} remaining admin slots verified ({len(RESOLVED_EMPIRICAL_SLOTS)} empirical + {len(RESOLVED_ADMIN_SLOTS)} archival resolved), {total_subs} total mock substitutions cleanly resolved (dry-run)')
 
 
 def apply_backfill(meta_json_path: str, supp_json_path: str | None = None) -> None:
     meta = json.load(open(meta_json_path, encoding='utf-8'))
-    replacements = {
-        'ethics_irb_and_consent': meta['ethics_irb_and_consent'],
-        'mtmmc_journal_permission_date': meta['mtmmc_journal_permission_date'],
-        'code_repo_and_b8ebe1d_deposit': meta['code_repo_and_b8ebe1d_deposit'],
-        'zenodo_doi': meta['zenodo_doi'],
-    }
+    replacements = {sid: meta[sid] for sid in EXPECTED_SLOTS}
+    for sid in RESOLVED_ADMIN_SLOTS:
+        if sid in meta:
+            replacements[sid] = meta[sid]
     if supp_json_path:
         supp = json.load(open(supp_json_path, encoding='utf-8'))
         y1 = supp['intra_rater_retest']['first_pass']

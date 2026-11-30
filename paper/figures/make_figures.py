@@ -24,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = os.path.join(ROOT, 'paper', 'figures')
 if OUT not in sys.path:
     sys.path.insert(0, OUT)
+import figcheck  # noqa: E402
 import palette as pal  # noqa: E402
 
 R = lambda *p: os.path.join(ROOT, *p)  # noqa: E731
@@ -41,6 +42,8 @@ DELTA = 0.010
 
 
 def save(fig, name):
+    n = figcheck.assert_clean(fig, name)   # no overlapping text, no label or legend inside a foreign axes
+    print(f'{name} layout check: {n} text artists, no overlap')
     for ext in ('pdf', 'png'):
         fig.savefig(os.path.join(OUT, f'{name}.{ext}'), bbox_inches='tight')
     plt.close(fig)
@@ -183,10 +186,10 @@ def fig3():
     for i in range(2):
         axes[i, 0].set_yticks(ys)
         axes[i, 0].set_yticklabels([r[0] for r in ROWS])
-    fig.tight_layout(rect=(0, 0.05, 0.97, 0.97), w_pad=2.4, h_pad=3.0)
-    for i, head in enumerate(['(a) IDF1','(b) Hand-off F1 (pre-specified, co-reported; does not decide any claim)']):
+    fig.tight_layout(rect=(0, 0.055, 0.97, 0.965), w_pad=2.4, h_pad=4.2)
+    for i, head in enumerate(['(a) IDF1', '(b) Hand-off F1 (pre-specified, co-reported; does not decide any claim)']):
         bb = axes[i, 0].get_position()
-        fig.text(0.005, bb.y1 + 0.028, head, fontsize=7.5, weight='bold', va='bottom')
+        fig.text(0.005, bb.y1 + 0.036, head, fontsize=7.5, weight='bold', va='bottom')   # above the cell titles
     fig.text(0.005, 0.004, 'Points: pooled difference over the three test scenes; bars: BCa 95% interval (30 s blocks). Codes at right: '
              'in (a), non-inferiority rows (slate-blue) show verdict / robust verdict, other rows (terracotta) the robust verdict; in (b), every '
              'row (grey) shows the robust verdict. Rows 2 and 2w are per '
@@ -227,12 +230,14 @@ def fig4():
         out[(cs, s)] = (g, e, d, lk)
     axes[0, 0].set_ylabel('IDF1 difference\n(mean over test jobs)')
     axes[1, 0].set_ylabel('camera links of the learned\ntopology vs scene reference')
-    axes[0, 0].legend(loc='lower right', frameon=False)
-    axes[1, 0].legend(loc='lower right', frameon=False)
-    fig.tight_layout(rect=(0, 0, 1, 0.97), h_pad=4.0)
-    for i, head in enumerate(['(a) IDF1 differences', '(b) camera-link precision, recall and F1 of the learned topology']):
-        bb = axes[i, 0].get_position()
-        fig.text(0.005, bb.y1 + 0.045, head, fontsize=7.5, weight='bold', va='bottom')
+    fig.tight_layout(rect=(0, 0, 1, 0.95), h_pad=4.6)
+    for i, (head, dy) in enumerate([('(a) IDF1 differences', 0.062),
+                                    ('(b) Camera-link precision, recall and F1 of the learned topology', 0.034)]):
+        y = axes[i, 0].get_position().y1 + dy   # (a) sits above the cell titles, (b) in the gap between the rows
+        fig.text(0.005, y, head, fontsize=7.5, weight='bold', va='center')
+        hs, labs = axes[i, 0].get_legend_handles_labels()
+        fig.legend(hs, labs, loc='center right', bbox_to_anchor=(0.995, y), ncol=3, frameon=False, handlelength=2.2,
+                   columnspacing=1.4, borderaxespad=0)
     save(fig, 'fig_history')
     return out
 
@@ -311,7 +316,7 @@ CLOCK_LAB = {'base': 'none', 'c5': '±5 s', 'c10': '±10 s', 'c25': '±25 s', 'd
 def fig_clock():
     d = pd.read_csv(R('reports', 'm4_clock_contrasts_m4-clock-v1.csv'))
     order = [('cams11', 'full'), ('cams16', 'full'), ('cams11', 'plain'), ('cams16', 'plain')]   # report 15 / 21 order
-    fig, axes = plt.subplots(1, 4, figsize=(FULL_W, 58 * MM), sharey=True)
+    fig, axes = plt.subplots(1, 4, figsize=(FULL_W, 54 * MM), sharey=True)
     out = {}
     for ax, (cs, s) in zip(axes, order):
         ax.axhline(0, color='#333333', lw=0.6)
@@ -323,12 +328,13 @@ def fig_clock():
                 assert len(v) == (1 if c == 'base' else 6), (cs, pair, c, len(v))
                 ax.plot([i + dx] * len(v), v, mk, color=col, ms=2.8, alpha=0.85, label=lab if i == 0 else None)
                 out[(cs, s, pair, c)] = v
-        ax.set_xticks(range(len(CLOCK))); ax.set_xticklabels([CLOCK_LAB[c] for c in CLOCK], fontsize=5.8, rotation=60, ha='right', rotation_mode='anchor')
+        ax.set_xticks(range(len(CLOCK))); ax.set_xticklabels([CLOCK_LAB[c] for c in CLOCK], fontsize=5.8, rotation=35, ha='right',
+                                                             rotation_mode='anchor')   # 35 deg: half the height of 60 deg
         ax.set_title(f'{cs} {s}'); ax.grid(axis='y', lw=0.3, color='#DDDDDD')
-    axes[0].set_ylabel('IDF1 difference (tune mean,\nfrozen values)')
+    axes[0].set_ylabel('IDF1 difference\n(tune mean, frozen values)')
     hs, labs = axes[0].get_legend_handles_labels()
-    fig.legend(hs, labs, loc='lower center', ncol=2, frameon=False)
-    fig.tight_layout(rect=(0, 0.09, 1, 1))
+    fig.legend(hs, labs, loc='lower center', ncol=2, frameon=False, borderaxespad=0.2)
+    fig.tight_layout(rect=(0, 0.075, 1, 1))
     save(fig, 'fig_clock')
     return out
 

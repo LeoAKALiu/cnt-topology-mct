@@ -183,16 +183,20 @@ def main() -> None:
     check_git_freeze()
     prose_wc, s_all = check_front_and_prose()
     check_csv_parity(s_all)
-    # Also check 0 resolved empirical slots + 4 remaining admin WP4 slots via wp5_backfill_wp4
+    # Also check 0 resolved empirical/archival slots + 2 remaining admin WP4 slots via wp5_backfill_wp4
     sys.path.insert(0, R1_DIR)
     import wp5_backfill_wp4 as bf  # noqa: E402
     found_slots = bf.scan_slots()
-    for sid in bf.RESOLVED_EMPIRICAL_SLOTS:
-        assert not found_slots.get(sid), f'Empirical WP4 slot {sid} still unresolved: {found_slots[sid]}'
+    for sid in bf.RESOLVED_EMPIRICAL_SLOTS + bf.RESOLVED_ADMIN_SLOTS:
+        assert not found_slots.get(sid), f'Resolved WP4 slot {sid} still unresolved: {found_slots[sid]}'
     for sid in bf.EXPECTED_SLOTS:
-        assert found_slots.get(sid), f'Missing admin WP4 slot {sid}'
+        assert found_slots.get(sid), f'Missing remaining admin WP4 slot {sid}'
+    sd_txt = bm.read_draft('sd.md')
+    s4_txt = bm.read_draft('s4.md')
+    assert '10.5281/zenodo.24678082' in sd_txt and '10.5281/zenodo.24678082' in s4_txt, 'Missing Zenodo DOI backfill'
+    assert 'LeoAKALiu/cnt-topology-mct' in sd_txt and 'LeoAKALiu/cnt-topology-mct' in s4_txt, 'Missing GitHub release backfill'
 
-    print(f'WP5 numeric & structural verification passed (4a3f458 freeze=0, prose_wc={prose_wc}, 3/3 empirical WP4 slots resolved, 4/4 admin WP4 slots tracked, Fig 1-16, Table 1-9, Appendix A-B).')
+    print(f'WP5 numeric & structural verification passed (4a3f458 freeze=0, prose_wc={prose_wc}, 3/3 empirical + 2/2 archival WP4 slots resolved, 2/2 clearance WP4 slots tracked, Fig 1-16, Table 1-9, Appendix A-B).')
     if args.check_latex_logs:
         check_latex_logs()
         print('All 4 LaTeX targets (.log/.blg/.pdf) verified cleanly.')

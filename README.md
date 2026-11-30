@@ -10,7 +10,7 @@ Code and reproducibility package accompanying the manuscript:
 
 This repository contains the frozen core tracking/topology pipeline (`src/cnt/`, `configs/`, `scripts/`), Round-1 peer-review sensitivity controls and unblinding analysis (`reports/r1/`), de-identification ensemble pipeline (`scripts/site_dataset/deidentify_fullhead.py`), figure generation scripts (`paper/figures/`), and manuscript/appendix assembly scripts (`paper/`).
 
-To preserve dataset licensing compliance (MTMMC non-commercial EULA) and worker privacy under institutional/site-owner governance, raw video streams, frame crops, ReID embeddings (`.npy`), model checkpoints (`.pt`/`.onnx`), and human-frame visual montages are excluded from this repository. Derived de-identified metadata and audit assets for the exploratory three-site construction study (`site-study-v1`) are archived separately under Zenodo Restricted Academic Access.
+To preserve dataset licensing compliance (MTMMC non-commercial EULA) and worker privacy under institutional/site-owner governance, raw video streams, frame crops, ReID embeddings (`.npy`), model checkpoints (`.pt`/`.onnx`), and human-frame visual montages are excluded from this repository. Derived de-identified metadata, 200 ms clock grids, cleaned tracklet geometry, derived 512-D OSNet-AIN embeddings, blinded verification records, and `precise_face_ensemble_v4` face-redacted visual audit assets for the exploratory three-site construction study (`site-study-v1`) are archived separately under Zenodo Restricted Academic Access at [`https://doi.org/10.5281/zenodo.24678082`](https://doi.org/10.5281/zenodo.24678082) (DOI: `10.5281/zenodo.24678082`).
 
 ## Repository Structure
 

@@ -1469,7 +1469,7 @@ def main(check: bool = False) -> None:
         '- **Figures & Tables**: `Fig. 1-16` (all 16 vector PDFs copied to `paper/latex/figures/`, with `Fig. 10` and `Fig. 14` kept gitignored via `.gitignore`) and `Table 1-9` in sequential order + `Appendices A-B` + companion `supplementary.tex` (`S1-S8`) + `main_tracked_changes.tex`',
         '',
         '## Manual Author Pre-Submission Items (`[WP4_SLOT]`)',
-        '1. Populate the 4 remaining administrative `[WP4_SLOT: ...]` placeholders via `reports/r1/wp5_backfill_wp4.py --apply --meta-json <path>` once external metadata (IRB wording, Nota Inc. permission date, GitHub/`b8ebe1d` URLs, Zenodo DOI) is finalized (all 3 empirical WP4 audit slots are already resolved from `verified_r1_supplement.json`).',
+        '1. Populate the 2 remaining administrative `[WP4_SLOT: ...]` placeholders via `reports/r1/wp5_backfill_wp4.py --apply --meta-json <path>` once external clearance metadata (IRB wording and Nota Inc. permission date) is finalized (all 3 empirical WP4 audit slots plus GitHub `v1.0.0` / `b8ebe1d` provenance and Zenodo DOI `10.5281/zenodo.24678082` are already populated).',
         '2. Visually inspect `Fig. 10` (`fig_frames_blurhead.pdf`) and `Fig. 14` (`fig_site_workers_blurhead.pdf`) inside the compiled PDF to confirm head/face redaction quality and MTMMC publication clearance before upload.',
         '3. Re-compile locally with TinyTeX (`%APPDATA%\\TinyTeX\\bin\\windows`) for `main.tex`, `supplementary.tex`, `main_tracked_changes.tex`, and `Response_Letter.tex`.',
         '4. Upload separate `highlights.txt` / `highlights.tex` alongside the manuscript in Editorial Manager.',

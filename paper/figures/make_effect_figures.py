@@ -19,11 +19,12 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-from matplotlib.patches import Rectangle  # noqa: E402
+from matplotlib.patches import Patch, Rectangle  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+import figcheck  # noqa: E402
 import palette as pal  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -39,7 +40,9 @@ BLUE, ORANGE, GREEN, VERM, SKY, PURPLE, GREY = (
 CAMS = [f'c{i:02d}' for i in range(1, 17)]
 
 
-def save(fig, name):
+def save(fig, name, inside=()):
+    n = figcheck.assert_clean(fig, name, inside=inside)   # no overlapping text, no label or legend inside a foreign axes
+    print(f'{name} layout check: {n} text artists, no overlap')
     for ext in ('pdf', 'png'):
         fig.savefig(os.path.join(HERE, f'{name}.{ext}'), bbox_inches='tight')
     plt.close(fig)
@@ -53,12 +56,14 @@ def fig_topology():
     rows = [('learned', 'em_full'), ('Cho 1.0 s', 'cho'), ('Lin all', 'lin_all'), ('Lin gt', 'lin_gt'), ('oracle', 'oracle_bonus_full')]
     ref = {tuple(x) for x in L['em_full']['ref_history_oracle']}
     assert all({tuple(x) for x in L[r]['ref_history_oracle']} == ref for _, r in rows)   # one reference per history
-    fig = plt.figure(figsize=(FULL_W, 112 * MM))
-    gs = fig.add_gridspec(2, 5, height_ratios=[1, 1.05], hspace=0.45, wspace=0.08)
+    W, H = 190, 60   # mm; axes are placed in millimetres so the five squares and the scatter share one top line
+    fig = plt.figure(figsize=(W * MM, H * MM))
+    at = lambda x, y, w, h: fig.add_axes((x / W, y / H, w / W, h / H))  # noqa: E731
+    m, gap, x0, top = 24.0, 2.2, 6.5, 46.5
     out = {}
     cmap = {(1, 1): pal.TRUE_SAME, (1, 0): pal.FALSE_DIFF, (0, 1): pal.NEUTRAL_LIGHT}
     for k, (lab, r) in enumerate(rows):
-        ax = fig.add_subplot(gs[0, k])
+        ax = at(x0 + k * (m + gap), top - m, m, m)
         pred = {tuple(x) for x in L[r]['links']} - {(c, c) for c in CAMS}
         tp, fp, fn = len(pred & ref), len(pred - ref), len(ref - pred)
         out[r] = (tp, fp, fn)
@@ -74,14 +79,16 @@ def fig_topology():
         for s in ax.spines.values():
             s.set_linewidth(0.4)
         p, rc = tp / max(tp + fp, 1), tp / max(tp + fn, 1)
-        ax.set_title(f'{lab}\nP {p:.2f}  R {rc:.2f}', fontsize=6.8)
-    fig.text(0.11, 0.515, 'camera numbers: exit camera (rows) → entry camera (columns); green: link also in the history GT, crimson: extra link, '
-             'grey: missed link', fontsize=6, color=pal.INK)
+        ax.set_title(f'{lab}\nP {p:.2f}  R {rc:.2f}', fontsize=6.8, pad=3)
+    fig.text(x0 / W, (top - m - 4.4) / H, '(a) camera numbers: exit camera (rows) → entry camera (columns);\n'
+             'green: link also in the history GT, crimson: extra link, grey: missed link', fontsize=6, color=pal.INK,
+             va='top', linespacing=1.35)
     # (b) windows of the cross-camera zone edges present in both learned and oracle topologies (cams16 full)
     em, orc = T['em']['cams16/full'], T['oracle']['cams16/full']
     cross = lambda k: k.split('->')[0].split('#')[0] != k.split('->')[1].split('#')[0]  # noqa: E731
     both = sorted(k for k in em if k in orc and cross(k))
-    ax = fig.add_subplot(gs[1, 1:4])
+    xs = x0 + 5 * m + 4 * gap + 15.5   # room for the scatter's y label and tick labels
+    ax = at(xs, top - 34, 34, 34)
     for k in both:
         mo, ml = (orc[k]['lo'] + orc[k]['hi']) / 2, (em[k]['lo'] + em[k]['hi']) / 2
         col = ORANGE if orc[k]['lo'] < 0 else BLUE
@@ -90,14 +97,20 @@ def fig_topology():
         ax.plot([mo], [ml], 'o', color=col, ms=2.5)
     lim = [-360, 150]   # covers every window extent of the shared edges
     ax.plot(lim, lim, color='#333333', lw=0.6, ls='--'); ax.set_xlim(lim); ax.set_ylim(lim); ax.set_aspect('equal')
-    ax.set_xlabel('oracle window (s): centre and extent'); ax.set_ylabel('learned window (s)')
+    ax.set_xlabel('oracle window (s)', labelpad=1.5); ax.set_ylabel('learned window (s)', labelpad=1)
+    ax.xaxis.set_major_locator(matplotlib.ticker.MultipleLocator(200)); ax.yaxis.set_major_locator(matplotlib.ticker.MultipleLocator(100))
+    ax.tick_params(labelsize=5.8, pad=1.5)
     ax.plot([], [], 'o', color=BLUE, ms=3, label='oracle window above 0')
-    ax.plot([], [], 'o', color=ORANGE, ms=3, label='oracle window reaching below 0 (overlap)')
-    ax.legend(loc='upper left', frameon=False, bbox_to_anchor=(1.03, 1.0))
+    ax.plot([], [], 'o', color=ORANGE, ms=3, label='oracle window reaching\nbelow 0 (overlap)')
+    hs, labs = ax.get_legend_handles_labels()   # key of (b) under the matrices, next to the key of (a)
+    fig.legend(hs, labs, loc='upper right', bbox_to_anchor=((x0 + 5 * m + 4 * gap) / W, (top - m - 4.4) / H), frameon=False,
+               fontsize=6, handletextpad=0.3, borderaxespad=0, labelspacing=0.35, title='(b) points: window centres,\nbars: extents',
+               title_fontsize=6, alignment='left')
     ax.grid(lw=0.3, color='#DDDDDD')
-    fig.text(0.11, 0.955, '(a) camera links, cams16 full', fontsize=7.5, weight='bold')
-    fig.text(0.11, 0.47, f'(b) transit-time windows of the {len(both)} cross-camera zone edges in both the learned and the oracle topology (cams16 full)',
-             fontsize=7.5, weight='bold')
+    ax.set_axisbelow(True)
+    fig.text(0.5 / W, (H - 2.2) / H, '(a) Camera links, cams16 full', fontsize=7.5, weight='bold', va='top')
+    fig.text((xs - 14.5) / W, (H - 2.2) / H, f'(b) Windows of the {len(both)} shared\ncross-camera zone edges',
+             fontsize=7.5, weight='bold', va='top', linespacing=1.2)
     save(fig, 'fig_topology')
     return out, len(both), len(em), len(orc)
 
@@ -124,10 +137,13 @@ def fig_candidates():
             assert m[cs][r]['candidates'] == m[cs]['a01_full']['candidates'], (cs, r)
     ax.set_yticks(range(len(bars))[::-1]); ax.set_yticklabels([b[0] for b in bars]); ax.tick_params(axis='y', length=0)
     ax.set_xlim(0, 1); ax.set_xlabel('share of GT hand-off pairs\nthat remain candidates')
-    ax.set_title('(a) candidates kept (full; dark cams16, light cams11)', fontsize=7)
+    ax.set_title('(a) candidates kept (full protocol)', fontsize=7)
+    ax.legend([Patch(color=GREY), Patch(color=GREY, alpha=0.45)], ['cams16', 'cams11'], loc='lower right', frameon=False,
+              fontsize=6, handlelength=1.4, borderaxespad=0.4)
     ax.grid(axis='x', lw=0.3, color='#DDDDDD')
     # (b) score distributions, cams16 full
     bins = np.linspace(0, 1.25, 51)
+    theta_labels = []
     for k, (lab, r, col) in enumerate([('A01', 'a01_full', GREY), ('learned + additive', 'em_full', BLUE),
                                        ('learned + window gate', 'em_gatea_full', VERM)]):
         z = np.load(os.path.join(D, f's01_scores_cams16_{r}.npz'))
@@ -138,14 +154,16 @@ def fig_candidates():
         ax.hist(s[same], bins=bins, color=col, label='same worker')
         ax.axvline(thr, color=pal.INK, lw=0.8, ls='--')
         ax.set_yscale('log'); ax.set_xlabel('pair score S'); ax.set_title(f'({"bcd"[k]}) {lab}', fontsize=7)
-        ax.text(thr, 0.97, f' θ = {thr:g}', transform=ax.get_xaxis_transform(), fontsize=6, va='top')
+        ax.set_xlim(-0.06, 1.42)   # room for the threshold label right of the dashed line
+        theta_labels.append((ax.annotate(f'θ = {thr:g}', xy=(thr, 0.97), xycoords=ax.get_xaxis_transform(), xytext=(2, 0),
+                                         textcoords='offset points', fontsize=5.8, va='top'), ax))
         if k == 0:
             ax.set_ylabel('scored pairs (log scale)', labelpad=1)
     ax.hist([], color=pal.NEUTRAL_LIGHT, label='pairs of different workers')
     ax.hist([], color=pal.INK, label='pairs of the same worker (panel colour)')
     hs, labs = ax.get_legend_handles_labels()
     fig.legend(hs[-2:], labs[-2:], loc='lower center', ncol=2, frameon=False, bbox_to_anchor=(0.62, -0.1))
-    save(fig, 'fig_candidates')
+    save(fig, 'fig_candidates', inside=theta_labels)
     return out
 
 
