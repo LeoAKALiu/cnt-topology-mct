@@ -34,11 +34,10 @@ RESOLVED_ADMIN_SLOTS = (
     'code_repo_and_b8ebe1d_deposit',
     'zenodo_doi',
     'mtmmc_journal_permission_date',
-)
-
-EXPECTED_SLOTS = (
     'ethics_irb_and_consent',
 )
+
+EXPECTED_SLOTS: tuple[str, ...] = ()
 
 TARGET_FILES = (
     os.path.join(DRAFT_DIR, 's4.md'),

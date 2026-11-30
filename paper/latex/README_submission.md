@@ -11,8 +11,8 @@ Generated mechanically by `paper/build_manuscript.py` from `paper/draft/*.md` an
 - **References**: `65` cited bibliography keys in `references.bib` (`elsarticle-num`)
 - **Figures & Tables**: `Fig. 1-16` (all 16 vector PDFs copied to `paper/latex/figures/`, with `Fig. 10` and `Fig. 14` kept gitignored via `.gitignore`) and `Table 1-9` in sequential order + `Appendices A-B` + companion `supplementary.tex` (`S1-S8`) + `main_tracked_changes.tex`
 
-## Manual Author Pre-Submission Items (`[WP4_SLOT]`)
-1. Populate the final remaining administrative `[WP4_SLOT: ethics_irb_and_consent]` placeholder via `reports/r1/wp5_backfill_wp4.py --apply --meta-json <path>` once the institutional ethics/consent wording is finalized (all 3 empirical WP4 audit slots, GitHub `v1.0.0` / `b8ebe1d` provenance, Zenodo DOI `10.5281/zenodo.24678082`, and MTMMC Section 1(c) agreement citation are populated).
+## Pre-Submission Checklist (`WP4_SLOT` Status: `7/7` Resolved)
+1. All 7 empirical and administrative metadata slots are resolved (`0` `[WP4_SLOT]` placeholders remaining across manuscript, declarations, appendices, and Response Letter: WP4 blind supplement, intra-rater kappa, 120-crop redaction audit, GitHub `v1.0.0` / `b8ebe1d` provenance, Zenodo DOI `10.5281/zenodo.24678082`, MTMMC Section 1(c) agreement citation, and retrospective non-interventional ethics/notice statement).
 2. Visually inspect `Fig. 10` (`fig_frames_blurhead.pdf`) and `Fig. 14` (`fig_site_workers_blurhead.pdf`) inside the compiled PDF to confirm head/face redaction quality and MTMMC publication clearance before upload.
 3. Re-compile locally with TinyTeX (`%APPDATA%\TinyTeX\bin\windows`) for `main.tex`, `supplementary.tex`, `main_tracked_changes.tex`, and `Response_Letter.tex`.
 4. Upload separate `highlights.txt` / `highlights.tex` alongside the manuscript in Editorial Manager.

@@ -183,7 +183,7 @@ def main() -> None:
     check_git_freeze()
     prose_wc, s_all = check_front_and_prose()
     check_csv_parity(s_all)
-    # Also check 0 resolved empirical/archival slots + 2 remaining admin WP4 slots via wp5_backfill_wp4
+    # Also check 0 resolved empirical/archival/ethics slots across drafts, Response Letter, and TeX targets
     sys.path.insert(0, R1_DIR)
     import wp5_backfill_wp4 as bf  # noqa: E402
     found_slots = bf.scan_slots()
@@ -191,13 +191,18 @@ def main() -> None:
         assert not found_slots.get(sid), f'Resolved WP4 slot {sid} still unresolved: {found_slots[sid]}'
     for sid in bf.EXPECTED_SLOTS:
         assert found_slots.get(sid), f'Missing remaining admin WP4 slot {sid}'
+    for target_p in bf.TARGET_FILES:
+        ttxt = open(target_p, encoding='utf-8').read()
+        assert not re.findall(r'\[WP4(?:\\_)?SLOT:', ttxt), f'Residual WP4_SLOT marker in {target_p}'
+        assert r'\authortoconfirm{[' not in ttxt, f'Residual authortoconfirm marker in {target_p}'
     sd_txt = bm.read_draft('sd.md')
     s4_txt = bm.read_draft('s4.md')
     assert '10.5281/zenodo.24678082' in sd_txt and '10.5281/zenodo.24678082' in s4_txt, 'Missing Zenodo DOI backfill'
     assert 'LeoAKALiu/cnt-topology-mct' in sd_txt and 'LeoAKALiu/cnt-topology-mct' in s4_txt, 'Missing GitHub release backfill'
     assert '17 December 2024' in sd_txt and 'Section 1(c)' in sd_txt, 'Missing MTMMC Section 1(c) backfill'
+    assert 'retrospective, non-interventional observations' in sd_txt, 'Missing finalized ethics statement in sd.md'
 
-    print(f'WP5 numeric & structural verification passed (4a3f458 freeze=0, prose_wc={prose_wc}, 3/3 empirical + 3/4 archival/clearance WP4 slots resolved, 1/4 ethics WP4 slot tracked, Fig 1-16, Table 1-9, Appendix A-B).')
+    print(f'WP5 numeric & structural verification passed (4a3f458 freeze=0, prose_wc={prose_wc}, 3/3 empirical + 4/4 archival/ethics WP4 slots resolved, 0 remaining, Fig 1-16, Table 1-9, Appendix A-B).')
     if args.check_latex_logs:
         check_latex_logs()
         print('All 4 LaTeX targets (.log/.blg/.pdf) verified cleanly.')
