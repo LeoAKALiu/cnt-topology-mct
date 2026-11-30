@@ -25,12 +25,13 @@ def _shape(artist, ren):
     """Outline polygon in display pixels: the true rotated rectangle for rotated text (its axis-aligned box would
     report false overlaps between neighbouring slanted tick labels), the bounding box otherwise."""
     ext = artist.get_window_extent(ren)
-    ang = artist.get_rotation() % 180 if isinstance(artist, Text) else 0
+    rot = artist.get_rotation() if isinstance(artist, Text) else 0
+    ang = rot % 180   # the outline only depends on the angle modulo 180
     if ang in (0, 90):
         return _rect(ext)
     artist.set_rotation(0)
     flat = artist.get_window_extent(ren)
-    artist.set_rotation(ang)
+    artist.set_rotation(rot)   # restore the original angle, not the folded one
     w, h, a = flat.width / 2, flat.height / 2, math.radians(ang)
     cx, cy = (ext.x0 + ext.x1) / 2, (ext.y0 + ext.y1) / 2   # a rotated rectangle is centred in its bounding box
     return [(cx + dx * math.cos(a) - dy * math.sin(a), cy + dx * math.sin(a) + dy * math.cos(a))

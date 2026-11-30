@@ -79,7 +79,7 @@ def fig_overview():
     ax.add_patch(Circle(tuple(path[0]), 1.2, fc=pal.GATE, ec='none'))
     ax.text(24, 71.5, 'blind gap:\ntransit time Δt', fontsize=5.6, ha='center', color=pal.INK)
     ax.text(24, 44, 'site / factory floor (schematic)', fontsize=5.4, ha='center', color=pal.MUTED_INK)
-    para(ax, 3, 33, 'Workers leave one camera view and reappear in another; cross-camera association must link their tracklets into one identity. Appearance alone is ambiguous across views. A camera-network topology (which zones connect, after what transit time) can be learned from unlabelled video, but how to use it is open.')
+    para(ax, 3, 33, 'Workers leave one camera view and reappear in another; cross-camera association must link their tracklets into one identity. Appearance alone is ambiguous across views. A camera-network topology (which zones connect, after what transit time) can be learned without reading identity labels (its values here were tuned on labelled scenes of the same network); how to use it is open.')
     # 2 question: gate vs additive on a time axis
     tt = np.linspace(0, 60, 200)
     kde = np.exp(-0.5 * ((tt - 25) / 6) ** 2)

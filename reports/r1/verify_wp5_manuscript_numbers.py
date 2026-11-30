@@ -195,8 +195,9 @@ def main() -> None:
     s4_txt = bm.read_draft('s4.md')
     assert '10.5281/zenodo.24678082' in sd_txt and '10.5281/zenodo.24678082' in s4_txt, 'Missing Zenodo DOI backfill'
     assert 'LeoAKALiu/cnt-topology-mct' in sd_txt and 'LeoAKALiu/cnt-topology-mct' in s4_txt, 'Missing GitHub release backfill'
+    assert '17 December 2024' in sd_txt and 'Section 1(c)' in sd_txt, 'Missing MTMMC Section 1(c) backfill'
 
-    print(f'WP5 numeric & structural verification passed (4a3f458 freeze=0, prose_wc={prose_wc}, 3/3 empirical + 2/2 archival WP4 slots resolved, 2/2 clearance WP4 slots tracked, Fig 1-16, Table 1-9, Appendix A-B).')
+    print(f'WP5 numeric & structural verification passed (4a3f458 freeze=0, prose_wc={prose_wc}, 3/3 empirical + 3/4 archival/clearance WP4 slots resolved, 1/4 ethics WP4 slot tracked, Fig 1-16, Table 1-9, Appendix A-B).')
     if args.check_latex_logs:
         check_latex_logs()
         print('All 4 LaTeX targets (.log/.blg/.pdf) verified cleanly.')

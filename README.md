@@ -63,4 +63,4 @@ Core library modules (`src/cnt/*.py`) and hyperparameters (`configs/*.yaml`) in 
 
 ## License
 
-Code in this repository is released under the MIT License (`LICENSE`). Derived data tables follow the MTMMC academic research license and Restricted Academic Access terms described in `paper/draft/sd.md`.
+Authored source code and figure/manuscript build scripts in this repository are released under the MIT License (`LICENSE`). MTMMC-derived benchmark configurations, parameter tables, and evaluation summaries remain restricted strictly to non-commercial academic research under Section 2 of the signed MTMMC Benchmark Use Agreement (`Woo2024MTMMC`); site-study visual assets and derived trajectory archives are governed by Zenodo Restricted Academic Access (`https://doi.org/10.5281/zenodo.24678082`).
