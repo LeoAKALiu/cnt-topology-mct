@@ -171,7 +171,11 @@ def check_latex_logs() -> None:
             assert not bad_bib, f'BibTeX errors in {tgt}.blg: {bad_bib[:5]}'
         pdf_p = os.path.join(LATEX_DIR, f'{tgt}.pdf')
         assert os.path.exists(pdf_p) and os.path.getsize(pdf_p) > 20_000, f'Compiled PDF missing/tiny: {pdf_p}'
-        print(f'  [OK] {tgt}.pdf compiled cleanly ({os.path.getsize(pdf_p):,d} bytes; 0 errors, 0 undef refs)')
+        overfull = [float(x) for x in re.findall(r'Overfull \\hbox \(([0-9.]+)pt too wide\)', txt)]
+        big_over = [x for x in overfull if x > 5.0]
+        assert not big_over, f'Overfull hbox > 5.0pt in {tgt}.log: {big_over[:10]}'
+        max_pt = max(overfull) if overfull else 0.0
+        print(f'  [OK] {tgt}.pdf compiled cleanly ({os.path.getsize(pdf_p):,d} bytes; 0 errors, 0 undef refs, 0 Overfull>5pt, max={max_pt:.2f}pt)')
 
 
 def main() -> None:

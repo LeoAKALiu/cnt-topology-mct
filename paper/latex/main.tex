@@ -2,6 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb}
+\usepackage{array}
 \usepackage{booktabs}
 \usepackage{caption}
 \usepackage{adjustbox}
@@ -9,10 +10,16 @@
 \usepackage{placeins}
 \usepackage{chngcntr}
 \usepackage{xcolor}
+\PassOptionsToPackage{hyphens}{url}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-\hypersetup{pdfauthor={Bo Liu, Yujie Lu}}
+\makeatletter\g@addto@macro{\UrlBreaks}{\do\_\do\/\do\-\do\.\do\:}\makeatother
+\setlength{\emergencystretch}{1.5em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\hypersetup{pdfauthor={Bo Liu, Wei Wei, Yujie Lu}}
 \newcommand{\authortoconfirm}[1]{\textcolor{red}{\textbf{#1}}}
-\pdfstringdefDisableCommands{\def\authortoconfirm#1{#1}}
+\pdfstringdefDisableCommands{\def\authortoconfirm#1{#1}\def\allowbreak{}}
 \makeatletter\@ifundefined{highlights}{\newenvironment{highlights}{\section*{Highlights}\begin{itemize}}{\end{itemize}}}{}\makeatother
 \journal{Automation in Construction}
 
@@ -22,6 +29,8 @@
 \title{Full-Candidate Additive Priors or Tuned Window Gating? A Controlled Comparison of Camera-Network Topology Priors for Cross-Camera Worker Tracklet Association}
 \author[inst1,inst2]{Bo Liu}
 \ead{liubo@sdjzu.edu.cn}
+\author[inst2,inst4]{Wei Wei}
+\ead{weilucky@ust.hk}
 \author[inst2,inst3]{Yujie Lu\corref{cor1}}
 \cortext[cor1]{Corresponding author.}
 \ead{lu6@tongji.edu.cn}
@@ -37,6 +46,10 @@
   city={Shanghai},
   postcode={201210},
   country={China}}
+\affiliation[inst4]{organization={School of Human Settlements and Civil Engineering, Xi'an Jiaotong University},
+  city={Xi'an},
+  postcode={710049},
+  country={China}}
 
 \begin{abstract}
 Topology priors aid cross-camera worker association under protective gear; window gating is prevailing practice, yet examined studies never compare it with a full-candidate additive prior on identical topologies. In a pre-specified 16-camera MTMMC factory study using ground-truth tracklets and same-network labelled tuning, we crossed usage with learned, re-implemented, and oracle topologies, 11- and 16-camera sets, and full or plain protocols. On learned and oracle topologies, the additive prior achieved higher identity F1 (IDF1) than tuned window gating across both 16-camera cells and 11-camera plain, whereas in 11-camera full it was not distinguishable on learned and lower on oracle topologies. Post-hoc orthogonal ablations attribute this advantage to retaining out-of-window candidates rather than score form, and learned additive scoring remained larger than gating across all four predicted-tracklet cells. In an exploratory three-site construction study without target-site identity labels, additive scoring made 12 fewer false links than gating across 51 audited disagreements.
@@ -44,7 +57,7 @@ Topology priors aid cross-camera worker association under protective gear; windo
 
 % Highlights for Automation in Construction (Elsevier): 3-5 bullets, <=85 chars each
 \begin{highlights}
-  \item Full-candidate additive prior has higher worker IDF1 than gate in 3/4 MTMMC GT cells
+  \item Full-candidate additive prior has higher worker IDF1 than gate in 3/\allowbreak{}4 MTMMC GT cells
   \item In 11-camera full, gating IDF1 is higher on oracle, not distinguishable on learned
   \item Orthogonal ablations show keeping out-of-window worker pairs drives additive gains
   \item On 16 factory cameras, learned additive IDF1 is not worse than Cho or Lin at 0.010
@@ -65,7 +78,7 @@ Cross-camera association \sep Camera-network topology \sep Multi-camera tracking
 
 \label{sec:1.1}
 
-On construction sites and industrial plants, workers move repeatedly between disjoint camera views while safety vests and hard hats blur visual identity cues. Cross-camera association therefore supplements appearance similarity with camera-network topology priors encoding likely camera/zone transitions and transit-time distributions. Such priors can be hand-specified or inferred without target-site identity labels across camera pairs \cite{Lv2018TFusion,Li2020JVTC,Lin2024SelfSupCLM} or jointly with spatial entry/exit zones \cite{Cho2019CVIU}. Yet how an inferred topology should enter the association objective---as conventional window gating or a full-candidate additive prior---remains unresolved.
+On construction sites and industrial plants, workers move repeatedly between disjoint camera views while safety vests and hard hats blur visual identity cues. Cross-camera association therefore supplements appearance similarity with camera-network topology priors encoding likely camera/\allowbreak{}zone transitions and transit-time distributions. Such priors can be hand-specified or inferred without target-site identity labels across camera pairs \cite{Lv2018TFusion,Li2020JVTC,Lin2024SelfSupCLM} or jointly with spatial entry/\allowbreak{}exit zones \cite{Cho2019CVIU}. Yet how an inferred topology should enter the association objective---as conventional window gating or a full-candidate additive prior---remains unresolved.
 
 Within construction computer vision, multi-camera matching has relied primarily on appearance features with fixed time windows \cite{Cheng2022WorkerReIDPPE,Kim2026DualStageGraph}, geometric epipolar constraints \cite{KonstantinouBrilakis2018MatchingAcrossViews,Zhang2018MultiViewMatchingISARC,Zhang2021JCCE}, multi-cue heuristics \cite{Li2026_ISARC_HRC}, or hand-specified binary adjacency filters without learned transit times inside buildings \cite{Ryu2025EC3CameraNetwork}. Recent journal studies explore message passing, transport modelling, or unified construction ReID under paywalled access \cite{Khan2026MessagePassing,Wang2025DisjointTransport,Ahn2026ExcavatorMultiCamera,Liu2026UnifiedConstructionReID}, while leaving untested how additive priors compare against tuned window gates on identical topologies.
 
@@ -75,7 +88,7 @@ Within construction computer vision, multi-camera matching has relied primarily 
 
 When integrating a fitted transition model into association, prevailing pipelines gate out candidates outside expected transit windows, whereas an alternative is a full-candidate additive prior that adds a bounded spatio-temporal term directly to appearance similarity across all feasible tracklet pairs. In our method-read synthesis of non-retracted tracking studies (Section 2.3), re-identification pipelines commonly apply multiplicative or Bayesian fusion \cite{Lv2018TFusion,Wang2019stReID,Li2020JVTC,Ren2021InSTD,Wu2021MGH} or hard filtering \cite{Zhang2023GFusion,Kim2026CIM}, whereas vehicle benchmarks rely on hard temporal windows or multi-stage heuristics \cite{Hsu2021TCLM,Liu2021CrossroadZones,Lin2024SelfSupCLM} alongside ratio-based re-ranking \cite{Tang2019CityFlow} (Table 1).
 
-No method-read study isolates pure usage choice---holding topology, features, front-end tracklets, and Hungarian matching fixed while comparing an additive score prior against a tuned window gate. Closest partial comparisons vary additional ingredients alongside usage: nesting a soft curve inside a hard 0--30 min gate \cite{Dietlmeier2022TemporalConstraints}, comparing alternative soft smoothing functions \cite{Wang2019stReID}, widening hard cutoffs \cite{Li2019DiDiSoftTime}, or jointly swapping prior estimation and association pipelines \cite{Lin2024SelfSupCLM,Tang2019CityFlow}. Moreover, practical hard gates often retain an inside-window appearance/prior weight $\alpha \in [0.80, 0.95]$ rather than pure binary rejection ($\alpha = 1.0$), making candidate-set restriction and scoring weight separable questions that both require empirical control.
+No method-read study isolates pure usage choice---holding topology, features, front-end tracklets, and Hungarian matching fixed while comparing an additive score prior against a tuned window gate. Closest partial comparisons vary additional ingredients alongside usage: nesting a soft curve inside a hard 0--30 min gate \cite{Dietlmeier2022TemporalConstraints}, comparing alternative soft smoothing functions \cite{Wang2019stReID}, widening hard cutoffs \cite{Li2019DiDiSoftTime}, or jointly swapping prior estimation and association pipelines \cite{Lin2024SelfSupCLM,Tang2019CityFlow}. Moreover, practical hard gates often retain an inside-window appearance/\allowbreak{}prior weight $\alpha \in [0.80, 0.95]$ rather than pure binary rejection ($\alpha = 1.0$), making candidate-set restriction and scoring weight separable questions that both require empirical control.
 
 \subsection{This study}
 
@@ -100,9 +113,9 @@ This study makes four contributions:
 
 \begin{enumerate}
 \item Controlled MTMMC isolation (confirmatory Tier C; Fig. 1): On GT tracklets under both learned and oracle topologies, the full-candidate additive prior yields higher test IDF1 than tuned window gating across cams11 plain, cams16 full, and cams16 plain, whereas in cams11 full the two usages are not distinguishable on the learned topology and tuned window gating yields higher IDF1 on the oracle topology (Claim 1c and oracle reference, under unequal tuning budgets; Section 4.2).
-\item Self-supervised baseline and oracle benchmarking: Relative to appearance only (A01), learned topology + additive prior is not worse (margin 0.010; Claim 1a) in three of four cells (robust higher, borderline in cams11 full; undetermined in cams11 plain), whereas the non-blind tuned gate (Claim 1b) is higher in cams11 full, lower in cams11 plain, and not distinguishable in cams16. Under the same additive score, learned EM matches Cho (1.0 s and 3 s; unstated original bin width), Lin all, and Lin gt (GT adjacency) within 0.010 in cams16 while remaining undetermined in cams11 (Claims 2/2w).
-\item Mechanism separation and multi-scene generalization (Tier T and Tier R; Sections 6.7--6.8): Switching to an untuned YOLO11l + ByteTrack front end shifts 22 of 36 frozen contrast categories (larger -> smaller in 8 cases, 7 below 0.010; 13 sign flips) and concentrates predicted links within cameras, bounding GT-front-end generality. Post-hoc Round-1 controls (Section 6.8) confirm that candidate-set restriction outside transit windows ($\mathcal{C}_{\mathrm{all}}$ vs $\mathcal{C}_{\mathrm{win}}$), rather than the convex-vs-additive scoring formula on fixed candidates, drives the +0.0254 to +0.0450 cams16 gap; moreover, on nested 10-scene LOSO-10, learned additive outperforms A01 in 9/10 to 10/10 scenes on three cells and outperforms equal-budget and window-tuned gates in 7/10 to 10/10 scenes.
-\item Exploratory three-site transfer insights (Tier L; Section 7): Same-camera negative-pair calibration suppresses frozen-transfer false topology edges (lin\_all null FPs 21/38 to 1/38 on site-JN) and improves site-SH learned F1 (0.429 to 0.625), while exposing self-edge dilution on sparse yards (site-JN 52/57 self-edges dropping full recall to 0/7 vs plain recurrent recovery 1/1). Across the Stage-3 186-pair blinded audit (known-only pooled), additive priors recover the same +17 true hand-off gain over A01 as tuned gating while reducing false links (0 / \ensuremath{-}12 direct TP/FP difference; McNemar $p_{\mathrm{FP}} = 0.0227$).
+\item Self-supervised baseline and oracle benchmarking: Relative to appearance only (A01), learned topology + additive prior is not worse (margin 0.010; Claim 1a) in three of four cells (robust higher, borderline in cams11 full; undetermined in cams11 plain), whereas the non-blind tuned gate (Claim 1b) is higher in cams11 full, lower in cams11 plain, and not distinguishable in cams16. Under the same additive score, learned EM matches Cho (1.0 s and 3 s; unstated original bin width), Lin all, and Lin gt (GT adjacency) within 0.010 in cams16 while remaining undetermined in cams11 (Claims 2/\allowbreak{}2w).
+\item Mechanism separation and multi-scene generalization (Tier T and Tier R; Sections 6.7--6.8): Switching to an untuned YOLO11l + ByteTrack front end shifts 22 of 36 frozen contrast categories (larger -> smaller in 8 cases, 7 below 0.010; 13 sign flips) and concentrates predicted links within cameras, bounding GT-front-end generality. Post-hoc Round-1 controls (Section 6.8) confirm that candidate-set restriction outside transit windows ($\mathcal{C}_{\mathrm{all}}$ vs $\mathcal{C}_{\mathrm{win}}$), rather than the convex-vs-additive scoring formula on fixed candidates, drives the +0.0254 to +0.0450 cams16 gap; moreover, on nested 10-scene LOSO-10, learned additive outperforms A01 in 9/\allowbreak{}10 to 10/\allowbreak{}10 scenes on three cells and outperforms equal-budget and window-tuned gates in 7/\allowbreak{}10 to 10/\allowbreak{}10 scenes.
+\item Exploratory three-site transfer insights (Tier L; Section 7): Same-camera negative-pair calibration suppresses frozen-transfer false topology edges (lin\_all null FPs 21/\allowbreak{}38 to 1/\allowbreak{}38 on site-JN) and improves site-SH learned F1 (0.429 to 0.625), while exposing self-edge dilution on sparse yards (site-JN 52/\allowbreak{}57 self-edges dropping full recall to 0/\allowbreak{}7 vs plain recurrent recovery 1/\allowbreak{}1). Across the Stage-3 186-pair blinded audit (known-only pooled), additive priors recover the same +17 true hand-off gain over A01 as tuned gating while reducing false links (0 / \ensuremath{-}12 direct TP/\allowbreak{}FP difference; McNemar $p_{\mathrm{FP}} = 0.0227$).
 \end{enumerate}
 
 \section{Related work}
@@ -113,7 +126,7 @@ This study makes four contributions:
 
 \label{sec:2.1}
 
-Early multi-camera tracking formulated cross-camera appearance and transit-time likelihoods in Bayesian or joint scoring frameworks \cite{HuangRussell1997,KettnakerZabih1999,Javed2003Disjoint}, and unsupervised methods inferred transition links without identity labels \cite{Tieu2005StatDep,Gilbert2008CVIU,Loy2010IJCV}. Subsequent approaches learn camera/zone topology jointly with re-identification from unlabelled tracklets \cite{Cho2019CVIU,ChoYoon2019PRL}, infer logical graphs \cite{Cheng2023TNNLS_CPGCN}, or estimate self-supervised camera link models from pseudo-labels \cite{Lin2024SelfSupCLM,Lin2025EASE_usage} (\cite{Hsu2021TCLM} uses ground-truth IDs), alongside unsupervised spatio-temporal ReID priors \cite{Lv2018TFusion,Li2020JVTC,Wu2021MGH}. Inferring topology or transit priors without identity supervision is thus well established; here, pseudo-label EM serves purely as one level of the topology-source factor (Section 3.2).
+Early multi-camera tracking formulated cross-camera appearance and transit-time likelihoods in Bayesian or joint scoring frameworks \cite{HuangRussell1997,KettnakerZabih1999,Javed2003Disjoint}, and unsupervised methods inferred transition links without identity labels \cite{Tieu2005StatDep,Gilbert2008CVIU,Loy2010IJCV}. Subsequent approaches learn camera/\allowbreak{}zone topology jointly with re-identification from unlabelled tracklets \cite{Cho2019CVIU,ChoYoon2019PRL}, infer logical graphs \cite{Cheng2023TNNLS_CPGCN}, or estimate self-supervised camera link models from pseudo-labels \cite{Lin2024SelfSupCLM,Lin2025EASE_usage} (\cite{Hsu2021TCLM} uses ground-truth IDs), alongside unsupervised spatio-temporal ReID priors \cite{Lv2018TFusion,Li2020JVTC,Wu2021MGH}. Inferring topology or transit priors without identity supervision is thus well established; here, pseudo-label EM serves purely as one level of the topology-source factor (Section 3.2).
 
 \subsection{Same network and benchmark people tracking}
 
@@ -128,9 +141,10 @@ On MTMMC \cite{Woo2024MTMMC}, ARGOS extracts a topology graph from ground-truth 
 \begin{table*}[tbp]
 \centering
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{\textbf{Panel (a):} Spatio-temporal priors in 54 non-retracted method-read corpus entries by prior source, fusion rule, and presence of a hard-versus-soft comparison (archival verification and search bounds in Supplementary S1).}
 \label{tab:table1}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
 \begin{tabular}{lrrrrrrrrr}
 \toprule
 Prior category and source & Entries & Hard gate / window & Soft mult. / Bayesian & Mixed & Learned fusion & Pure additive (no gate) & No prior & Unstated & Hard vs soft compared \\
@@ -146,24 +160,26 @@ No spatio-temporal or geometric prior & 3 & 0 & 0 & 0 & 0 & 0 & 3 & 0 & 0 \\
 \end{adjustbox}
 \end{table*}
 
-Panel (a) classifies the 54 non-retracted studies examined at method-level depth: 19 use hard gating, 9 use multiplicative/Bayesian fusion, 19 use mixed rules, and 3 report explicit hard-versus-soft comparisons within the coded taxonomy \cite{Hsu2021TCLM,Dietlmeier2022TemporalConstraints,Li2019DiDiSoftTime}. Pure additive topology priors without candidate elimination do not appear alone in topology-based entries; instead, additive scoring terms appear only inside mixed systems \cite{Lin2024SelfSupCLM,Lin2025EASE_usage,Specker2022EUSIPCO} (plus two pure-additive geometry works \cite{Yoshida2024CVPRW_OSC,Yang2024CVPRW_AIC}). Panel (b) lists the five closest partial comparisons---three method-coded hard-vs-soft/threshold comparisons alongside two adjacent soft/prose comparisons---showing that each changes prior source, candidate set, or functional form alongside usage.
+Panel (a) classifies the 54 non-retracted studies examined at method-level depth: 19 use hard gating, 9 use multiplicative/\allowbreak{}Bayesian fusion, 19 use mixed rules, and 3 report explicit hard-versus-soft comparisons within the coded taxonomy \cite{Hsu2021TCLM,Dietlmeier2022TemporalConstraints,Li2019DiDiSoftTime}. Pure additive topology priors without candidate elimination do not appear alone in topology-based entries; instead, additive scoring terms appear only inside mixed systems \cite{Lin2024SelfSupCLM,Lin2025EASE_usage,Specker2022EUSIPCO} (plus two pure-additive geometry works \cite{Yoshida2024CVPRW_OSC,Yang2024CVPRW_AIC}). Panel (b) lists the five closest partial comparisons---three method-coded hard-vs-soft/\allowbreak{}threshold comparisons alongside two adjacent soft/\allowbreak{}prose comparisons---showing that each changes prior source, candidate set, or functional form alongside usage.
 
 \begin{table}[htbp]
 \centering
 \footnotesize
 \caption*{\textbf{Table 1, panel (b).} Closest partial comparisons; each varies at least one extra design factor alongside usage.}
 \label{tab:table1b}
-\begin{tabular}{p{0.18\columnwidth}p{0.27\columnwidth}p{0.40\columnwidth}}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
+\begin{tabular}{L{0.20\linewidth}L{0.28\linewidth}L{0.44\linewidth}}
 \toprule
 Study & What is compared & Extra confound \\
 \midrule
 \cite{Dietlmeier2022TemporalConstraints} & soft temporal prior vs hard window & soft prior applied inside a hard 0--30 min gate \\
 \cite{Wang2019stReID} & raw product vs logistic smoothing & both arms use soft multiplicative scoring \\
 \cite{Li2019DiDiSoftTime} & strict vs relaxed time threshold & widens hard cutoff without additive rescoring \\
-\cite{Tang2019CityFlow} & time/distance ratio re-ranking vs gated matching & prior source and transition model change; no tuning budget; vehicles \\
+\cite{Tang2019CityFlow} & time/\allowbreak{}distance ratio re-ranking vs gated matching & prior source and transition model change; no tuning budget; vehicles \\
 \cite{Lin2024SelfSupCLM} & learned prior vs hand-annotated hard windows & prose only; prior source changes with usage; no split stated \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 Additional works test topology against no prior \cite{Cho2019CVIU,Cheng2023TNNLS_CPGCN,Lin2025EASE_usage}, sweep hard range parameters \cite{Cheng2023TNNLS_CPGCN}, pair gating with query expansion \cite{Kim2026CIM}, or adjust penalties inside fixed hard adjacency on synthetic crowds \cite{Specker2022EUSIPCO}. Our tuned gate belongs in the mixed category: it filters candidates strictly inside topology windows while weighting appearance and prior score via $\alpha$ (Section 3.5).
@@ -172,7 +188,7 @@ Additional works test topology against no prior \cite{Cho2019CVIU,Cheng2023TNNLS
 
 \label{sec:2.4}
 
-Among construction tracking studies read at method depth, cross-camera links rely on visual appearance with a fixed 60 s time limit \cite{Cheng2022WorkerReIDPPE,Kim2026DualStageGraph}, geometric epipolar lines on sites or factories \cite{Zhang2018MultiViewMatchingISARC,KonstantinouBrilakis2018MatchingAcrossViews}, multi-cue heuristics \cite{Li2026_ISARC_HRC}, or manual building-floor adjacency without transit times \cite{Ryu2025EC3CameraNetwork}. Recent construction articles retrieved through targeted 2018--2026 database searches---including ASCE 3D worker triangulation via ReID \cite{Zhang2021JCCE}, multi-camera excavator/site tracking \cite{Ahn2026ExcavatorMultiCamera,KimChi2020MultiCameraEarthmoving,ZhangWu2026IdentityAwareJCEM}, message passing \cite{Khan2026MessagePassing,Wang2025DisjointTransport}, unified ReID \cite{Liu2026UnifiedConstructionReID}, multi-camera SORT \cite{Jeon2024MPSORT}, and spatiotemporal fusion \cite{Zhao2026AEI}---remain outside Panel (a)'s full-text count under paywalled abstract/title search bounds (Supplementary S1), with none reporting a controlled test isolating additive versus gated topology usage.
+Among construction tracking studies read at method depth, cross-camera links rely on visual appearance with a fixed 60 s time limit \cite{Cheng2022WorkerReIDPPE,Kim2026DualStageGraph}, geometric epipolar lines on sites or factories \cite{Zhang2018MultiViewMatchingISARC,KonstantinouBrilakis2018MatchingAcrossViews}, multi-cue heuristics \cite{Li2026_ISARC_HRC}, or manual building-floor adjacency without transit times \cite{Ryu2025EC3CameraNetwork}. Recent construction articles retrieved through targeted 2018--2026 database searches---including ASCE 3D worker triangulation via ReID \cite{Zhang2021JCCE}, multi-camera excavator/\allowbreak{}site tracking \cite{Ahn2026ExcavatorMultiCamera,KimChi2020MultiCameraEarthmoving,ZhangWu2026IdentityAwareJCEM}, message passing \cite{Khan2026MessagePassing,Wang2025DisjointTransport}, unified ReID \cite{Liu2026UnifiedConstructionReID}, multi-camera SORT \cite{Jeon2024MPSORT}, and spatiotemporal fusion \cite{Zhao2026AEI}---remain outside Panel (a)'s full-text count under paywalled abstract/\allowbreak{}title search bounds (Supplementary S1), with none reporting a controlled test isolating additive versus gated topology usage.
 
 \subsection{Evaluation practice}
 
@@ -184,7 +200,7 @@ Optimizing tuning choices on evaluation sets inflates performance \cite{Cawley20
 
 \label{sec:3}
 
-The compared arms share identical entry/exit zones, fitted transition topology, tracklet features, and Hungarian solver, differing only in candidate-set admission and how the topology prior scores each candidate pair (Fig. 2). Unequal tuning budgets are documented in Section 4.2 and balanced in Round-1 controls (Section 6.8).
+The compared arms share identical entry/\allowbreak{}exit zones, fitted transition topology, tracklet features, and Hungarian solver, differing only in candidate-set admission and how the topology prior scores each candidate pair (Fig. 2). Unequal tuning budgets are documented in Section 4.2 and balanced in Round-1 controls (Section 6.8).
 
 \begin{figure*}[tbp]
 \centering
@@ -213,7 +229,7 @@ Four topology sources enter the factor design:
 \item Learned topology (pseudo-label EM): Uses zero GT identities during graph construction. Iteration E0 links history scenes via appearance baseline A01 ($s_0$); M fits zones and $\mathcal{T}$; E re-associates history scenes using additive scoring ($s_0, \lambda$) for $n_{\mathrm{iter}} \in \{0,1,2\}$ steps. Fitting flags, $s_0$, $n_{\mathrm{iter}}$, $\lambda$, and $\theta$ are selected via tune IDF1 (pre-test nested selection on preliminary grids yielded 0.6430 vs 0.6490 across two grid versions).
 \item Oracle topology: Fits the exact same M step directly on GT worker identities (supervised upper reference).
 \item Cho (2019) re-implementation \cite{Cho2019CVIU}: Alternates iterative per-camera-pair Gaussian transit windows over high-confidence matches, substituting $\exp(-\lVert\mathbf{x}_a-\mathbf{x}_b\rVert_2)$ inside windows instead of random forests and omitting online adaptation. Unspecified discrete settings in \cite{Cho2019CVIU} use 1.0 s bins (main comparisons) and 3 s bins (pre-specified sensitivity); additive variants set $g_{ab}$ to the binary window indicator.
-\item Lin (2024/2025) re-implementation \cite{Lin2024SelfSupCLM}: Pre-matches tracklets by cosine appearance, retains one dominant zone pair per ordered camera pair, and weights KDE transit density alongside cosine appearance using shared zones and Hungarian linking. Because MTMMC has no declared adjacency graph, we evaluate both Lin all (all ordered camera pairs) and Lin gt (camera-level M-step GT adjacency including overlaps with count $\geq 3$ and $p_e \geq 0.05$); additive variants set $g_{ab}$ to peak-normalized KDE density.
+\item Lin (2024/\allowbreak{}2025) re-implementation \cite{Lin2024SelfSupCLM}: Pre-matches tracklets by cosine appearance, retains one dominant zone pair per ordered camera pair, and weights KDE transit density alongside cosine appearance using shared zones and Hungarian linking. Because MTMMC has no declared adjacency graph, we evaluate both Lin all (all ordered camera pairs) and Lin gt (camera-level M-step GT adjacency including overlaps with count $\geq 3$ and $p_e \geq 0.05$); additive variants set $g_{ab}$ to peak-normalized KDE density.
 \end{itemize}
 
 \subsection{Appearance baseline A01 and candidate admission}
@@ -234,7 +250,7 @@ A_{ab} = \begin{cases} w_p\, p_e + w_t\, \tau_e(\Delta t_{ab}) & \text{if } e \i
 \end{equation*}
 
 
-For topology source term $g_{ab} \in [0, 1]$ ($g_{ab} = A_{ab}$ for learned/oracle), the full-candidate additive prior (hereafter additive prior or additive scoring) scores every pair in $\mathcal{C}$ as:
+For topology source term $g_{ab} \in [0, 1]$ ($g_{ab} = A_{ab}$ for learned/\allowbreak{}oracle), the full-candidate additive prior (hereafter additive prior or additive scoring) scores every pair in $\mathcal{C}$ as:
 
 
 \begin{equation*}
@@ -286,7 +302,7 @@ MTMMC factory worker scenes are recorded at 23 fps across 16 cameras \cite{Woo20
 \footnotesize
 \caption{Factor design across 27 pre-specified association rows per camera set (cams11, cams16); Lin gt uses GT camera adjacency.}
 \label{tab:table2}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
 \begin{tabular}{llllr}
 \toprule
 Row group & Topology source & Score rule & Protocol & Rows \\
@@ -319,29 +335,29 @@ To keep pre-specified inference cleanly isolated from exploratory and peer-revie
 \footnotesize
 \caption{Six-tier evidence taxonomy separating confirmatory verdicts from descriptive, predicted-front-end, peer-review control, and external construction-site analyses.}
 \label{tab:table3}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
-\begin{tabular}{llll}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
+\begin{tabular}{lL{0.214\linewidth}L{0.463\linewidth}L{0.204\linewidth}}
 \toprule
 Tier & Evidence category & Scope and inferential status & Where reported \\
 \midrule
-C & Confirmatory pre-specified test & Single frozen MTMMC GT-tracklet run (s14/s17/s19), 30 s block BCa ($B = 1{,}000$), mechanical verdict script; non-blindness disclosed in Section 4.4. & Section 5 \\
+C & Confirmatory pre-specified test & Single frozen MTMMC GT-tracklet run (s14/\allowbreak{}s17/\allowbreak{}s19), 30 s block BCa ($B = 1{,}000$), mechanical verdict script; non-blindness disclosed in Section 4.4. & Section 5 \\
 D & Pre-specified secondary / co-reported & Co-reported test hand-off F1, \ensuremath{\alpha} = 0.60 gates, history curves, and system-level contrasts; decides zero confirmatory claims. & Section 5, Supplementary S7 \\
-P & Pre-test \& exploratory tune/dev & Pre-test placebo, tune sensitivity grid, topology deletion, and synthetic clock offsets on MTMMC tune scenes (m4-sym-v1, m4-clock-v1). & Sections 6.1--6.6, Supplementary S2, S4 \\
+P & Pre-test \& exploratory tune/\allowbreak{}dev & Pre-test placebo, tune sensitivity grid, topology deletion, and synthetic clock offsets on MTMMC tune scenes (m4-sym-v1, m4-clock-v1). & Sections 6.1--6.6, Supplementary S2, S4 \\
 T & Post-hoc predicted front end \& test compilations & Untuned YOLO11l + ByteTrack evaluation on tune + dev (subject to duplicate GT credit and within-camera link majority) and test-run compilations. & Section 6.7, Appendix A, Supplementary S3, S6 \\
-R & Round-1 peer-review post-hoc test controls & Pure gate ($\alpha = 1.0$), symmetric topology selection, 140-cell budget match, candidate-vs-scoring $2 \times 2$, $w_p$ sweep, IDTP/OOW decomposition, 10-scene LOSO-10, Holm/BH-FDR multiplicity ($B = 10{,}000$), s17 counterfactual. & Section 6.8, Appendix A, Supplementary S6, S8 \\
+R & Round-1 peer-review post-hoc test controls & Pure gate ($\alpha = 1.0$), symmetric topology selection, 140-cell budget match, candidate-vs-scoring $2 \times 2$, $w_p$ sweep, IDTP/\allowbreak{}OOW decomposition, 10-scene LOSO-10, Holm/\allowbreak{}BH-FDR multiplicity ($B = 10{,}000$), s17 counterfactual. & Section 6.8, Appendix A, Supplementary S6, S8 \\
 L & External exploratory construction-site study & Three unlabelled working sites (25 active cameras), Stage-2 empirical transition graphs and Stage-3 100\% blinded pairwise census; no site-wide GT IDs or IDF1. & Section 7, Appendix B, Supplementary S8 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table*}
 
-For Tier C verdicts, global pooled test IDF1 differences are paired across 30 s temporal blocks within scenes using BCa 95\% confidence intervals ($B = 1{,}000$, seed 0; holding per-scene ID matching fixed per row, falling back to basic bootstrap if BCa quantiles fail; re-matched IDF1 sensitivity reported post hoc in Supplementary S6) \cite{Kunsch1989BlockBootstrap,Efron1987BCa}. A contrast is judged robustly higher if its 95\% interval excludes 0 cleanly above zero and all three test scenes are positive (lower mirrored; not distinguishable if one half fails, noting "interval excludes 0, scenes inconsistent" when 95\% CI excludes 0 but scenes disagree in sign). Non-inferiority \cite{Piaggio2012CONSORTNI} ($\delta = 0.010$) assigns not worse than when the lower 95\% bound exceeds $-\delta$, rejected if robustly lower, and undetermined otherwise; any interval within 0.002 of zero or $-\delta$ is flagged borderline. All 36 confirmatory comparisons $\times 2$ metrics are reported unadjusted in Section 5, with $B = 10{,}000$ Holm/Benjamini--Hochberg multiplicity controls audited in Section 6.8 (Supplementary S6). Three scenes provide no cluster/scene-level Wald inference (two-sided 3-scene sign $p = 0.25$, one-sided $p = 0.125$) \cite{CameronGelbachMiller2008}.
+For Tier C verdicts, global pooled test IDF1 differences are paired across 30 s temporal blocks within scenes using BCa 95\% confidence intervals ($B = 1{,}000$, seed 0; holding per-scene ID matching fixed per row, falling back to basic bootstrap if BCa quantiles fail; re-matched IDF1 sensitivity reported post hoc in Supplementary S6) \cite{Kunsch1989BlockBootstrap,Efron1987BCa}. A contrast is judged robustly higher if its 95\% interval excludes 0 cleanly above zero and all three test scenes are positive (lower mirrored; not distinguishable if one half fails, noting "interval excludes 0, scenes inconsistent" when 95\% CI excludes 0 but scenes disagree in sign). Non-inferiority \cite{Piaggio2012CONSORTNI} ($\delta = 0.010$) assigns not worse than when the lower 95\% bound exceeds $-\delta$, rejected if robustly lower, and undetermined otherwise; any interval within 0.002 of zero or $-\delta$ is flagged borderline. All 36 confirmatory comparisons $\times 2$ metrics are reported unadjusted in Section 5, with $B = 10{,}000$ Holm/\allowbreak{}Benjamini--Hochberg multiplicity controls audited in Section 6.8 (Supplementary S6). Three scenes provide no cluster/\allowbreak{}scene-level Wald inference (two-sided 3-scene sign $p = 0.25$, one-sided $p = 0.125$) \cite{CameronGelbachMiller2008}.
 
 \subsection{Blindness and protocol disclosures}
 
 \label{sec:4.4}
 
-Association rules were committed locally before test execution (commit b8ebe1d), with post-run public archival at github.com/LeoAKALiu/cnt-topology-mct (release v1.0.0, SHA-256 provenance digests anchoring commits 4a3f458 and b8ebe1d; companion dataset archive DOI 10.5281/zenodo.24678082; see Declarations). Test evaluation was not strictly blind: eight historical M3 test configurations (A00--A07, Supplementary S5), two intermediate 2\ensuremath{\times}2 ablations, and five self-check runs had previously inspected test scenes, exposing the direction of Claim 1b via earlier variants A05--A07; additionally, s17 GT overlap deduplication, cams11 exclusion choices, and evaluator bounds consulted test metadata prior to association. A post-hoc s17 counterfactual across four GT-cleaning variants (Section 6.8, Supplementary S6) shows max $|\Delta\mathrm{IDF1}| = 0.000437$ and zero verdict changes. Hand-off F1---defined over consecutive cross-camera tracklets of the same GT identity---is pre-specified purely as Tier D co-reported context. Finally, Claim 1 wording is presented per cell without the informal phrase "when the topology is incomplete" after Claim 1c turned out not distinguishable and oracle favored gating in cams11 full (Section 5); no numerical verdict changes.
+Association rules were committed locally before test execution (commit b8ebe1d), with post-run public archival at github.com/\allowbreak{}LeoAKALiu/\allowbreak{}cnt-topology-mct (release v1.0.0, SHA-256 provenance digests anchoring commits 4a3f458 and b8ebe1d; companion dataset archive DOI 10.5281/\allowbreak{}zenodo.24678082; see Declarations). Test evaluation was not strictly blind: eight historical M3 test configurations (A00--A07, Supplementary S5), two intermediate 2\ensuremath{\times}2 ablations, and five self-check runs had previously inspected test scenes, exposing the direction of Claim 1b via earlier variants A05--A07; additionally, s17 GT overlap deduplication, cams11 exclusion choices, and evaluator bounds consulted test metadata prior to association. A post-hoc s17 counterfactual across four GT-cleaning variants (Section 6.8, Supplementary S6) shows max $|\Delta\mathrm{IDF1}| = 0.000437$ and zero verdict changes. Hand-off F1---defined over consecutive cross-camera tracklets of the same GT identity---is pre-specified purely as Tier D co-reported context. Finally, Claim 1 wording is presented per cell without the informal phrase "when the topology is incomplete" after Claim 1c turned out not distinguishable and oracle favored gating in cams11 full (Section 5); no numerical verdict changes.
 
 \section{Confirmatory results}
 
@@ -365,9 +381,9 @@ Fig. 4 plots pooled test IDF1 across all arms and cells, and \textbf{Table 4} re
 \begin{table*}[tbp]
 \centering
 \footnotesize
-\caption{Pooled test IDF1 and co-reported hand-off precision, recall, and F1 across full (primary) and plain (secondary) protocols on cams11 and cams16 (GT tracklet front end, same-network tuned values; Tier C/D). Lin gt uses GT camera adjacency; zero association (a00) predicts no hand-off links, leaving hand-off precision undefined (---).}
+\caption{Pooled test IDF1 and co-reported hand-off precision, recall, and F1 across full (primary) and plain (secondary) protocols on cams11 and cams16 (GT tracklet front end, same-network tuned values; Tier C/\allowbreak{}D). Lin gt uses GT camera adjacency; zero association (a00) predicts no hand-off links, leaving hand-off precision undefined (---).}
 \label{tab:table4}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
 \begin{tabular}{lllll}
 \toprule
 Row & cams11 IDF1 & cams11 hand-off P / R / F1 & cams16 IDF1 & cams16 hand-off P / R / F1 \\
@@ -408,7 +424,7 @@ Lin gt, native, plain & 0.6071 & 0.4189 / 0.1968 / 0.2678 & 0.3932 & 0.2866 / 0.
 
 \label{sec:5.2}
 
-Fig. 5 plots 30 s block BCa confidence intervals against the \ensuremath{-}0.010 non-inferiority margin \cite{Piaggio2012CONSORTNI}, and \textbf{Table 5} lists all pre-specified verdicts. Exactly four rows hit the 0.002 boundary flag across the entire test suite: Claim 1a (cams11 full robust lower bound +0.0003), learned + additive minus Cho (1.0 s) + additive (cams16 full lower bound +0.0001; cams11 plain non-inferiority lower bound \ensuremath{-}0.0099 against \ensuremath{-}0.010, leaving Claim 2 undetermined via Lin all/Lin gt), plus the Tier D co-reported comparison learned + additive minus fixed \ensuremath{\alpha} = 0.60 gate in cams11 full (+0.0185, [+0.0020, +0.0341], lower bound +0.00198 < 0.002).
+Fig. 5 plots 30 s block BCa confidence intervals against the \ensuremath{-}0.010 non-inferiority margin \cite{Piaggio2012CONSORTNI}, and \textbf{Table 5} lists all pre-specified verdicts. Exactly four rows hit the 0.002 boundary flag across the entire test suite: Claim 1a (cams11 full robust lower bound +0.0003), learned + additive minus Cho (1.0 s) + additive (cams16 full lower bound +0.0001; cams11 plain non-inferiority lower bound \ensuremath{-}0.0099 against \ensuremath{-}0.010, leaving Claim 2 undetermined via Lin all/\allowbreak{}Lin gt), plus the Tier D co-reported comparison learned + additive minus fixed \ensuremath{\alpha} = 0.60 gate in cams11 full (+0.0185, [+0.0020, +0.0341], lower bound +0.00198 < 0.002).
 
 \begin{figure*}[tbp]
 \centering
@@ -422,8 +438,8 @@ Fig. 5 plots 30 s block BCa confidence intervals against the \ensuremath{-}0.010
 \footnotesize
 \caption{Per-cell confirmatory verdicts on fixed-match IDF1 (30 s block BCa, non-inferiority margin 0.010, GT tracklet front end, same-network tuned values; Tier C). Note: "interval excludes 0, scenes inconsistent" indicates that the 95\% CI excludes zero while test scenes disagree in sign, yielding not distinguishable under the pre-specified robust rule.}
 \label{tab:table5}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
-\begin{tabular}{lllll}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
+\begin{tabular}{L{0.256\linewidth}L{0.167\linewidth}L{0.141\linewidth}L{0.217\linewidth}l}
 \toprule
 Claim & cams11 full & cams11 plain & cams16 full & cams16 plain \\
 \midrule
@@ -444,13 +460,13 @@ Reference: Oracle + additive \ensuremath{-} oracle + tuned gate & lower & higher
 
 \label{sec:5.3}
 
-On Claim 1a, learned + additive prior is not worse than A01 (margin 0.010) in cams11 full (+0.0261 [+0.0003, +0.0498], 3/3 scenes; robust higher, borderline), cams16 full (+0.0272 [+0.0176, +0.0372], 3/3), and cams16 plain (+0.0195 [+0.0084, +0.0302], 3/3), and undetermined in cams11 plain (\ensuremath{-}0.0040 [\ensuremath{-}0.0153, +0.0071], 1/3). On non-blind Claim 1b, learned + tuned gate is higher than A01 in cams11 full (+0.0309 [+0.0056, +0.0506], 3/3), lower in cams11 plain (\ensuremath{-}0.0279 [\ensuremath{-}0.0425, \ensuremath{-}0.0153], 0/3), and not distinguishable in cams16 full (\ensuremath{-}0.0227 [\ensuremath{-}0.0359, \ensuremath{-}0.0099], 1/3 positive: interval excludes 0, scenes inconsistent) and cams16 plain (\ensuremath{-}0.0092 [\ensuremath{-}0.0232, +0.0031], 1/3). Against pre-specified directional expectations, 1a held non-inferior in cams11 full, whereas cams16 full realized roughly half to 60\% of the tune-split gaps (+0.0272 test vs +0.0516 / +0.0427 standard/nested tune).
+On Claim 1a, learned + additive prior is not worse than A01 (margin 0.010) in cams11 full (+0.0261 [+0.0003, +0.0498], 3/\allowbreak{}3 scenes; robust higher, borderline), cams16 full (+0.0272 [+0.0176, +0.0372], 3/\allowbreak{}3), and cams16 plain (+0.0195 [+0.0084, +0.0302], 3/\allowbreak{}3), and undetermined in cams11 plain (\ensuremath{-}0.0040 [\ensuremath{-}0.0153, +0.0071], 1/\allowbreak{}3). On non-blind Claim 1b, learned + tuned gate is higher than A01 in cams11 full (+0.0309 [+0.0056, +0.0506], 3/\allowbreak{}3), lower in cams11 plain (\ensuremath{-}0.0279 [\ensuremath{-}0.0425, \ensuremath{-}0.0153], 0/\allowbreak{}3), and not distinguishable in cams16 full (\ensuremath{-}0.0227 [\ensuremath{-}0.0359, \ensuremath{-}0.0099], 1/\allowbreak{}3 positive: interval excludes 0, scenes inconsistent) and cams16 plain (\ensuremath{-}0.0092 [\ensuremath{-}0.0232, +0.0031], 1/\allowbreak{}3). Against pre-specified directional expectations, 1a held non-inferior in cams11 full, whereas cams16 full realized roughly half to 60\% of the tune-split gaps (+0.0272 test vs +0.0516 / +0.0427 standard/\allowbreak{}nested tune).
 
 \subsection{Additive prior vs tuned window gate (1c and oracle reference)}
 
 \label{sec:5.4}
 
-Under the learned topology, additive scoring yields higher test IDF1 than the tuned window gate in cams11 plain (+0.0239 [+0.0108, +0.0389], 3/3), cams16 full (+0.0499 [+0.0355, +0.0640], 3/3), and cams16 plain (+0.0287 [+0.0139, +0.0457], 3/3), and is not distinguishable in cams11 full (\ensuremath{-}0.0048 [\ensuremath{-}0.0202, +0.0099], 1/3). On the GT oracle topology, additive scoring shows higher IDF1 in cams11 plain (+0.0191 [+0.0086, +0.0303], 3/3), cams16 full (+0.0281 [+0.0116, +0.0443], 3/3), and cams16 plain (+0.0459 [+0.0337, +0.0581], 3/3), whereas tuned gating achieves higher IDF1 in cams11 full (\ensuremath{-}0.0309 [\ensuremath{-}0.0491, \ensuremath{-}0.0127], 0/3). These Tier C contrasts reflect both search-budget differences (Section 4.2) and candidate restriction (Section 3.5), decomposed further under equal budgets and fixed candidate sets in Section 6.8.
+Under the learned topology, additive scoring yields higher test IDF1 than the tuned window gate in cams11 plain (+0.0239 [+0.0108, +0.0389], 3/\allowbreak{}3), cams16 full (+0.0499 [+0.0355, +0.0640], 3/\allowbreak{}3), and cams16 plain (+0.0287 [+0.0139, +0.0457], 3/\allowbreak{}3), and is not distinguishable in cams11 full (\ensuremath{-}0.0048 [\ensuremath{-}0.0202, +0.0099], 1/\allowbreak{}3). On the GT oracle topology, additive scoring shows higher IDF1 in cams11 plain (+0.0191 [+0.0086, +0.0303], 3/\allowbreak{}3), cams16 full (+0.0281 [+0.0116, +0.0443], 3/\allowbreak{}3), and cams16 plain (+0.0459 [+0.0337, +0.0581], 3/\allowbreak{}3), whereas tuned gating achieves higher IDF1 in cams11 full (\ensuremath{-}0.0309 [\ensuremath{-}0.0491, \ensuremath{-}0.0127], 0/\allowbreak{}3). These Tier C contrasts reflect both search-budget differences (Section 4.2) and candidate restriction (Section 3.5), decomposed further under equal budgets and fixed candidate sets in Section 6.8.
 
 \subsection{Self-supervised topology baselines (Claims 2 and 2w)}
 
@@ -462,7 +478,7 @@ Under shared additive scoring, learned EM is not worse than Cho (1.0 s and 3 s; 
 
 \label{sec:5.6}
 
-Oracle + additive yields higher IDF1 than A01 in all four cells (3/3 scenes each): +0.0835 [+0.0618, +0.1032] (cams11 full), +0.0184 [+0.0074, +0.0320] (cams11 plain), +0.0591 [+0.0466, +0.0740] (cams16 full), and +0.0194 [+0.0108, +0.0289] (cams16 plain). Learned EM sits reliably below this supervised oracle upper bound in cams11 full (\ensuremath{-}0.0574 [\ensuremath{-}0.0764, \ensuremath{-}0.0376], 0/3), cams11 plain (\ensuremath{-}0.0224 [\ensuremath{-}0.0369, \ensuremath{-}0.0109], 0/3), and cams16 full (\ensuremath{-}0.0319 [\ensuremath{-}0.0460, \ensuremath{-}0.0190], 0/3), and is not distinguishable in cams16 plain (+0.0001 [\ensuremath{-}0.0099, +0.0099], 1/3).
+Oracle + additive yields higher IDF1 than A01 in all four cells (3/\allowbreak{}3 scenes each): +0.0835 [+0.0618, +0.1032] (cams11 full), +0.0184 [+0.0074, +0.0320] (cams11 plain), +0.0591 [+0.0466, +0.0740] (cams16 full), and +0.0194 [+0.0108, +0.0289] (cams16 plain). Learned EM sits reliably below this supervised oracle upper bound in cams11 full (\ensuremath{-}0.0574 [\ensuremath{-}0.0764, \ensuremath{-}0.0376], 0/\allowbreak{}3), cams11 plain (\ensuremath{-}0.0224 [\ensuremath{-}0.0369, \ensuremath{-}0.0109], 0/\allowbreak{}3), and cams16 full (\ensuremath{-}0.0319 [\ensuremath{-}0.0460, \ensuremath{-}0.0190], 0/\allowbreak{}3), and is not distinguishable in cams16 plain (+0.0001 [\ensuremath{-}0.0099, +0.0099], 1/\allowbreak{}3).
 
 \subsection{Hand-off F1 and metric divergence vs IDF1 (Tier D)}
 
@@ -474,12 +490,12 @@ Co-reported hand-off F1 decides zero claims (Fig. 5b). Learned + additive exceed
 
 \label{sec:5.8}
 
-Holding hyperparameters frozen over $k \in \{1, 2, 4, 6\}$ tune-scene history subsets (Fig. 6, job means unweighted across scenes), cams16 full IDF1 differences over A01 fall from +0.0281 ($k = 6$) to +0.0108 ($k = 1$) for learned + additive and drop much more sharply from \ensuremath{-}0.0196 ($k = 6$) to \ensuremath{-}0.0870 ($k = 1$) for learned + tuned gate, while per-scene camera-edge F1 falls from 0.788 to 0.559. History length captures combined sample-size and parameter-mismatch effects rather than pure topology sparsity; pre-test threshold-matching checks (0.90 vs 0.85 full, 0.85 vs 0.80 plain) and all secondary test tables (27 rows, system-level plain comparisons vs Cho/Lin native scoring, interval mismatches, and job counts) appear in Supplementary S6--S7.
+Holding hyperparameters frozen over $k \in \{1, 2, 4, 6\}$ tune-scene history subsets (Fig. 6, job means unweighted across scenes), cams16 full IDF1 differences over A01 fall from +0.0281 ($k = 6$) to +0.0108 ($k = 1$) for learned + additive and drop much more sharply from \ensuremath{-}0.0196 ($k = 6$) to \ensuremath{-}0.0870 ($k = 1$) for learned + tuned gate, while per-scene camera-edge F1 falls from 0.788 to 0.559. History length captures combined sample-size and parameter-mismatch effects rather than pure topology sparsity; pre-test threshold-matching checks (0.90 vs 0.85 full, 0.85 vs 0.80 plain) and all secondary test tables (27 rows, system-level plain comparisons vs Cho/\allowbreak{}Lin native scoring, interval mismatches, and job counts) appear in Supplementary S6--S7.
 
 \begin{figure*}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_history.pdf}
-\caption{Descriptive history-length curves over $k \in \{1, 2, 4, 6\}$ tune-scene subsets with frozen full-history thresholds (18/45/45/3 jobs; Tier D): (a) mean test IDF1 differences relative to A01; (b) learned camera-link precision, recall, and F1 measured against per-scene test GT transitions (edges with $\geq 3$ transitions).}
+\caption{Descriptive history-length curves over $k \in \{1, 2, 4, 6\}$ tune-scene subsets with frozen full-history thresholds (18/\allowbreak{}45/\allowbreak{}45/\allowbreak{}3 jobs; Tier D): (a) mean test IDF1 differences relative to A01; (b) learned camera-link precision, recall, and F1 measured against per-scene test GT transitions (edges with $\geq 3$ transitions).}
 \label{fig:fig6}
 \end{figure*}
 
@@ -493,7 +509,7 @@ All results in Sections 6.1--6.6 operate on the MTMMC GT tracklet front end (Tie
 
 \label{sec:6.1}
 
-Re-running frozen configurations on dev s01 reproduced committed outputs identically. In cams16 full, 42 of 53 learned camera edges match the 48 history GT edges ($\geq 3$ transitions, $p_e \geq 0.05$, excluding self-edges), vs 25/44 for Cho (1.0 s), 24/59 for Lin all, 42/42 for Lin gt (restricted to GT edges), and 48/51 for oracle (Fig. 7a). Across 117 shared zone transitions between learned and oracle graphs, fitted windows cluster near the diagonal and widen for overlapping pairs extending below 0 s (Fig. 7b).
+Re-running frozen configurations on dev s01 reproduced committed outputs identically. In cams16 full, 42 of 53 learned camera edges match the 48 history GT edges ($\geq 3$ transitions, $p_e \geq 0.05$, excluding self-edges), vs 25/\allowbreak{}44 for Cho (1.0 s), 24/\allowbreak{}59 for Lin all, 42/\allowbreak{}42 for Lin gt (restricted to GT edges), and 48/\allowbreak{}51 for oracle (Fig. 7a). Across 117 shared zone transitions between learned and oracle graphs, fitted windows cluster near the diagonal and widen for overlapping pairs extending below 0 s (Fig. 7b).
 
 \begin{figure*}[tbp]
 \centering
@@ -502,7 +518,7 @@ Re-running frozen configurations on dev s01 reproduced committed outputs identic
 \label{fig:fig7}
 \end{figure*}
 
-Candidate-set restriction explains how scores diverge (Fig. 8). Whereas additive arms score all 961,688 A01 pairs on cams16 full (retaining 0.9938 of 1,132 GT hand-offs; 451/451 = 1.0000 on cams11), tuned gating admits only 12,330 learned and 10,979 oracle in-window pairs, cutting GT hand-off recall before matching to 0.6087 (learned) and 0.7429 (oracle; 0.5831 and 0.7849 on cams11; Fig. 8a). Within score distributions around each frozen $\theta$ (0.85 additive, 0.75 gate), non-matching pairs outnumber true matches overall while $\lambda\, g_{ab}$ lifts valid cross-camera matches across the threshold without discarding un-windowed links (Fig. 8b--d). Across the four workers changing cameras most often (workers 29, 19, 27, and 69; 81 ordered consecutive pairs = 75 cross-camera transitions + 6 re-entries; Fig. 9), A01, learned + additive, and learned + gate recover 26, 38, and 36 true links alongside 31, 23, and 20 wrong-worker next links (with worker 29's predicted cluster sequence illustrated in Fig. 10).
+Candidate-set restriction explains how scores diverge (Fig. 8). Whereas additive arms score all 961,688 A01 pairs on cams16 full (retaining 0.9938 of 1,132 GT hand-offs; 451/\allowbreak{}451 = 1.0000 on cams11), tuned gating admits only 12,330 learned and 10,979 oracle in-window pairs, cutting GT hand-off recall before matching to 0.6087 (learned) and 0.7429 (oracle; 0.5831 and 0.7849 on cams11; Fig. 8a). Within score distributions around each frozen $\theta$ (0.85 additive, 0.75 gate), non-matching pairs outnumber true matches overall while $\lambda\, g_{ab}$ lifts valid cross-camera matches across the threshold without discarding un-windowed links (Fig. 8b--d). Across the four workers changing cameras most often (workers 29, 19, 27, and 69; 81 ordered consecutive pairs = 75 cross-camera transitions + 6 re-entries; Fig. 9), A01, learned + additive, and learned + gate recover 26, 38, and 36 true links alongside 31, 23, and 20 wrong-worker next links (with worker 29's predicted cluster sequence illustrated in Fig. 10).
 
 \begin{figure*}[tbp]
 \centering
@@ -540,21 +556,22 @@ Moving tuned parameters by one grid step shows additive scoring less sensitive i
 \begin{table*}[tbp]
 \centering
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{Post-hoc parameter perturbation and common-threshold controls on the six MTMMC tune scenes (GT tracklets; Tier P). (a) One-step parameter perturbation drop from selected grid maximum and no-threshold gate comparison (\ensuremath{\alpha} fixed, \ensuremath{\theta} = 0; positive folds of 6 in parentheses).}
 \label{tab:table6}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
 \begin{tabular}{llllll}
 \toprule
 Topology & Cell & Drop, additive & Drop, tuned gate & Gate without threshold \ensuremath{-} A01 & Pre-specified band summary \\
 \midrule
-Learned & cams11 full & 0.039 & 0.026 & \ensuremath{-}0.002 (2/6) & not separated \\
-Learned & cams11 plain & 0.041 & 0.012 & \ensuremath{-}0.030 (0/6) & not separated \\
-Learned & cams16 full & 0.062 & 0.020 & \ensuremath{-}0.012 (1/6) & additive less sensitive \\
-Learned & cams16 plain & 0.047 & 0.012 & \ensuremath{-}0.013 (0/6) & not separated \\
-Oracle & cams11 full & 0.030 & 0.009 & +0.116 (6/6) & not separated (\ensuremath{\pm}2 step favors gate) \\
-Oracle & cams11 plain & 0.020 & 0.004 & +0.021 (5/6) & not separated \\
-Oracle & cams16 full & 0.058 & 0.017 & +0.031 (4/6) & not separated \\
-Oracle & oracle plain (cams16) & 0.030 & 0.001 & \ensuremath{-}0.024 (0/6) & additive less sensitive \\
+Learned & cams11 full & 0.039 & 0.026 & \ensuremath{-}0.002 (2/\allowbreak{}6) & not separated \\
+Learned & cams11 plain & 0.041 & 0.012 & \ensuremath{-}0.030 (0/\allowbreak{}6) & not separated \\
+Learned & cams16 full & 0.062 & 0.020 & \ensuremath{-}0.012 (1/\allowbreak{}6) & additive less sensitive \\
+Learned & cams16 plain & 0.047 & 0.012 & \ensuremath{-}0.013 (0/\allowbreak{}6) & not separated \\
+Oracle & cams11 full & 0.030 & 0.009 & +0.116 (6/\allowbreak{}6) & not separated (\ensuremath{\pm}2 step favors gate) \\
+Oracle & cams11 plain & 0.020 & 0.004 & +0.021 (5/\allowbreak{}6) & not separated \\
+Oracle & cams16 full & 0.058 & 0.017 & +0.031 (4/\allowbreak{}6) & not separated \\
+Oracle & oracle plain (cams16) & 0.030 & 0.001 & \ensuremath{-}0.024 (0/\allowbreak{}6) & additive less sensitive \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -563,21 +580,22 @@ Oracle & oracle plain (cams16) & 0.030 & 0.001 & \ensuremath{-}0.024 (0/6) & add
 \begin{table*}[tbp]
 \centering
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption*{\textbf{Table 6, panel (b).} (b) Equalized common-threshold control (\ensuremath{\lambda} frozen per arm, single shared threshold applied across 0.75--0.95; tune mean IDF1 diffs, positive folds of 6; Lin gt uses GT adjacency).}
 \label{tab:table6b}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
 \begin{tabular}{llllllll}
 \toprule
 Cell & Comparison (own frozen \ensuremath{\theta}\_A / \ensuremath{\theta}\_B) & Own frozen \ensuremath{\theta} & 0.75 & 0.80 & 0.85 & 0.90 & 0.95 \\
 \midrule
-cams11 full & Learned + add \ensuremath{-} A01 (0.90 / 0.85) & +0.026 (5/6) & +0.039 (6/6) & +0.002 (3/6) & +0.013 (5/6) & +0.047 (6/6) & +0.069 (6/6) \\
-cams11 full & Learned + add \ensuremath{-} Cho 1.0 s + add & +0.007 (4/6) & +0.042 (6/6) & \ensuremath{-}0.008 (2/6) & \ensuremath{-}0.006 (1/6) & +0.034 (6/6) & +0.065 (6/6) \\
-cams11 full & Learned + add \ensuremath{-} Lin gt + add & +0.011 (3/6) & +0.029 (6/6) & \ensuremath{-}0.001 (3/6) & \ensuremath{-}0.002 (2/6) & +0.031 (6/6) & +0.065 (6/6) \\
-cams11 plain & Learned + add \ensuremath{-} A01 (0.85 / 0.80) & +0.003 (5/6) & \ensuremath{-}0.010 (1/6) & \ensuremath{-}0.005 (3/6) & +0.019 (6/6) & +0.018 (6/6) & +0.002 (5/6) \\
-cams16 full & Learned + add \ensuremath{-} A01 (0.85 / 0.85) & +0.052 (6/6) & +0.033 (6/6) & +0.027 (6/6) & +0.052 (6/6) & +0.052 (6/6) & +0.026 (6/6) \\
-cams16 full & Learned + add \ensuremath{-} Cho 1.0 s + add & +0.024 (6/6) & +0.021 (5/6) & +0.008 (5/6) & +0.024 (6/6) & +0.029 (6/6) & +0.015 (6/6) \\
-cams16 full & Learned + add \ensuremath{-} Cho 3 s + add & +0.014 (6/6) & +0.004 (3/6) & \ensuremath{-}0.003 (3/6) & +0.014 (6/6) & +0.008 (4/6) & +0.005 (5/6) \\
-cams16 plain & Learned + add \ensuremath{-} A01 (0.85 / 0.80) & +0.021 (6/6) & +0.010 (6/6) & +0.008 (4/6) & +0.028 (6/6) & +0.025 (6/6) & +0.008 (6/6) \\
+cams11 full & Learned + add \ensuremath{-} A01 (0.90 / 0.85) & +0.026 (5/\allowbreak{}6) & +0.039 (6/\allowbreak{}6) & +0.002 (3/\allowbreak{}6) & +0.013 (5/\allowbreak{}6) & +0.047 (6/\allowbreak{}6) & +0.069 (6/\allowbreak{}6) \\
+cams11 full & Learned + add \ensuremath{-} Cho 1.0 s + add & +0.007 (4/\allowbreak{}6) & +0.042 (6/\allowbreak{}6) & \ensuremath{-}0.008 (2/\allowbreak{}6) & \ensuremath{-}0.006 (1/\allowbreak{}6) & +0.034 (6/\allowbreak{}6) & +0.065 (6/\allowbreak{}6) \\
+cams11 full & Learned + add \ensuremath{-} Lin gt + add & +0.011 (3/\allowbreak{}6) & +0.029 (6/\allowbreak{}6) & \ensuremath{-}0.001 (3/\allowbreak{}6) & \ensuremath{-}0.002 (2/\allowbreak{}6) & +0.031 (6/\allowbreak{}6) & +0.065 (6/\allowbreak{}6) \\
+cams11 plain & Learned + add \ensuremath{-} A01 (0.85 / 0.80) & +0.003 (5/\allowbreak{}6) & \ensuremath{-}0.010 (1/\allowbreak{}6) & \ensuremath{-}0.005 (3/\allowbreak{}6) & +0.019 (6/\allowbreak{}6) & +0.018 (6/\allowbreak{}6) & +0.002 (5/\allowbreak{}6) \\
+cams16 full & Learned + add \ensuremath{-} A01 (0.85 / 0.85) & +0.052 (6/\allowbreak{}6) & +0.033 (6/\allowbreak{}6) & +0.027 (6/\allowbreak{}6) & +0.052 (6/\allowbreak{}6) & +0.052 (6/\allowbreak{}6) & +0.026 (6/\allowbreak{}6) \\
+cams16 full & Learned + add \ensuremath{-} Cho 1.0 s + add & +0.024 (6/\allowbreak{}6) & +0.021 (5/\allowbreak{}6) & +0.008 (5/\allowbreak{}6) & +0.024 (6/\allowbreak{}6) & +0.029 (6/\allowbreak{}6) & +0.015 (6/\allowbreak{}6) \\
+cams16 full & Learned + add \ensuremath{-} Cho 3 s + add & +0.014 (6/\allowbreak{}6) & +0.004 (3/\allowbreak{}6) & \ensuremath{-}0.003 (3/\allowbreak{}6) & +0.014 (6/\allowbreak{}6) & +0.008 (4/\allowbreak{}6) & +0.005 (5/\allowbreak{}6) \\
+cams16 plain & Learned + add \ensuremath{-} A01 (0.85 / 0.80) & +0.021 (6/\allowbreak{}6) & +0.010 (6/\allowbreak{}6) & +0.008 (4/\allowbreak{}6) & +0.028 (6/\allowbreak{}6) & +0.025 (6/\allowbreak{}6) & +0.008 (6/\allowbreak{}6) \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -600,7 +618,7 @@ Symmetric topology selection ($V_{\mathrm{add}}$ vs $V_{\mathrm{gate}}$ under ne
 
 \label{sec:6.5}
 
-Synthetic inter-camera clock shifts within \ensuremath{\pm}2 s (MTMMC hardware clock drift unmeasured; Supplementary S4) leave every additive \ensuremath{-} tuned gate contrast and every cams16 baseline contrast intact (magnitudes within 0.019; 6 small sign flips in cams11 plain within \ensuremath{\pm}0.003). Across larger post-hoc offsets (6 seeds/condition, Fig. 12), those eight cams16 comparisons retain larger across 6/6 seeds at \ensuremath{\pm}5 s and persistent \ensuremath{\pm}10 s and in 0/6--4/6 seeds at \ensuremath{\pm}25 s, whereas additive \ensuremath{-} tuned gate maintains larger in 30/30 patterns across cams16 and cams11 plain and turns larger in 6/6 cams11 full patterns at \ensuremath{\pm}25 s where missing the shifted true window causes severe hard-gate rejection (Table S4.3 separates full 0.9805 from plain 0.5631 at baseline).
+Synthetic inter-camera clock shifts within \ensuremath{\pm}2 s (MTMMC hardware clock drift unmeasured; Supplementary S4) leave every additive \ensuremath{-} tuned gate contrast and every cams16 baseline contrast intact (magnitudes within 0.019; 6 small sign flips in cams11 plain within \ensuremath{\pm}0.003). Across larger post-hoc offsets (6 seeds/\allowbreak{}condition, Fig. 12), those eight cams16 comparisons retain larger across 6/\allowbreak{}6 seeds at \ensuremath{\pm}5 s and persistent \ensuremath{\pm}10 s and in 0/\allowbreak{}6--4/\allowbreak{}6 seeds at \ensuremath{\pm}25 s, whereas additive \ensuremath{-} tuned gate maintains larger in 30/\allowbreak{}30 patterns across cams16 and cams11 plain and turns larger in 6/\allowbreak{}6 cams11 full patterns at \ensuremath{\pm}25 s where missing the shifted true window causes severe hard-gate rejection (Table S4.3 separates full 0.9805 from plain 0.5631 at baseline).
 
 \begin{figure*}[tbp]
 \centering
@@ -613,13 +631,13 @@ Synthetic inter-camera clock shifts within \ensuremath{\pm}2 s (MTMMC hardware c
 
 \label{sec:6.6}
 
-Varying open configuration parameters of \cite{Lin2024SelfSupCLM} one at a time across 16 additive variants (excluding eps, which enters only Lin's native score; Supplementary S4), learned + additive remains larger than both Lin all and Lin gt across 16/16 variants in cams16 full and cams16 plain, whereas cams11 cells start not separated and fluctuate across variants.
+Varying open configuration parameters of \cite{Lin2024SelfSupCLM} one at a time across 16 additive variants (excluding eps, which enters only Lin's native score; Supplementary S4), learned + additive remains larger than both Lin all and Lin gt across 16/\allowbreak{}16 variants in cams16 full and cams16 plain, whereas cams11 cells start not separated and fluctuate across variants.
 
 \subsection{Predicted tracklet front-end diagnostics (YOLO11l + ByteTrack; Tier T)}
 
 \label{sec:6.7}
 
-Replacing GT tracklets with untuned YOLO11l \cite{Jocher2024YOLO11} + ByteTrack \cite{Zhang2022ByteTrack} detections across the six tune scenes plus dev s01 exposes an essential scope boundary (Fig. 13, Appendix A Table A.2). Under frozen GT parameters (F), 22 of 36 primary contrast categories shift across the four cells and 13 flip sign (8 switching from larger to smaller, 7 of those 8 below 0.010); across rules F, R1 (nested threshold reselection), and R2 (joint threshold/weight reselection), learned + additive \ensuremath{-} A01 stays larger in only 2 of 12 evaluations (+0.0161 frozen and +0.00998 under R1, both in cams16 full; 1 of 12 reaching $\ge 0.010$), whereas learned + tuned gate \ensuremath{-} A01 is smaller in 12 of 12 and learned + additive \ensuremath{-} gate stays larger in 12 of 12 (oracle reference larger in 10 of 12). Note that duplicate-box GT crediting under full merges adds an upper bound of 0.010--0.031 per scene and most predicted full links stay within single cameras; swapping GT-built history topologies alone does not restore GT-front-end gaps (Supplementary S3).
+Replacing GT tracklets with untuned YOLO11l \cite{Jocher2024YOLO11} + ByteTrack \cite{Zhang2022ByteTrack} detections across the six tune scenes plus dev s01 exposes an essential scope boundary (Fig. 13, Appendix A Table A.2). Under frozen GT parameters (F), 22 of 36 primary contrast categories shift across the four cells and 13 flip sign (8 switching from larger to smaller, 7 of those 8 below 0.010); across rules F, R1 (nested threshold reselection), and R2 (joint threshold/\allowbreak{}weight reselection), learned + additive \ensuremath{-} A01 stays larger in only 2 of 12 evaluations (+0.0161 frozen and +0.00998 under R1, both in cams16 full; 1 of 12 reaching $\ge 0.010$), whereas learned + tuned gate \ensuremath{-} A01 is smaller in 12 of 12 and learned + additive \ensuremath{-} gate stays larger in 12 of 12 (oracle reference larger in 10 of 12). Note that duplicate-box GT crediting under full merges adds an upper bound of 0.010--0.031 per scene and most predicted full links stay within single cameras; swapping GT-built history topologies alone does not restore GT-front-end gaps (Supplementary S3).
 
 Three coupled error channels explain why untuned predicted tracklets attenuate additive gains (Appendix A Table A.3): (i) impure fragmentation elevates negative cosine 98th percentiles (0.880--0.882 vs 0.890--0.893 on GT) while lowering pure positive cosine means (0.7734 vs 0.8298 on cams16); (ii) noisy short fragments below 46 frames account for 21.2\%--22.2\% of predicted tracklets and remain unmapped to any GT worker in 52.7\%--58.0\% of cases (vs 19\%--27\% for tracklets of at least 46 frames), so filtering out short tracklets raises absolute IDF1 (0.2907 to 0.2993 for learned + additive in cams16 full) while shifting the gain over A01 only modestly (+0.0161 to +0.0175); and (iii) zero-gap same-camera splits raise apparent overlap rates without closing GT-front-end identity gaps (Supplementary S3 Table S3.4).
 
@@ -639,47 +657,48 @@ To resolve whether uneven tuning budgets, inside-window $\alpha$ dilution ($\alp
 \begin{table*}[tbp]
 \centering
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{Summary of Round-1 post-hoc MTMMC controls on GT tracklets (B = 10,000 30 s block BCa on test and 10-scene LOSO-10; Tier R).}
 \label{tab:table7}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
-\begin{tabular}{llllrl}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
+\begin{tabular}{llL{0.206\linewidth}lrL{0.127\linewidth}}
 \toprule
 Control family & Cell & Comparison & Pooled diff (95\% CI) & Consistent scenes & Control verdict \\
 \midrule
-Pure gate ($\alpha = 1.0$) & cams11 full & Learned additive \ensuremath{-} pure gate & +0.0022 [\ensuremath{-}0.0160, +0.0223] & 2/3 & interval contains 0 \\
-Pure gate ($\alpha = 1.0$) & cams16 full & Learned additive \ensuremath{-} pure gate & +0.0490 [+0.0372, +0.0622] & 3/3 & higher \\
-Equal 140-cell budget & cams16 full & Learned additive (140) \ensuremath{-} A01 & +0.0225 [+0.0103, +0.0356] & 3/3 & higher \\
-Symmetric topology $V$ & cams16 full & Additive ($V_{\mathrm{add}}$) \ensuremath{-} gate ($V_{\mathrm{gate}}$) & +0.0418 [+0.0231, +0.0620] & 3/3 & higher \\
-Delta-1 tuned window & cams11 full & Learned additive \ensuremath{-} tuned-win gate & \ensuremath{-}0.0096 [\ensuremath{-}0.0229, +0.0037] & 1/3 & interval contains 0 \\
-Delta-1 tuned window & cams16 full & Learned additive \ensuremath{-} tuned-win gate & +0.0236 [+0.0086, +0.0384] & 3/3 & higher \\
-Delta-2 $2\times 2$ candidate & cams16 full & Main effect $\mathcal{C}_{\mathrm{all}} - \mathcal{C}_{\mathrm{win}}$ & +0.0402 [+0.0317, +0.0494] & 3/3 & higher \\
-Delta-2 $2\times 2$ form & cams16 full & Main effect additive \ensuremath{-} convex (fixed $\mathcal{C}$) & +0.0096 [+0.0010, +0.0177] & 3/3 & higher (near zero on oracle/plain) \\
-Delta-4 LOSO-10 & cams11 full & Additive (140) \ensuremath{-} A01 (10 scenes) & +0.0124 [+0.0054, +0.0199] & 9/10 & Wilcoxon $p = 0.0059$ \\
-Delta-4 LOSO-10 & cams16 full & Additive (140) \ensuremath{-} A01 (10 scenes) & +0.0464 [+0.0334, +0.0604] & 10/10 & Wilcoxon $p = 0.0020$ \\
-Delta-4 LOSO-10 & cams16 full & Additive (140) \ensuremath{-} win-tuned gate & +0.0278 [+0.0128, +0.0402] & 9/10 & Wilcoxon $p = 0.0098$ \\
-Delta-4 LOSO-10 & cams11 plain & Additive (140) \ensuremath{-} win-tuned gate & +0.0190 [+0.0143, +0.0247] & 10/10 & Wilcoxon $p = 0.0020$ \\
+Pure gate ($\alpha = 1.0$) & cams11 full & Learned additive \ensuremath{-} pure gate & +0.0022 [\ensuremath{-}0.0160, +0.0223] & 2/\allowbreak{}3 & interval contains 0 \\
+Pure gate ($\alpha = 1.0$) & cams16 full & Learned additive \ensuremath{-} pure gate & +0.0490 [+0.0372, +0.0622] & 3/\allowbreak{}3 & higher \\
+Equal 140-cell budget & cams16 full & Learned additive (140) \ensuremath{-} A01 & +0.0225 [+0.0103, +0.0356] & 3/\allowbreak{}3 & higher \\
+Symmetric topology $V$ & cams16 full & Additive ($V_{\mathrm{add}}$) \ensuremath{-} gate ($V_{\mathrm{gate}}$) & +0.0418 [+0.0231, +0.0620] & 3/\allowbreak{}3 & higher \\
+Delta-1 tuned window & cams11 full & Learned additive \ensuremath{-} tuned-win gate & \ensuremath{-}0.0096 [\ensuremath{-}0.0229, +0.0037] & 1/\allowbreak{}3 & interval contains 0 \\
+Delta-1 tuned window & cams16 full & Learned additive \ensuremath{-} tuned-win gate & +0.0236 [+0.0086, +0.0384] & 3/\allowbreak{}3 & higher \\
+Delta-2 $2\times 2$ candidate & cams16 full & Main effect $\mathcal{C}_{\mathrm{all}} - \mathcal{C}_{\mathrm{win}}$ & +0.0402 [+0.0317, +0.0494] & 3/\allowbreak{}3 & higher \\
+Delta-2 $2\times 2$ form & cams16 full & Main effect additive \ensuremath{-} convex (fixed $\mathcal{C}$) & +0.0096 [+0.0010, +0.0177] & 3/\allowbreak{}3 & higher (near zero on oracle/\allowbreak{}plain) \\
+Delta-4 LOSO-10 & cams11 full & Additive (140) \ensuremath{-} A01 (10 scenes) & +0.0124 [+0.0054, +0.0199] & 9/\allowbreak{}10 & Wilcoxon $p = 0.0059$ \\
+Delta-4 LOSO-10 & cams16 full & Additive (140) \ensuremath{-} A01 (10 scenes) & +0.0464 [+0.0334, +0.0604] & 10/\allowbreak{}10 & Wilcoxon $p = 0.0020$ \\
+Delta-4 LOSO-10 & cams16 full & Additive (140) \ensuremath{-} win-tuned gate & +0.0278 [+0.0128, +0.0402] & 9/\allowbreak{}10 & Wilcoxon $p = 0.0098$ \\
+Delta-4 LOSO-10 & cams11 plain & Additive (140) \ensuremath{-} win-tuned gate & +0.0190 [+0.0143, +0.0247] & 10/\allowbreak{}10 & Wilcoxon $p = 0.0020$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table*}
 
-Five control findings emerge (Table 7; Supplementary S6, S8): (1) pure binary gating (\ensuremath{\alpha} = 1.0) closely tracks Section 5 tuned gating (cams16 full +0.0490, cams11 full +0.0022); (2) joint window-parameter selection across up to 2,520 gate configurations (Delta-1) narrows only part of the learned cams16 full gap (+0.0499 to +0.0236, still robustly higher, 3/3) while cams11 full stays interval contains 0 (\ensuremath{-}0.0096); (3) factorial 2 \ensuremath{\times} 2 separation (Delta-2) verifies Section 3.5 directly---candidate retention outside fitted windows drives +0.0254 to +0.0450 on cams16, while additive vs convex weighting on a fixed candidate set stays near zero on oracle and plain rows (\ensuremath{-}0.0046 to +0.0192 overall); (4) Delta-3 transition decomposition shows additive scoring achieves out-of-window exact/connected recall of 0.193 / 0.197 (vs 0.000 / 0.002 for tuned gating on cams16 full) and gains +72,862 to +138,301 cross-camera IDTP boxes (+1.75 to +3.32 w-min/wh across window-tuned and fixed gates), explaining why IDF1 rises even where gated hand-off F1 is higher, while prior weight splits w\_p from 0.00 to 1.00 shift IDF1 marginally; and (5) pooling all 10 MTMMC labelled scenes in LOSO-10 (Delta-4, equal 140-cell budgets) shows learned additive exceeding A01 on 9/10 to 10/10 scenes in cams11 full, cams16 full, and cams16 plain (Wilcoxon p <= 0.0059) and exceeding both 140-cell and window-tuned gates across 7/10 to 10/10 scenes (Wilcoxon p <= 0.0195 outside cams11 full vs window-tuned gate 7/10, p = 0.1055). Finally, B = 10,000 multiplicity controls (36 confirmatory pairs: BH-FDR <= 0.05 holds for 24/36 IDF1 and 32/36 hand-off F1 comparisons; Holm holds for 11/36 and 31/36), 60 s studentized-vs-BCa comparisons (4 flips), re-matched IDF1 (3/40 cams11 shifts), and the four-variant s17 GT cleaning counterfactual (max |\ensuremath{\Delta}IDF1| = 0.000437, zero verdict flips) leave all Section 5 qualitative patterns intact (Supplementary S6).
+Five control findings emerge (Table 7; Supplementary S6, S8): (1) pure binary gating (\ensuremath{\alpha} = 1.0) closely tracks Section 5 tuned gating (cams16 full +0.0490, cams11 full +0.0022); (2) joint window-parameter selection across up to 2,520 gate configurations (Delta-1) narrows only part of the learned cams16 full gap (+0.0499 to +0.0236, still robustly higher, 3/\allowbreak{}3) while cams11 full stays interval contains 0 (\ensuremath{-}0.0096); (3) factorial 2 \ensuremath{\times} 2 separation (Delta-2) verifies Section 3.5 directly---candidate retention outside fitted windows drives +0.0254 to +0.0450 on cams16, while additive vs convex weighting on a fixed candidate set stays near zero on oracle and plain rows (\ensuremath{-}0.0046 to +0.0192 overall); (4) Delta-3 transition decomposition shows additive scoring achieves out-of-window exact/\allowbreak{}connected recall of 0.193 / 0.197 (vs 0.000 / 0.002 for tuned gating on cams16 full) and gains +72,862 to +138,301 cross-camera IDTP boxes (+1.75 to +3.32 w-min/\allowbreak{}wh across window-tuned and fixed gates), explaining why IDF1 rises even where gated hand-off F1 is higher, while prior weight splits w\_p from 0.00 to 1.00 shift IDF1 marginally; and (5) pooling all 10 MTMMC labelled scenes in LOSO-10 (Delta-4, equal 140-cell budgets) shows learned additive exceeding A01 on 9/\allowbreak{}10 to 10/\allowbreak{}10 scenes in cams11 full, cams16 full, and cams16 plain (Wilcoxon p <= 0.0059) and exceeding both 140-cell and window-tuned gates across 7/\allowbreak{}10 to 10/\allowbreak{}10 scenes (Wilcoxon p <= 0.0195 outside cams11 full vs window-tuned gate 7/\allowbreak{}10, p = 0.1055). Finally, B = 10,000 multiplicity controls (36 confirmatory pairs: BH-FDR <= 0.05 holds for 24/\allowbreak{}36 IDF1 and 32/\allowbreak{}36 hand-off F1 comparisons; Holm holds for 11/\allowbreak{}36 and 31/\allowbreak{}36), 60 s studentized-vs-BCa comparisons (4 flips), re-matched IDF1 (3/\allowbreak{}40 cams11 shifts), and the four-variant s17 GT cleaning counterfactual (max |\ensuremath{\Delta}IDF1| = 0.000437, zero verdict flips) leave all Section 5 qualitative patterns intact (Supplementary S6).
 
 \section{Exploratory three-site construction-site study}
 
 \label{sec:7}
 
-Sections 3--6 analyze the labelled MTMMC factory network primarily on GT tracklets. To probe transfer outside that benchmark without target-site worker identity supervision (Tier L; exploratory, not confirmatory), we conducted an external three-site study across 25 active cameras using real automated detector/tracker tracklets, Stage-2 empirical transition graphs, and Stage-3 100\%-census blinded pairwise judgments.
+Sections 3--6 analyze the labelled MTMMC factory network primarily on GT tracklets. To probe transfer outside that benchmark without target-site worker identity supervision (Tier L; exploratory, not confirmatory), we conducted an external three-site study across 25 active cameras using real automated detector/\allowbreak{}tracker tracklets, Stage-2 empirical transition graphs, and Stage-3 100\%-census blinded pairwise judgments.
 
 \subsection{Sites, de-identified tracklet curation, and unlabelled calibration}
 
 \label{sec:7.1}
 
-The evaluation spans three active construction sites (Appendix B Table B.1): site-SH (Shanghai; 29.83 min across 8 ground gate/haul cameras, excluding 1 perimeter wall stream L32858634 and 7 elevated tower-crane/hook cameras), site-JN (Jinan; 60.00 min across 10 yard and gate cameras after excluding 2 indoor office cameras ch26 and ch27 recording administrative staff without hard hats), and site-XA (Xi'an; 29.83 min across 7 workface cameras comprising 5 isolated views plus 1 adjacent pair AF5939247--J72304719 at \ensuremath{-}0.6 s median transition lag, yielding 20 of 21 camera pairs with zero empirical transitions as a sparse negative control).
+The evaluation spans three active construction sites (Appendix B Table B.1): site-SH (Shanghai; 29.83 min across 8 ground gate/\allowbreak{}haul cameras, excluding 1 perimeter wall stream L32858634 and 7 elevated tower-crane/\allowbreak{}hook cameras), site-JN (Jinan; 60.00 min across 10 yard and gate cameras after excluding 2 indoor office cameras ch26 and ch27 recording administrative staff without hard hats), and site-XA (Xi'an; 29.83 min across 7 workface cameras comprising 5 isolated views plus 1 adjacent pair AF5939247--J72304719 at \ensuremath{-}0.6 s median transition lag, yielding 20 of 21 camera pairs with zero empirical transitions as a sparse negative control).
 
 Wall-clock OCR grid alignment covered 99.77\%--100.0\% of frames on site-SH (median grid error 6.7--23.5 ms), 45.19\%--93.74\% on site-JN (17.5--59.5 ms), and 36.51\%--100.0\% on site-XA (7.1--23.0 ms; full 25-camera slot gaps in Supplementary S8 Table S8.6). Automated Stage-1 detection and tracking produced 6,309 raw tracklets (at least 5 detections), reduced to 3,362 keep tracklets (511, 2,389, and 462 before Stage-2 pruning) and finalized after a Stage-2 visual curation pass of at most 8 h (editing 148 tracklets: 82 cropped, 66 dropped, 188 bad crops removed) at 3,296 cleaned tracklets (505, 2,330, and 461; 37,278 crops). Stage-2 pairwise review of 438 candidate cross-camera transitions yielded 19 undirected (25 directed) empirical corridor edges (11 on site-SH, 7 on site-JN, 1 overlapping pair on site-XA; 53 rated unsure).
 
-To deposit visual audit records safely under Restricted Academic Access (Declarations), all 7,168 visualization crops and context strips (511, 2,611, and 462 per-site pairs) were processed using an ensemble three-model face-redaction pipeline (precise\_face\_ensemble\_v4 combining YOLOv8m-face, YOLO11m-pose, and YuNet \cite{WuPengYu2023YuNet} with side-profile pose rescue, rear-pose veto, shoulder/torso false-positive veto, irreversible pixelation/Gaussian blur, Blake2b dithering, and OSD strip scrubbing; Fig. 14a). Replacing raw crops with face-redacted visualizations preserves OSNet-AIN appearance self-similarity (mean cosine 0.9968--0.9991 across all three sites; Appendix B Table B.2). Across 120 stratified audit crops (40 per site), blinded visual audit recorded 0/120 identifiable face leaks (0.00\%, Wilson 95\% CI [0.00\%, 3.10\%]; 21 fully masked, 9 minor non-identifiable edge exposure, 90 rear or overhead views without visible faces left cleanly unblurred, and 0/120 misplaced non-face blurs).
+To deposit visual audit records safely under Restricted Academic Access (Declarations), all 7,168 visualization crops and context strips (511, 2,611, and 462 per-site pairs) were processed using an ensemble three-model face-redaction pipeline (precise\_face\_ensemble\_v4 combining YOLOv8m-face, YOLO11m-pose, and YuNet \cite{WuPengYu2023YuNet} with side-profile pose rescue, rear-pose veto, shoulder/\allowbreak{}torso false-positive veto, irreversible pixelation/\allowbreak{}Gaussian blur, Blake2b dithering, and OSD strip scrubbing; Fig. 14a). Replacing raw crops with face-redacted visualizations preserves OSNet-AIN appearance self-similarity (mean cosine 0.9968--0.9991 across all three sites; Appendix B Table B.2). Across 120 stratified audit crops (40 per site), blinded visual audit recorded 0/\allowbreak{}120 identifiable face leaks (0.00\%, Wilson 95\% CI [0.00\%, 3.10\%]; 21 fully masked, 9 minor non-identifiable edge exposure, 90 rear or overhead views without visible faces left cleanly unblurred, and 0/\allowbreak{}120 misplaced non-face blurs).
 
 \begin{figure*}[tbp]
 \centering
@@ -697,49 +716,50 @@ Both deployment regimes operate with zero target-site worker IDs (equations in A
 \begin{table*}[tbp]
 \centering
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{Complete 30-row construction-site topology recovery against Stage-2 empirical transition graphs (3 sites \ensuremath{\times} 2 regimes \ensuremath{\times} 5 methods, zero target-site worker IDs; Tier L).}
 \label{tab:table8}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
 \begin{tabular}{llllrlr}
 \toprule
-Site & Regime & Method & Undir P / R / F1 (TP/Ref) & rec >= 2 recall & Null spec (FP/Null) & Self-edges \\
+Site & Regime & Method & Undir P / R / F1 (TP/\allowbreak{}Ref) & rec >= 2 recall & Null spec (FP/\allowbreak{}Null) & Self-edges \\
 \midrule
-site-SH & F & Cho (1.0 s) & 0.333 / 0.091 / 0.143 (1/11) & 1/8 & 0.882 (2/17) & 0 \\
-site-SH & F & Cho (3 s) & 0.500 / 0.364 / 0.421 (4/11) & 4/8 & 0.765 (4/17) & 0 \\
-site-SH & F & Lin all & 0.833 / 0.455 / 0.588 (5/11) & 5/8 & 0.941 (1/17) & 0 \\
-site-SH & F & Learned full & 1.000 / 0.273 / 0.429 (3/11) & 3/8 & 1.000 (0/17) & 25 \\
-site-SH & F & Learned plain & 1.000 / 0.273 / 0.429 (3/11) & 3/8 & 1.000 (0/17) & 0 \\
-site-SH & S & Cho (1.0 s) & 1.000 / 0.091 / 0.167 (1/11) & 1/8 & 1.000 (0/17) & 0 \\
-site-SH & S & Cho (3 s) & 1.000 / 0.182 / 0.308 (2/11) & 1/8 & 1.000 (0/17) & 0 \\
-site-SH & S & Lin all & 1.000 / 0.455 / 0.625 (5/11) & 5/8 & 1.000 (0/17) & 0 \\
-site-SH & S & Learned full & 1.000 / 0.455 / 0.625 (5/11) & 5/8 & 1.000 (0/17) & 24 \\
-site-SH & S & Learned plain & 0.857 / 0.545 / 0.667 (6/11) & 6/8 & 0.941 (1/17) & 0 \\
-site-JN & F & Cho (1.0 s) & 0.143 / 0.143 / 0.143 (1/7) & 0/1 & 0.842 (6/38) & 0 \\
-site-JN & F & Cho (3 s) & 0.214 / 0.429 / 0.286 (3/7) & 0/1 & 0.711 (11/38) & 0 \\
-site-JN & F & Lin all & 0.160 / 0.571 / 0.250 (4/7) & 1/1 & 0.447 (21/38) & 0 \\
-site-JN & F & Learned full & 0.333 / 0.143 / 0.200 (1/7) & 0/1 & 0.947 (2/38) & 98 \\
-site-JN & F & Learned plain & 0.143 / 0.286 / 0.190 (2/7) & 0/1 & 0.684 (12/38) & 0 \\
-site-JN & S & Cho (1.0 s) & 0.000 / 0.000 / 0.000 (0/7) & 0/1 & 1.000 (0/38) & 0 \\
-site-JN & S & Cho (3 s) & 0.000 / 0.000 / 0.000 (0/7) & 0/1 & 0.921 (3/38) & 0 \\
-site-JN & S & Lin all & 0.000 / 0.000 / 0.000 (0/7) & 0/1 & 0.974 (1/38) & 0 \\
-site-JN & S & Learned full & 0.000 / 0.000 / 0.000 (0/7) & 0/1 & 0.895 (4/38) & 52 \\
-site-JN & S & Learned plain & 0.143 / 0.286 / 0.190 (2/7) & 1/1 & 0.684 (12/38) & 0 \\
-site-XA & F & Cho (1.0 s) & 0.000 / 0.000 / 0.000 (0/1) & 0/0 & 0.950 (1/20) & 0 \\
-site-XA & F & Cho (3 s) & 0.000 / 0.000 / 0.000 (0/1) & 0/0 & 0.800 (4/20) & 0 \\
-site-XA & F & Lin all & 0.000 / 0.000 / 0.000 (0/1) & 0/0 & 0.850 (3/20) & 0 \\
-site-XA & F & Learned full & 0.000 / 0.000 / 0.000 (0/1) & 0/0 & 1.000 (0/20) & 35 \\
-site-XA & F & Learned plain & 0.000 / 0.000 / 0.000 (0/1) & 0/0 & 0.900 (2/20) & 0 \\
-site-XA & S & Cho (1.0 s) & 0.000 / 0.000 / 0.000 (0/1) & 0/0 & 0.950 (1/20) & 0 \\
-site-XA & S & Cho (3 s) & 0.000 / 0.000 / 0.000 (0/1) & 0/0 & 0.900 (2/20) & 0 \\
-site-XA & S & Lin all & 0.000 / 0.000 / 0.000 (0/1) & 0/0 & 0.950 (1/20) & 0 \\
-site-XA & S & Learned full & 0.000 / 0.000 / 0.000 (0/1) & 0/0 & 1.000 (0/20) & 21 \\
-site-XA & S & Learned plain & 0.200 / 1.000 / 0.333 (1/1) & 0/0 & 0.800 (4/20) & 0 \\
+site-SH & F & Cho (1.0 s) & 0.333 / 0.091 / 0.143 (1/\allowbreak{}11) & 1/\allowbreak{}8 & 0.882 (2/\allowbreak{}17) & 0 \\
+site-SH & F & Cho (3 s) & 0.500 / 0.364 / 0.421 (4/\allowbreak{}11) & 4/\allowbreak{}8 & 0.765 (4/\allowbreak{}17) & 0 \\
+site-SH & F & Lin all & 0.833 / 0.455 / 0.588 (5/\allowbreak{}11) & 5/\allowbreak{}8 & 0.941 (1/\allowbreak{}17) & 0 \\
+site-SH & F & Learned full & 1.000 / 0.273 / 0.429 (3/\allowbreak{}11) & 3/\allowbreak{}8 & 1.000 (0/\allowbreak{}17) & 25 \\
+site-SH & F & Learned plain & 1.000 / 0.273 / 0.429 (3/\allowbreak{}11) & 3/\allowbreak{}8 & 1.000 (0/\allowbreak{}17) & 0 \\
+site-SH & S & Cho (1.0 s) & 1.000 / 0.091 / 0.167 (1/\allowbreak{}11) & 1/\allowbreak{}8 & 1.000 (0/\allowbreak{}17) & 0 \\
+site-SH & S & Cho (3 s) & 1.000 / 0.182 / 0.308 (2/\allowbreak{}11) & 1/\allowbreak{}8 & 1.000 (0/\allowbreak{}17) & 0 \\
+site-SH & S & Lin all & 1.000 / 0.455 / 0.625 (5/\allowbreak{}11) & 5/\allowbreak{}8 & 1.000 (0/\allowbreak{}17) & 0 \\
+site-SH & S & Learned full & 1.000 / 0.455 / 0.625 (5/\allowbreak{}11) & 5/\allowbreak{}8 & 1.000 (0/\allowbreak{}17) & 24 \\
+site-SH & S & Learned plain & 0.857 / 0.545 / 0.667 (6/\allowbreak{}11) & 6/\allowbreak{}8 & 0.941 (1/\allowbreak{}17) & 0 \\
+site-JN & F & Cho (1.0 s) & 0.143 / 0.143 / 0.143 (1/\allowbreak{}7) & 0/\allowbreak{}1 & 0.842 (6/\allowbreak{}38) & 0 \\
+site-JN & F & Cho (3 s) & 0.214 / 0.429 / 0.286 (3/\allowbreak{}7) & 0/\allowbreak{}1 & 0.711 (11/\allowbreak{}38) & 0 \\
+site-JN & F & Lin all & 0.160 / 0.571 / 0.250 (4/\allowbreak{}7) & 1/\allowbreak{}1 & 0.447 (21/\allowbreak{}38) & 0 \\
+site-JN & F & Learned full & 0.333 / 0.143 / 0.200 (1/\allowbreak{}7) & 0/\allowbreak{}1 & 0.947 (2/\allowbreak{}38) & 98 \\
+site-JN & F & Learned plain & 0.143 / 0.286 / 0.190 (2/\allowbreak{}7) & 0/\allowbreak{}1 & 0.684 (12/\allowbreak{}38) & 0 \\
+site-JN & S & Cho (1.0 s) & 0.000 / 0.000 / 0.000 (0/\allowbreak{}7) & 0/\allowbreak{}1 & 1.000 (0/\allowbreak{}38) & 0 \\
+site-JN & S & Cho (3 s) & 0.000 / 0.000 / 0.000 (0/\allowbreak{}7) & 0/\allowbreak{}1 & 0.921 (3/\allowbreak{}38) & 0 \\
+site-JN & S & Lin all & 0.000 / 0.000 / 0.000 (0/\allowbreak{}7) & 0/\allowbreak{}1 & 0.974 (1/\allowbreak{}38) & 0 \\
+site-JN & S & Learned full & 0.000 / 0.000 / 0.000 (0/\allowbreak{}7) & 0/\allowbreak{}1 & 0.895 (4/\allowbreak{}38) & 52 \\
+site-JN & S & Learned plain & 0.143 / 0.286 / 0.190 (2/\allowbreak{}7) & 1/\allowbreak{}1 & 0.684 (12/\allowbreak{}38) & 0 \\
+site-XA & F & Cho (1.0 s) & 0.000 / 0.000 / 0.000 (0/\allowbreak{}1) & 0/\allowbreak{}0 & 0.950 (1/\allowbreak{}20) & 0 \\
+site-XA & F & Cho (3 s) & 0.000 / 0.000 / 0.000 (0/\allowbreak{}1) & 0/\allowbreak{}0 & 0.800 (4/\allowbreak{}20) & 0 \\
+site-XA & F & Lin all & 0.000 / 0.000 / 0.000 (0/\allowbreak{}1) & 0/\allowbreak{}0 & 0.850 (3/\allowbreak{}20) & 0 \\
+site-XA & F & Learned full & 0.000 / 0.000 / 0.000 (0/\allowbreak{}1) & 0/\allowbreak{}0 & 1.000 (0/\allowbreak{}20) & 35 \\
+site-XA & F & Learned plain & 0.000 / 0.000 / 0.000 (0/\allowbreak{}1) & 0/\allowbreak{}0 & 0.900 (2/\allowbreak{}20) & 0 \\
+site-XA & S & Cho (1.0 s) & 0.000 / 0.000 / 0.000 (0/\allowbreak{}1) & 0/\allowbreak{}0 & 0.950 (1/\allowbreak{}20) & 0 \\
+site-XA & S & Cho (3 s) & 0.000 / 0.000 / 0.000 (0/\allowbreak{}1) & 0/\allowbreak{}0 & 0.900 (2/\allowbreak{}20) & 0 \\
+site-XA & S & Lin all & 0.000 / 0.000 / 0.000 (0/\allowbreak{}1) & 0/\allowbreak{}0 & 0.950 (1/\allowbreak{}20) & 0 \\
+site-XA & S & Learned full & 0.000 / 0.000 / 0.000 (0/\allowbreak{}1) & 0/\allowbreak{}0 & 1.000 (0/\allowbreak{}20) & 21 \\
+site-XA & S & Learned plain & 0.200 / 1.000 / 0.333 (1/\allowbreak{}1) & 0/\allowbreak{}0 & 0.800 (4/\allowbreak{}20) & 0 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table*}
 
-Table 8 and Fig. 15 compare frozen MTMMC transfer (Regime F) against unlabelled Regime S calibration across all 30 evaluations. Under Regime F, MTMMC thresholds generate severe over-linking on sparse yards (Lin all commits 21/38 null false positives on site-JN, specificity 0.447). Regime S curbs spurious edges across every site (Lin all null FPs drop from 21/38 to 1/38, spec 0.974; site-SH learned full F1 rises from 0.429 to 0.625 with 5/8 recurrent corridors and 0/17 null FPs, and learned plain reaches 0.667 with 6/8 recurrent; site-XA learned full holds 0/20 null FPs under both regimes). Two mechanisms explain site-JN: first, 52 of 57 zone edges in learned full (98 of 101 under F) are within-camera self-edges, diluting cross-camera shares below 0.05 (0/7 TP); second, our self-edge isolation control (Appendix B Table B.3, normalizing outgoing shares strictly across cross-camera edges) still recovers 0/7 cross-camera edges on site-JN, establishing that sparse cross-camera volume plus E0 exclusion---rather than self-edge normalization alone---limits full recall on that site. Meanwhile, shifting from F to S under learned plain on site-JN preserves exact F1 = 0.190 (2/7 TP) while swapping the weakly supported ch13--ch22 pair for the recurrent ch11--ch16 corridor (1/1 recurrent edge; 2/2 directed window hits). Stage-1 raw tracklets yield site-SH learned full F1 = 0.533, confirming curation robustness (Appendix B Table B.2).
+Table 8 and Fig. 15 compare frozen MTMMC transfer (Regime F) against unlabelled Regime S calibration across all 30 evaluations. Under Regime F, MTMMC thresholds generate severe over-linking on sparse yards (Lin all commits 21/\allowbreak{}38 null false positives on site-JN, specificity 0.447). Regime S curbs spurious edges across every site (Lin all null FPs drop from 21/\allowbreak{}38 to 1/\allowbreak{}38, spec 0.974; site-SH learned full F1 rises from 0.429 to 0.625 with 5/\allowbreak{}8 recurrent corridors and 0/\allowbreak{}17 null FPs, and learned plain reaches 0.667 with 6/\allowbreak{}8 recurrent; site-XA learned full holds 0/\allowbreak{}20 null FPs under both regimes). Two mechanisms explain site-JN: first, 52 of 57 zone edges in learned full (98 of 101 under F) are within-camera self-edges, diluting cross-camera shares below 0.05 (0/\allowbreak{}7 TP); second, our self-edge isolation control (Appendix B Table B.3, normalizing outgoing shares strictly across cross-camera edges) still recovers 0/\allowbreak{}7 cross-camera edges on site-JN, establishing that sparse cross-camera volume plus E0 exclusion---rather than self-edge normalization alone---limits full recall on that site. Meanwhile, shifting from F to S under learned plain on site-JN preserves exact F1 = 0.190 (2/\allowbreak{}7 TP) while swapping the weakly supported ch13--ch22 pair for the recurrent ch11--ch16 corridor (1/\allowbreak{}1 recurrent edge; 2/\allowbreak{}2 directed window hits). Stage-1 raw tracklets yield site-SH learned full F1 = 0.533, confirming curation robustness (Appendix B Table B.2).
 
 \begin{figure*}[tbp]
 \centering
@@ -752,40 +772,40 @@ Table 8 and Fig. 15 compare frozen MTMMC transfer (Regime F) against unlabelled 
 
 \label{sec:7.3}
 
-Because construction sites lack global worker ID ground truth, IDF1 is undefined. Under Regime S (whole-window protocol W), we ran a 100\%-census blinded visual pairwise audit over every symmetric-difference hand-off link across the three primary arms (A01, learned + additive, learned + tuned gate, predicting 82, 95, and 112 pooled cross-camera links across sites; 186-pair disagreement union = 21 resolved in Stage 2 + 165 unseen disagreements, 0 skipped; Table 9). Across the 165 unseen pairs, blinded judgments yielded 71 same, 72 different, and 22 unsure verdicts (69/47/3 on site-SH; 2/24/19 on site-JN; 0/1/0 on site-XA). A blinded 30-pair intra-rater repeat slice interleaved in the supplementary deck achieved 96.7\% exact agreement (29/30; Cohen's $\kappa = 0.933$), and auditing the remaining 3 unanimous triad links yielded 2 same and 1 different (10/11 same across Stage-2 unanimous links).
+Because construction sites lack global worker ID ground truth, IDF1 is undefined. Under Regime S (whole-window protocol W), we ran a 100\%-census blinded visual pairwise audit over every symmetric-difference hand-off link across the three primary arms (A01, learned + additive, learned + tuned gate, predicting 82, 95, and 112 pooled cross-camera links across sites; 186-pair disagreement union = 21 resolved in Stage 2 + 165 unseen disagreements, 0 skipped; Table 9). Across the 165 unseen pairs, blinded judgments yielded 71 same, 72 different, and 22 unsure verdicts (69/\allowbreak{}47/\allowbreak{}3 on site-SH; 2/\allowbreak{}24/\allowbreak{}19 on site-JN; 0/\allowbreak{}1/\allowbreak{}0 on site-XA). A blinded 30-pair intra-rater repeat slice interleaved in the supplementary deck achieved 96.7\% exact agreement (29/\allowbreak{}30; Cohen's $\kappa = 0.933$), and auditing the remaining 3 unanimous triad links yielded 2 same and 1 different (10/\allowbreak{}11 same across Stage-2 unanimous links).
 
 \begin{table*}[tbp]
 \centering
 \footnotesize
 \caption{Construction-site association triad under Regime S (W protocol): 100\% blinded disagreement census (known-only and unsure bounds), exact discordant 2\ensuremath{\times}2 McNemar tests, 5-min cluster bootstrap 95\% CIs, camera-pair jackknife SEs, K-matched controls, and post-pruning resolution (Tier L).}
 \label{tab:table9}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
-\begin{tabular}{llll}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
+\begin{tabular}{L{0.241\linewidth}L{0.203\linewidth}L{0.206\linewidth}L{0.290\linewidth}}
 \toprule
 Scope / Treatment & Add \ensuremath{-} A01 (\ensuremath{\Delta}TP / \ensuremath{\Delta}FP; 95\% CI) & Gate \ensuremath{-} A01 (\ensuremath{\Delta}TP / \ensuremath{\Delta}FP; 95\% CI) & Add \ensuremath{-} Gate (\ensuremath{\Delta}TP / \ensuremath{\Delta}FP; 95\% CI; McNemar p) \\
 \midrule
-site-SH (known-only; 81/88 Add/Gate vs 56 A01 links) & +20 / +5 ([+5, +35] / [\ensuremath{-}13, +23]) & +20 / +12 ([+8, +33] / [\ensuremath{-}9, +32]) & 0 / \ensuremath{-}7 ([\ensuremath{-}5, +6] / [\ensuremath{-}14, \ensuremath{-}2]; jack SE 3.79/4.66; p\_FP = 0.1185) \\
-site-JN (known-only; 14/24 Add/Gate vs 25 A01 links) & \ensuremath{-}3 / \ensuremath{-}10 ([\ensuremath{-}7, 0] / [\ensuremath{-}24, 0]) & \ensuremath{-}3 / \ensuremath{-}5 ([\ensuremath{-}7, 0] / [\ensuremath{-}17, +5]) & 0 / \ensuremath{-}5 ([0, 0] / [\ensuremath{-}12, +1]; jack SE 0.00/1.89; p\_FP = 0.1797) \\
-site-XA (known-only; 0/0 Add/Gate vs 1 A01 link) & 0 / \ensuremath{-}1 ([0, 0] / [\ensuremath{-}3, 0]) & 0 / \ensuremath{-}1 ([0, 0] / [\ensuremath{-}3, 0]) & 0 / 0 (p\_FP = 1.0000) \\
-\textbf{Pooled (known-only)} & \textbf{+17 / \ensuremath{-}6} ([+1, +32] / [\ensuremath{-}28, +15]; p\_TP = 0.0604) & \textbf{+17 / +6} ([+4, +30] / [\ensuremath{-}19, +30]; p\_TP = 0.0712) & \textbf{0 / \ensuremath{-}12} ([\ensuremath{-}5, +6] / [\ensuremath{-}22, \ensuremath{-}3]; jack SE 4.00/5.33; p\_TP = 1.0000, \textbf{p\_FP = 0.0227}) \\
+site-SH (known-only; 81/\allowbreak{}88 Add/\allowbreak{}Gate vs 56 A01 links) & +20 / +5 ([+5, +35] / [\ensuremath{-}13, +23]) & +20 / +12 ([+8, +33] / [\ensuremath{-}9, +32]) & 0 / \ensuremath{-}7 ([\ensuremath{-}5, +6] / [\ensuremath{-}14, \ensuremath{-}2]; jack SE 3.79/\allowbreak{}4.66; p\_FP = 0.1185) \\
+site-JN (known-only; 14/\allowbreak{}24 Add/\allowbreak{}Gate vs 25 A01 links) & \ensuremath{-}3 / \ensuremath{-}10 ([\ensuremath{-}7, 0] / [\ensuremath{-}24, 0]) & \ensuremath{-}3 / \ensuremath{-}5 ([\ensuremath{-}7, 0] / [\ensuremath{-}17, +5]) & 0 / \ensuremath{-}5 ([0, 0] / [\ensuremath{-}12, +1]; jack SE 0.00/\allowbreak{}1.89; p\_FP = 0.1797) \\
+site-XA (known-only; 0/\allowbreak{}0 Add/\allowbreak{}Gate vs 1 A01 link) & 0 / \ensuremath{-}1 ([0, 0] / [\ensuremath{-}3, 0]) & 0 / \ensuremath{-}1 ([0, 0] / [\ensuremath{-}3, 0]) & 0 / 0 (p\_FP = 1.0000) \\
+\textbf{Pooled (known-only)} & \textbf{+17 / \ensuremath{-}6} ([+1, +32] / [\ensuremath{-}28, +15]; p\_TP = 0.0604) & \textbf{+17 / +6} ([+4, +30] / [\ensuremath{-}19, +30]; p\_TP = 0.0712) & \textbf{0 / \ensuremath{-}12} ([\ensuremath{-}5, +6] / [\ensuremath{-}22, \ensuremath{-}3]; jack SE 4.00/\allowbreak{}5.33; p\_TP = 1.0000, \textbf{p\_FP = 0.0227}) \\
 Pooled (strict unsure-as-diff) & +17 / \ensuremath{-}4 & +17 / +13 & 0 / \ensuremath{-}17 \\
 Pooled (lenient unsure-as-same) & +19 / \ensuremath{-}6 & +24 / +6 & \ensuremath{-}5 / \ensuremath{-}12 \\
-Pooled K-matched Add\_K(Gate) \ensuremath{-} Gate (K = 112; 0 unseen) & --- & --- & +1 / 0 ([\ensuremath{-}2, +4] / [\ensuremath{-}5, +5]; jack SE 4.12/1.90; p = 1.0000 / 1.0000) \\
-Pooled K-matched Add \ensuremath{-} Gate\_K(Add) (K = 95; 0 unseen) & --- & --- & +3 / \ensuremath{-}4 ([\ensuremath{-}2, +8] / [\ensuremath{-}17, +6]; jack SE 3.48/4.77; p = 0.5811 / 0.5235) \\
-Post-pruning pooled (29 tr, 0 unseen; strict Add\ensuremath{-}Gate \ensuremath{-}7/\ensuremath{-}18) & +21 / \ensuremath{-}8 ([+6, +37] / [\ensuremath{-}33, +19]; p\_TP = 0.0170) & +28 / +4 ([+11, +45] / [\ensuremath{-}19, +26]; p\_TP = 0.0018) & \ensuremath{-}7 / \ensuremath{-}12 ([\ensuremath{-}10, \ensuremath{-}4] / [\ensuremath{-}21, \ensuremath{-}2]; jack SE 3.47/2.67; p\_FP = 0.0576) \\
+Pooled K-matched Add\_K(Gate) \ensuremath{-} Gate (K = 112; 0 unseen) & --- & --- & +1 / 0 ([\ensuremath{-}2, +4] / [\ensuremath{-}5, +5]; jack SE 4.12/\allowbreak{}1.90; p = 1.0000 / 1.0000) \\
+Pooled K-matched Add \ensuremath{-} Gate\_K(Add) (K = 95; 0 unseen) & --- & --- & +3 / \ensuremath{-}4 ([\ensuremath{-}2, +8] / [\ensuremath{-}17, +6]; jack SE 3.48/\allowbreak{}4.77; p = 0.5811 / 0.5235) \\
+Post-pruning pooled (29 tr, 0 unseen; strict Add\ensuremath{-}Gate \ensuremath{-}7/\ensuremath{-}18) & +21 / \ensuremath{-}8 ([+6, +37] / [\ensuremath{-}33, +19]; p\_TP = 0.0170) & +28 / +4 ([+11, +45] / [\ensuremath{-}19, +26]; p\_TP = 0.0018) & \ensuremath{-}7 / \ensuremath{-}12 ([\ensuremath{-}10, \ensuremath{-}4] / [\ensuremath{-}21, \ensuremath{-}2]; jack SE 3.47/\allowbreak{}2.67; p\_FP = 0.0576) \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table*}
 
-Across all three sites under Regime S prior-transfer operating points (Table 9), learned + additive matches learned + tuned gate on known true hand-offs (+17 TP over A01 pooled known-only) while generating fewer false positives relative to both A01 (\ensuremath{-}6 FP) and tuned gating (0 / \ensuremath{-}12 \ensuremath{\Delta}TP/\ensuremath{\Delta}FP across the 51-pair symmetric difference; 5-min cluster CI [\ensuremath{-}22, \ensuremath{-}3], exact McNemar $p_{\mathrm{FP}} = 0.0227$; Fig. 14b--c). The false-positive reduction holds consistently on site-SH (0 / \ensuremath{-}7), site-JN (0 / \ensuremath{-}5), and under strict unsure handling (0 / \ensuremath{-}17, $p_{\mathrm{FP}} = 0.0060$; adversarial bound over unsure pairs $p_{\mathrm{FP}} \in [0.0005, 0.1221]$). Once all 23 and 12 previously unseen disagreements in the K-matched controls are resolved (0 unseen), matching total cross-camera link volume K makes additive and gated precision/recall not distinguishable (+1 / 0 at K = 112; +3 / \ensuremath{-}4 at K = 95; $p \ge 0.5235$), whereas matching the raw cosine cutoff without matching K (152 vs 112 links) raises both hits and false links (+11 / +17, 5 unseen; Appendix B Table B.4). Thus the Regime S advantage over tuned gating reflects selecting a more conservative operating volume (95 vs 112 links) without losing known true hand-offs. Representative association chains in Fig. 16 illustrate recovered vs false/unverified transitions across site-SH (L32859255--L32858653--L32859191/K98467919) and site-JN (A01 ch22--ch13--ch04--ch11 and ch14--ch12 vs learned ch16--ch12 and ch14--ch16--ch12 chains). On site-XA, both learned arms emit zero false cross-camera links (vs 1 FP for A01). Under lenient unsure-as-same, gating credits +5 additional unsure links on site-JN (\ensuremath{\Delta}TP/\ensuremath{\Delta}FP = \ensuremath{-}5 / \ensuremath{-}12).
+Across all three sites under Regime S prior-transfer operating points (Table 9), learned + additive matches learned + tuned gate on known true hand-offs (+17 TP over A01 pooled known-only) while generating fewer false positives relative to both A01 (\ensuremath{-}6 FP) and tuned gating (0 / \ensuremath{-}12 \ensuremath{\Delta}TP/\ensuremath{\Delta}FP across the 51-pair symmetric difference; 5-min cluster CI [\ensuremath{-}22, \ensuremath{-}3], exact McNemar $p_{\mathrm{FP}} = 0.0227$; Fig. 14b--c). The false-positive reduction holds consistently on site-SH (0 / \ensuremath{-}7), site-JN (0 / \ensuremath{-}5), and under strict unsure handling (0 / \ensuremath{-}17, $p_{\mathrm{FP}} = 0.0060$; adversarial bound over unsure pairs $p_{\mathrm{FP}} \in [0.0005, 0.1221]$). Once all 23 and 12 previously unseen disagreements in the K-matched controls are resolved (0 unseen), matching total cross-camera link volume K makes additive and gated precision/\allowbreak{}recall not distinguishable (+1 / 0 at K = 112; +3 / \ensuremath{-}4 at K = 95; $p \ge 0.5235$), whereas matching the raw cosine cutoff without matching K (152 vs 112 links) raises both hits and false links (+11 / +17, 5 unseen; Appendix B Table B.4). Thus the Regime S advantage over tuned gating reflects selecting a more conservative operating volume (95 vs 112 links) without losing known true hand-offs. Representative association chains in Fig. 16 illustrate recovered vs false/\allowbreak{}unverified transitions across site-SH (L32859255--L32858653--L32859191/\allowbreak{}K98467919) and site-JN (A01 ch22--ch13--ch04--ch11 and ch14--ch12 vs learned ch16--ch12 and ch14--ch16--ch12 chains). On site-XA, both learned arms emit zero false cross-camera links (vs 1 FP for A01). Under lenient unsure-as-same, gating credits +5 additional unsure links on site-JN (\ensuremath{\Delta}TP/\ensuremath{\Delta}FP = \ensuremath{-}5 / \ensuremath{-}12).
 
-During blinded review, 29 impure tracklets (77 contaminated crops: 24/72 on site-SH, 5/5 on site-JN, 0/0 on site-XA) were identified and removed post hoc with keep counts unchanged (Appendix B Table B.3). Re-running Regime S leaves learned full topology F1 identical (0.625 / 0.000 / 0.000; null spec 1.000 / 0.895 / 1.000), drops site-SH learned plain F1 from 0.667 to 0.600, and with all 35, 41, and 34 newly induced disagreements resolved (0 unseen) yields pooled known-only differences of +21 / \ensuremath{-}8 (Add \ensuremath{-} A01, $p_{\mathrm{TP}} = 0.0170$), +28 / +4 (Gate \ensuremath{-} A01, $p_{\mathrm{TP}} = 0.0018$), and \ensuremath{-}7 / \ensuremath{-}12 (Add \ensuremath{-} Gate, 5-min CI [\ensuremath{-}10, \ensuremath{-}4] / [\ensuremath{-}21, \ensuremath{-}2], $p_{\mathrm{FP}} = 0.0576$; strict \ensuremath{-}7 / \ensuremath{-}18, $p_{\mathrm{FP}} = 0.0096$; Table 9, Appendix B Table B.4, CF2 split counts in Supplementary S8). Across N = 7,261 unlinked cross-camera candidate pairs above the lower calibrated threshold ($\tau_{\mathrm{site}}(0.75) \le \cos < \tau_{\mathrm{site}}(0.85)$, gap $\le 180$ s), a stratified 30-pair sample yielded 1 same, 19 different, and 10 unsure verdicts (Horvitz--Thompson estimate 205.8 same pairs, 2.83\%, SE 205.3). External inference remains bounded by single-network upstream tuning, incomplete Stage-2 reference graphs, sparse traffic on site-JN, and residual mutual misses below the lower threshold.
+During blinded review, 29 impure tracklets (77 contaminated crops: 24/\allowbreak{}72 on site-SH, 5/\allowbreak{}5 on site-JN, 0/\allowbreak{}0 on site-XA) were identified and removed post hoc with keep counts unchanged (Appendix B Table B.3). Re-running Regime S leaves learned full topology F1 identical (0.625 / 0.000 / 0.000; null spec 1.000 / 0.895 / 1.000), drops site-SH learned plain F1 from 0.667 to 0.600, and with all 35, 41, and 34 newly induced disagreements resolved (0 unseen) yields pooled known-only differences of +21 / \ensuremath{-}8 (Add \ensuremath{-} A01, $p_{\mathrm{TP}} = 0.0170$), +28 / +4 (Gate \ensuremath{-} A01, $p_{\mathrm{TP}} = 0.0018$), and \ensuremath{-}7 / \ensuremath{-}12 (Add \ensuremath{-} Gate, 5-min CI [\ensuremath{-}10, \ensuremath{-}4] / [\ensuremath{-}21, \ensuremath{-}2], $p_{\mathrm{FP}} = 0.0576$; strict \ensuremath{-}7 / \ensuremath{-}18, $p_{\mathrm{FP}} = 0.0096$; Table 9, Appendix B Table B.4, CF2 split counts in Supplementary S8). Across N = 7,261 unlinked cross-camera candidate pairs above the lower calibrated threshold ($\tau_{\mathrm{site}}(0.75) \le \cos < \tau_{\mathrm{site}}(0.85)$, gap $\le 180$ s), a stratified 30-pair sample yielded 1 same, 19 different, and 10 unsure verdicts (Horvitz--Thompson estimate 205.8 same pairs, 2.83\%, SE 205.3). External inference remains bounded by single-network upstream tuning, incomplete Stage-2 reference graphs, sparse traffic on site-JN, and residual mutual misses below the lower threshold.
 
 \begin{figure*}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_site_timelines.pdf}
-\caption{Representative top-3 predicted cross-camera worker chains across site-SH and site-JN under Appearance only (A01), Learned + additive, and Learned + tuned gate (color/line style marks Stage-2/Stage-3 blinded verdicts: green confirmed same worker, crimson confirmed different worker, amber unsure, slate-blue unverified unanimous link).}
+\caption{Representative top-3 predicted cross-camera worker chains across site-SH and site-JN under Appearance only (A01), Learned + additive, and Learned + tuned gate (color/\allowbreak{}line style marks Stage-2/\allowbreak{}Stage-3 blinded verdicts: green confirmed same worker, crimson confirmed different worker, amber unsure, slate-blue unverified unanimous link).}
 \label{fig:fig16}
 \end{figure*}
 
@@ -809,9 +829,9 @@ Accessible non-retracted construction vision literature largely relies on appear
 
 \begin{itemize}
 \item Matching error costs to construction applications (productivity vs safety): In multi-camera tracking, additive scoring and tuned gating trade precision against cross-camera recall in ways that map differently onto site tasks. Under Regime S, additive scoring matched gating's true hand-off recovery (+17 TP over A01 across sites) while cutting false cross-camera links (0 / \ensuremath{-}12 \ensuremath{\Delta}TP/\ensuremath{\Delta}FP; McNemar $p_{\mathrm{FP}} = 0.0227$)---and across MTMMC (Delta-3b), additive gains +1.75 to +3.32 worker-minutes of correctly tracked multi-camera identity per worker-hour. For productivity and crew cycle-time analytics, reducing identity fragmentation and false identity merges preserves cleaner crew trajectories; conversely, safety proximity alerts require high link precision at hazardous bottlenecks (excavators, hoist gates), where tuned gating can suppress spurious un-windowed links if transition corridors are densely covered (cams11 full) and unlinked false alarms carry high alert fatigue.
-\item Avoiding catastrophic false-link explosions via unlabelled site calibration: Freezing MTMMC thresholds unchanged (Regime F) generated 21/38 zero-transition false topology edges on site-JN (Lin all spec 0.447), because site appearance distributions differ markedly from indoor factory cameras. Same-camera negative-pair quantile matching (Regime S) curbed null false edges across all three sites without target-site worker IDs (21/38 to 1/38 on site-JN; site-SH learned full F1 0.429 to 0.625).
-\item Managing sparse-yard self-edge dilution and tracklet front-end quality: When outdoor camera traffic across disjoint zones is sparse (site-JN: 7 empirical edges over 60 min), permitting self-edges in EM full produced 52/57 within-camera zone edges and zero cross-camera recall; isolating self-edges (em\_full\_iso) alone still failed under sparse traffic and E0 exclusions (0/7), whereas plain excluding self-edges retained the ch11--ch16 corridor (F1 = 0.190). Practically, site pipelines must audit detector/tracker quality (Section 6.7, where untuned fragment noise attenuated MTMMC gains; 148 Stage-2 and 29 Stage-3 impure tracklets needed pruning), guard self-edge share ($\ge 0.25$), and verify camera clock sync (36.51\%--100.0\%).
-\item Worker privacy governance and responsible site deployment: Multi-camera worker re-identification across job sites implicates worker privacy, consent, and labor oversight norms (Declarations). Automating face-level redaction (precise\_face\_ensemble\_v4) before archiving or reviewing site strips preserves downstream OSNet-AIN cosine stability (mean 0.9968--0.9991 across sites) while removing direct facial biometrics (0/120 identifiable face leaks, Wilson 95\% CI [0.00\%, 3.10\%], and 0/120 misplaced blurs in blinded human visual audit), supporting non-punitive aggregate workflow analytics under explicit notice and Restricted Academic Access governance.
+\item Avoiding catastrophic false-link explosions via unlabelled site calibration: Freezing MTMMC thresholds unchanged (Regime F) generated 21/\allowbreak{}38 zero-transition false topology edges on site-JN (Lin all spec 0.447), because site appearance distributions differ markedly from indoor factory cameras. Same-camera negative-pair quantile matching (Regime S) curbed null false edges across all three sites without target-site worker IDs (21/\allowbreak{}38 to 1/\allowbreak{}38 on site-JN; site-SH learned full F1 0.429 to 0.625).
+\item Managing sparse-yard self-edge dilution and tracklet front-end quality: When outdoor camera traffic across disjoint zones is sparse (site-JN: 7 empirical edges over 60 min), permitting self-edges in EM full produced 52/\allowbreak{}57 within-camera zone edges and zero cross-camera recall; isolating self-edges (em\_full\_iso) alone still failed under sparse traffic and E0 exclusions (0/\allowbreak{}7), whereas plain excluding self-edges retained the ch11--ch16 corridor (F1 = 0.190). Practically, site pipelines must audit detector/\allowbreak{}tracker quality (Section 6.7, where untuned fragment noise attenuated MTMMC gains; 148 Stage-2 and 29 Stage-3 impure tracklets needed pruning), guard self-edge share ($\ge 0.25$), and verify camera clock sync (36.51\%--100.0\%).
+\item Worker privacy governance and responsible site deployment: Multi-camera worker re-identification across job sites implicates worker privacy, consent, and labor oversight norms (Declarations). Automating face-level redaction (precise\_face\_ensemble\_v4) before archiving or reviewing site strips preserves downstream OSNet-AIN cosine stability (mean 0.9968--0.9991 across sites) while removing direct facial biometrics (0/\allowbreak{}120 identifiable face leaks, Wilson 95\% CI [0.00\%, 3.10\%], and 0/\allowbreak{}120 misplaced blurs in blinded human visual audit), supporting non-punitive aggregate workflow analytics under explicit notice and Restricted Academic Access governance.
 \end{itemize}
 
 \subsection{Relation to prior work}
@@ -827,9 +847,9 @@ Previous arguments against hard spatio-temporal constraints \cite{Specker2022EUS
 Four structured limitations bound interpretation across evidence tiers:
 
 \begin{enumerate}
-\item Dependency on ground-truth tracklets on MTMMC (Tier T): Primary confirmatory MTMMC verdicts rely on GT tracklets (1.64--1.87 tracklets per camera-identity). Switching to untuned YOLO11l + ByteTrack tracklets shifted 22 of 36 frozen contrast categories (13 sign flips; Section 6.7, Fig. 13, Appendix A Table A.2), left only 2/12 learned additive contrasts larger than A01 (1/12 reaching 0.010), kept duplicate-box GT crediting bounds of 0.010--0.031 under full splits, and concentrated links within cameras, bounding benchmark extrapolation to raw end-to-end detectors without short-fragment filtering or tracker tuning.
-\item Single-network tuning, search-budget asymmetry, and statistical power (Tier C/R): Baseline MTMMC grid sizes favored additive EM exploration (1,056/297 vs 140) while gates lacked multi-parameter window sweeps; post-hoc equal-budget 140-cell, window-tuned (Delta-1), and 10-scene LOSO-10 controls (Section 6.8) address these asymmetries inside MTMMC, yet every run still inherits single-factory network structure (cams11 \ensuremath{\subset} cams16 dependence, 3 test scenes precluding cluster Wald tests \cite{CameronGelbachMiller2008}, and non-blinding disclosures in Section 4.4).
-\item Exploratory three-site evaluation without ground-truth identities (Tier L): Construction sites lacked exhaustive worker IDs, precluding site IDF1 computation; Stage-2 empirical graphs contain 53 unsure edges, Stage-3 blinded auditing resolved 165 primary plus 285 supplementary disagreement/audit pairs (22 primary unsure; 0 unseen remaining in K-matched and post-pruning contrasts; 30-pair intra-rater $\kappa = 0.933$), and a 30-pair Horvitz--Thompson sample across 7,261 unlinked candidates above the lower cosine cutoff estimated 205.8 residual missed same-worker pairs (2.83\%), while pairs below that cutoff remain unmeasured.
+\item Dependency on ground-truth tracklets on MTMMC (Tier T): Primary confirmatory MTMMC verdicts rely on GT tracklets (1.64--1.87 tracklets per camera-identity). Switching to untuned YOLO11l + ByteTrack tracklets shifted 22 of 36 frozen contrast categories (13 sign flips; Section 6.7, Fig. 13, Appendix A Table A.2), left only 2/\allowbreak{}12 learned additive contrasts larger than A01 (1/\allowbreak{}12 reaching 0.010), kept duplicate-box GT crediting bounds of 0.010--0.031 under full splits, and concentrated links within cameras, bounding benchmark extrapolation to raw end-to-end detectors without short-fragment filtering or tracker tuning.
+\item Single-network tuning, search-budget asymmetry, and statistical power (Tier C/\allowbreak{}R): Baseline MTMMC grid sizes favored additive EM exploration (1,056/\allowbreak{}297 vs 140) while gates lacked multi-parameter window sweeps; post-hoc equal-budget 140-cell, window-tuned (Delta-1), and 10-scene LOSO-10 controls (Section 6.8) address these asymmetries inside MTMMC, yet every run still inherits single-factory network structure (cams11 \ensuremath{\subset} cams16 dependence, 3 test scenes precluding cluster Wald tests \cite{CameronGelbachMiller2008}, and non-blinding disclosures in Section 4.4).
+\item Exploratory three-site evaluation without ground-truth identities (Tier L): Construction sites lacked exhaustive worker IDs, precluding site IDF1 computation; Stage-2 empirical graphs contain 53 unsure edges, Stage-3 blinded auditing resolved 165 primary plus 285 supplementary disagreement/\allowbreak{}audit pairs (22 primary unsure; 0 unseen remaining in K-matched and post-pruning contrasts; 30-pair intra-rater $\kappa = 0.933$), and a 30-pair Horvitz--Thompson sample across 7,261 unlinked candidates above the lower cosine cutoff estimated 205.8 residual missed same-worker pairs (2.83\%), while pairs below that cutoff remain unmeasured.
 \item Clock synchronization and privacy-governance scope: Hardware MTMMC clock drift was unmeasured (motivating Section 6.5 perturbations); site OCR coverage varied down to 36.51\% on one site-XA camera; and retrospective evaluation of routine construction CCTV remains bounded by de-identified Restricted Academic Access governance without individual worker identity ground truth (Declarations).
 \end{enumerate}
 
@@ -837,14 +857,14 @@ Four structured limitations bound interpretation across evidence tiers:
 
 \label{sec:9}
 
-Across our pre-specified controlled benchmark on the 16-camera MTMMC factory network (GT tracklet front end, hyperparameters selected on six same-network labelled scenes, frozen test evaluation on three held-out scenes; Tier C), a full-candidate additive prior yields higher test IDF1 than tuned window gating under both pseudo-label EM and ground-truth oracle topologies in cams11 plain (+0.0239 / +0.0191), cams16 full (+0.0499 / +0.0281), and cams16 plain (+0.0287 / +0.0459), whereas in cams11 full the two usages are not distinguishable on learned EM (\ensuremath{-}0.0048) and tuned window gating achieves higher IDF1 on the supervised oracle (\ensuremath{-}0.0309). Relative to appearance-only baseline A01, learned + additive prior is non-inferior (0.010 margin) across three cells (robust higher, borderline in cams11 full; undetermined in cams11 plain) and non-inferior to Cho (1.0 s and 3 s; original bin width unstated), Lin all, and Lin gt (GT adjacency) across both cams16 cells (undetermined in cams11). Untuned predicted tracklets attenuate gains over A01 while learned additive scoring remains larger than gating across all four cells (Tier T, Section 6.7), and Round-1 post-hoc MTMMC controls (Tier R, Section 6.8) verify that candidate retention outside transit windows ($\mathcal{C}_{\mathrm{all}}$ vs $\mathcal{C}_{\mathrm{win}}$) drives +0.0254 to +0.0450 on cams16 and that equal-budget additive priors outperform A01 (9/10--10/10 scenes) and equal/window-tuned gates (7/10--10/10 scenes) on 10-scene nested LOSO-10.
+Across our pre-specified controlled benchmark on the 16-camera MTMMC factory network (GT tracklet front end, hyperparameters selected on six same-network labelled scenes, frozen test evaluation on three held-out scenes; Tier C), a full-candidate additive prior yields higher test IDF1 than tuned window gating under both pseudo-label EM and ground-truth oracle topologies in cams11 plain (+0.0239 / +0.0191), cams16 full (+0.0499 / +0.0281), and cams16 plain (+0.0287 / +0.0459), whereas in cams11 full the two usages are not distinguishable on learned EM (\ensuremath{-}0.0048) and tuned window gating achieves higher IDF1 on the supervised oracle (\ensuremath{-}0.0309). Relative to appearance-only baseline A01, learned + additive prior is non-inferior (0.010 margin) across three cells (robust higher, borderline in cams11 full; undetermined in cams11 plain) and non-inferior to Cho (1.0 s and 3 s; original bin width unstated), Lin all, and Lin gt (GT adjacency) across both cams16 cells (undetermined in cams11). Untuned predicted tracklets attenuate gains over A01 while learned additive scoring remains larger than gating across all four cells (Tier T, Section 6.7), and Round-1 post-hoc MTMMC controls (Tier R, Section 6.8) verify that candidate retention outside transit windows ($\mathcal{C}_{\mathrm{all}}$ vs $\mathcal{C}_{\mathrm{win}}$) drives +0.0254 to +0.0450 on cams16 and that equal-budget additive priors outperform A01 (9/\allowbreak{}10--10/\allowbreak{}10 scenes) and equal/\allowbreak{}window-tuned gates (7/\allowbreak{}10--10/\allowbreak{}10 scenes) on 10-scene nested LOSO-10.
 
-Across three working construction sites (25 active cameras, 3,296 cleaned tracklets, zero target-site worker IDs; Tier L, exploratory), unlabelled same-camera negative-pair calibration (Regime S) eliminates excessive frozen-transfer false topology edges (Lin all null false positives falling from 21/38 to 1/38 on site-JN) and improves dense-site learned topology F1 (0.429 to 0.625 on site-SH), while revealing self-edge dilution on sparse corridors (52/57 self-edges on site-JN dropping full recall to 0/7 even after self-edge denominator isolation vs plain corridor recovery at 0.190). Across the Stage-3 186-pair blinded audit (known-only pooled), learned + additive matches learned + tuned gate on true hand-off recovery (+17 TP over A01) with fewer false links (0 / \ensuremath{-}12 pooled \ensuremath{\Delta}TP/\ensuremath{\Delta}FP; McNemar $p_{\mathrm{FP}} = 0.0227$). Practical site worker-tracking deployments must pair unlabelled threshold transfer with self-edge guards, front-end tracklet curation, wall-clock checks, and facial-redaction governance.
+Across three working construction sites (25 active cameras, 3,296 cleaned tracklets, zero target-site worker IDs; Tier L, exploratory), unlabelled same-camera negative-pair calibration (Regime S) eliminates excessive frozen-transfer false topology edges (Lin all null false positives falling from 21/\allowbreak{}38 to 1/\allowbreak{}38 on site-JN) and improves dense-site learned topology F1 (0.429 to 0.625 on site-SH), while revealing self-edge dilution on sparse corridors (52/\allowbreak{}57 self-edges on site-JN dropping full recall to 0/\allowbreak{}7 even after self-edge denominator isolation vs plain corridor recovery at 0.190). Across the Stage-3 186-pair blinded audit (known-only pooled), learned + additive matches learned + tuned gate on true hand-off recovery (+17 TP over A01) with fewer false links (0 / \ensuremath{-}12 pooled \ensuremath{\Delta}TP/\ensuremath{\Delta}FP; McNemar $p_{\mathrm{FP}} = 0.0227$). Practical site worker-tracking deployments must pair unlabelled threshold transfer with self-edge guards, front-end tracklet curation, wall-clock checks, and facial-redaction governance.
 
 % Mandatory Automation in Construction unnumbered declarations before References
 \section*{CRediT authorship contribution statement}
 
-Bo Liu: Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing. Yujie Lu: Funding acquisition, Writing -- review \& editing.
+Bo Liu: Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft, Writing -- review \& editing. Wei Wei: Data curation, Visualization, Writing -- original draft, Writing -- review \& editing. Yujie Lu: Funding acquisition, Writing -- review \& editing.
 
 \section*{Declaration of competing interest}
 
@@ -856,7 +876,7 @@ This work was supported by the National Key R\&D Program of China (Grant No. 202
 
 \section*{Ethics statement}
 
-The external three-site construction dataset (\texttt{site-SH}, \texttt{site-JN}, and \texttt{site-XA}; 25 active cameras) records routine industrial operations under site-owner authorization. Automated three-model facial-organ ensemble redaction (\texttt{precise\_face\_ensemble\_v4}, combining YOLOv8m-face, YOLO11m-pose, and YuNet with side-profile pose rescue, rear-pose veto, shoulder/torso veto, irreversible pixelation, Gaussian blur, cryptographic dithering, and OSD timestamp scrubbing) was applied across all 7,168 visual audit images/crops prior to human verification and archival packaging under Restricted Academic Access. Blinded human visual verification across 120 stratified crops confirmed \texttt{0/120} identifiable face leaks (\texttt{0.00\%}, Wilson \texttt{95\%} CI \texttt{[0.00\%, 3.10\%]}) and \texttt{0/120} misplaced non-face blurs. The recordings consist exclusively of retrospective, non-interventional observations from existing fixed safety-monitoring CCTV cameras deployed under routine site-operator notice for construction safety management; no experimental interventions, biometric databases, worker identifiers, payroll/HR linkages, or individual performance assessments were performed, and all raw video streams remain stored offline while archived audit derivatives were irreversibly face-redacted and date/project-scrubbed. Under institutional and journal guidelines governing retrospective non-interventional analysis of de-identified engineering operations footage, dedicated human-subjects institutional review board (IRB) approval and individual written informed consent were not required. Head-blurred illustrative crops from MTMMC scene \texttt{s01} (\texttt{Fig. 10}; eight bounding-box thumbnails) are reproduced strictly for non-commercial academic reporting within the publication allowance of Section 1(c) of the signed MTMMC Benchmark Use Agreement (executed 17 December 2024; \cite{Woo2024MTMMC}) and remain excluded from open-license or commercial reuse.
+The external three-site construction dataset (\texttt{site-SH}, \texttt{site-JN}, and \texttt{site-XA}; 25 active cameras) records routine industrial operations under site-owner authorization. Automated three-model facial-organ ensemble redaction (\texttt{precise\_\allowbreak{}face\_\allowbreak{}ensemble\_\allowbreak{}v4}, combining YOLOv8m-face, YOLO11m-pose, and YuNet with side-profile pose rescue, rear-pose veto, shoulder/\allowbreak{}torso veto, irreversible pixelation, Gaussian blur, cryptographic dithering, and OSD timestamp scrubbing) was applied across all 7,168 visual audit images/\allowbreak{}crops prior to human verification and archival packaging under Restricted Academic Access. Blinded human visual verification across 120 stratified crops confirmed \texttt{0/\allowbreak{}120} identifiable face leaks (\texttt{0.00\%}, Wilson \texttt{95\%} CI \texttt{[0.00\%, 3.10\%]}) and \texttt{0/\allowbreak{}120} misplaced non-face blurs. The recordings consist exclusively of retrospective, non-interventional observations from existing fixed safety-monitoring CCTV cameras deployed under routine site-operator notice for construction safety management; no experimental interventions, biometric databases, worker identifiers, payroll/\allowbreak{}HR linkages, or individual performance assessments were performed, and all raw video streams remain stored offline while archived audit derivatives were irreversibly face-redacted and date/\allowbreak{}project-scrubbed. Under institutional and journal guidelines governing retrospective non-interventional analysis of de-identified engineering operations footage, dedicated human-subjects institutional review board (IRB) approval and individual written informed consent were not required. Head-blurred illustrative crops from MTMMC scene \texttt{s01} (\texttt{Fig. 10}; eight bounding-box thumbnails) are reproduced strictly for non-commercial academic reporting within the publication allowance of Section 1(c) of the signed MTMMC Benchmark Use Agreement (executed 17 December 2024; \cite{Woo2024MTMMC}) and remain excluded from open-license or commercial reuse.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the writing process}
 
@@ -864,7 +884,7 @@ During the preparation of this work the authors used large language model assist
 
 \section*{Data and code availability}
 
-The MTMMC factory benchmark \cite{Woo2024MTMMC} is available from its authors under a non-commercial academic license. Frozen pipeline code, configuration files (commit \texttt{4a3f458}), pre-specified rules (commit \texttt{b8ebe1d}, archived verbatim in \texttt{docs/analysis\_spec\_b8ebe1d.md} with SHA-256 provenance digests in \texttt{docs/FROZEN\_PROVENANCE\_SHA256.json}), and reproduction scripts are publicly archived at \texttt{https://github.com/LeoAKALiu/cnt-topology-mct} (release \texttt{v1.0.0}: \texttt{https://github.com/LeoAKALiu/cnt-topology-mct/releases/tag/v1.0.0}). For the three-site construction dataset (\texttt{site-study-v1}), derived trajectory embeddings, wall-clock alignment grids, cleaned tracklet geometry, Stage-2 empirical transition graphs, and Stage-3 blinded pairwise verification records are deposited alongside \texttt{precise\_face\_ensemble\_v4} visual audit assets under Zenodo Restricted Academic Access (non-commercial + non-re-identification covenant; raw un-redacted facial images remain withheld locally) at \texttt{https://doi.org/10.5281/zenodo.24678082} (DOI: \texttt{10.5281/zenodo.24678082}).
+The MTMMC factory benchmark \cite{Woo2024MTMMC} is available from its authors under a non-commercial academic license. Frozen pipeline code, configuration files (commit \texttt{4a3f458}), pre-specified rules (commit \texttt{b8ebe1d}, archived verbatim in \texttt{docs/\allowbreak{}analysis\_\allowbreak{}spec\_\allowbreak{}b8ebe1d.md} with SHA-256 provenance digests in \texttt{docs/\allowbreak{}FROZEN\_\allowbreak{}PROVENANCE\_\allowbreak{}SHA256.json}), and reproduction scripts are publicly archived at \url{https://github.com/LeoAKALiu/cnt-topology-mct} (release \texttt{v1.0.0}). For the three-site construction dataset (\texttt{site-study-v1}), derived trajectory embeddings, wall-clock alignment grids, cleaned tracklet geometry, Stage-2 empirical transition graphs, and Stage-3 blinded pairwise verification records are deposited alongside \texttt{precise\_\allowbreak{}face\_\allowbreak{}ensemble\_\allowbreak{}v4} visual audit assets under Zenodo Restricted Academic Access (non-commercial + non-re-identification covenant; raw un-redacted facial images remain withheld locally) at \url{https://doi.org/10.5281/zenodo.24678082}.
 
 \bibliographystyle{elsarticle-num}
 \bibliography{references}
@@ -888,30 +908,33 @@ These in-text appendices summarize terminology mappings (\texttt{Appendix A}), p
 \footnotesize
 \caption{Manuscript-to-archive method and protocol crosswalk}
 \label{tab:appA1}
-\begin{tabular}{p{0.18\columnwidth}p{0.27\columnwidth}p{0.40\columnwidth}}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
+\begin{tabular}{L{0.20\linewidth}L{0.28\linewidth}L{0.44\linewidth}}
 \toprule
 Manuscript label & Archive row / comparison code & Definition and role \\
 \midrule
 Zero association & \texttt{a00} & Within-camera tracklets kept distinct; zero cross-camera links (\texttt{IDF1} floor). \\
-Appearance-only baseline (A01) & \texttt{a01\_full}, \texttt{a01\_plain} & Cosine appearance similarity only (\texttt{lambda = 0}, no topology or time prior). \\
-Learned + additive prior & \texttt{em\_full}, \texttt{em\_plain}, \texttt{em\_bonus} & EM-inferred topology + soft additive KDE/histogram prior (\texttt{s + lambda }, full $\mathcal{C}_{\mathrm{all}}$). \\
-Learned + tuned window gate & \texttt{em\_gatea\_full}, \texttt{em\_gatea\_plain} & EM topology with hard window gate and \ensuremath{\alpha}-weighted prior inside window (\texttt{alpha = 0.90} full, \texttt{0.95} plain). \\
-Learned + fixed gate (\ensuremath{\alpha} = 0.6) & \texttt{em\_gate\_full}, \texttt{em\_gate\_plain} & Pre-specified \ensuremath{\alpha} = 0.60 window gate (\texttt{Tier D} co-reported rows). \\
-Learned + pure gate (\ensuremath{\alpha} = 1.0) & \texttt{em\_puregate\_full}, \texttt{em\_puregate\_plain} & Window-only candidate restriction without inside-window prior bonus (\texttt{Tier R} control). \\
-Window-tuned gate (Delta-1) & \texttt{em\_gatea\_tunedwin\_*}, \texttt{em\_gatea\_bmatch\_*} & Jointly selected window \texttt{(K\_w, min\_tr, min\_pct, w\_p, w\_t)} and 140-cell budget match (\texttt{Tier R}). \\
-Opponents (\texttt{Cho 1.0 s / 3 s}, \texttt{Lin all / GT}) & \texttt{cho}, \texttt{chow}, \texttt{lin\_all}, \texttt{lin\_gt} (\texttt{\_bonus} for additive) & Unlabelled topology baselines under native scoring or additive scoring on their fitted topology. \\
-Oracle topology & \texttt{oracle\_bonus\_*}, \texttt{oracle\_gatea\_*} & Ground-truth-fitted transition topology (\texttt{Claims 3a-3b} reference). \\
-Protocols (\texttt{full} / \texttt{plain}) & \texttt{\_full}, \texttt{\_plain} & \texttt{full} retains same-camera re-entry and zero-gap overlap pairs; \texttt{plain} excludes both. \\
+Appearance-only baseline (A01) & \texttt{a01\_\allowbreak{}full}, \texttt{a01\_\allowbreak{}plain} & Cosine appearance similarity only (\texttt{lambda = 0}, no topology or time prior). \\
+Learned + additive prior & \texttt{em\_\allowbreak{}full}, \texttt{em\_\allowbreak{}plain}, \texttt{em\_\allowbreak{}bonus} & EM-inferred topology + soft additive KDE/\allowbreak{}histogram prior (\texttt{s + lambda }, full $\mathcal{C}_{\mathrm{all}}$). \\
+Learned + tuned window gate & \texttt{em\_\allowbreak{}gatea\_\allowbreak{}full}, \texttt{em\_\allowbreak{}gatea\_\allowbreak{}plain} & EM topology with hard window gate and \ensuremath{\alpha}-weighted prior inside window (\texttt{alpha = 0.90} full, \texttt{0.95} plain). \\
+Learned + fixed gate (\ensuremath{\alpha} = 0.6) & \texttt{em\_\allowbreak{}gate\_\allowbreak{}full}, \texttt{em\_\allowbreak{}gate\_\allowbreak{}plain} & Pre-specified \ensuremath{\alpha} = 0.60 window gate (\texttt{Tier D} co-reported rows). \\
+Learned + pure gate (\ensuremath{\alpha} = 1.0) & \texttt{em\_\allowbreak{}puregate\_\allowbreak{}full}, \texttt{em\_\allowbreak{}puregate\_\allowbreak{}plain} & Window-only candidate restriction without inside-window prior bonus (\texttt{Tier R} control). \\
+Window-tuned gate (Delta-1) & \texttt{em\_\allowbreak{}gatea\_\allowbreak{}tunedwin\_\allowbreak{}*}, \texttt{em\_\allowbreak{}gatea\_\allowbreak{}bmatch\_\allowbreak{}*} & Jointly selected window \texttt{(K\_\allowbreak{}w, min\_\allowbreak{}tr, min\_\allowbreak{}pct, w\_\allowbreak{}p, w\_\allowbreak{}t)} and 140-cell budget match (\texttt{Tier R}). \\
+Opponents (\texttt{Cho 1.0 s /\allowbreak{} 3 s}, \texttt{Lin all /\allowbreak{} GT}) & \texttt{cho}, \texttt{chow}, \texttt{lin\_\allowbreak{}all}, \texttt{lin\_\allowbreak{}gt} (\texttt{\_\allowbreak{}bonus} for additive) & Unlabelled topology baselines under native scoring or additive scoring on their fitted topology. \\
+Oracle topology & \texttt{oracle\_\allowbreak{}bonus\_\allowbreak{}*}, \texttt{oracle\_\allowbreak{}gatea\_\allowbreak{}*} & Ground-truth-fitted transition topology (\texttt{Claims 3a-3b} reference). \\
+Protocols (\texttt{full} / \texttt{plain}) & \texttt{\_\allowbreak{}full}, \texttt{\_\allowbreak{}plain} & \texttt{full} retains same-camera re-entry and zero-gap overlap pairs; \texttt{plain} excludes both. \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
 
 \begin{table*}[tbp]
 \centering
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{Primary contrasts on the predicted tracklet front end (\texttt{YOLO11l + ByteTrack}, six tune scenes; Tier T)}
 \label{tab:appA2}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
 \begin{tabular}{llllll}
 \toprule
 Cell & Contrast & GT front end (\texttt{F}) & Predicted, frozen (\texttt{F}) & Predicted, reselected \texttt{tau} (\texttt{R1}) & Predicted, joint reselection (\texttt{R2}) \\
@@ -954,8 +977,9 @@ cams16 plain & Learned + additive \ensuremath{-} learned + tuned gate & +0.0274 
 \begin{table*}[tbp]
 \centering
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption*{(Continued) Primary contrasts on the predicted tracklet front end (\texttt{YOLO11l + ByteTrack}, six tune scenes; Tier T)}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
 \begin{tabular}{llllll}
 \toprule
 Cell & Contrast & GT front end (\texttt{F}) & Predicted, frozen (\texttt{F}) & Predicted, reselected \texttt{tau} (\texttt{R1}) & Predicted, joint reselection (\texttt{R2}) \\
@@ -976,12 +1000,13 @@ cams16 plain & Learned + additive \ensuremath{-} oracle + additive & \ensuremath
 \begin{table*}[tbp]
 \centering
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{Predicted-front-end error channels and short-tracklet filtering bridge (six tune scenes; Tier T)}
 \label{tab:appA3}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
 \begin{tabular}{llrlllll}
 \toprule
-Camera set & Front end / split & Negative \texttt{p98} & Pos. cosine mean (pure / mixed) & Purity: pure / mixed / unmapped & Adjacent neg.-\texttt{Delta t} share & Short \texttt{<46} f share (\texttt{unmapped} rate) & Filtered \texttt{1a} (\texttt{Filter\_len46}, \texttt{full} / \texttt{plain}) \\
+Camera set & Front end / split & Negative \texttt{p98} & Pos. cosine mean (pure / mixed) & Purity: pure / mixed / unmapped & Adjacent neg.-\texttt{Delta t} share & Short \texttt{<46} f share (\texttt{unmapped} rate) & Filtered \texttt{1a} (\texttt{Filter\_\allowbreak{}len46}, \texttt{full} / \texttt{plain}) \\
 \midrule
 cams16 & GT tracklets (tune mean) & 0.8904 & 0.8298 / --- & 1.000 / 0.000 / 0.000 & 0.437 & --- & Baseline reference \\
 cams16 & Predicted tracklets (tune mean) & 0.8797 & 0.7734 / 0.8006 & 0.178 / 0.534 / 0.289 & 0.398 (pure) / 0.471 (mixed) & 0.212 (0.527) & +0.0175 / \ensuremath{-}0.0066 \\
@@ -995,31 +1020,32 @@ cams11 & Predicted tracklets (tune mean) & 0.8822 & 0.7527 / 0.7780 & 0.155 / 0.
 \begin{table*}[tbp]
 \centering
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{Summary of Round-1 post-hoc test controls on MTMMC (GT tracklets; Tier R)}
 \label{tab:appA4}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
-\begin{tabular}{lllrrl}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
+\begin{tabular}{llL{0.235\linewidth}rR{0.155\linewidth}L{0.155\linewidth}}
 \toprule
 Control family & Cell & Comparison & Point diff (\texttt{30 s} \texttt{95\%} BCa CI) & Scenes pos (\texttt{B = 10,000} / \texttt{LOSO-10}) & Reading \\
 \midrule
-Pure gate (\texttt{alpha = 1.0}) & cams11 & Learned additive \ensuremath{-} pure gate (full) & +0.0022 ([\ensuremath{-}0.0160, +0.0223]) & 2/3 & interval contains 0 \\
-Pure gate (\texttt{alpha = 1.0}) & cams11 & Learned additive \ensuremath{-} pure gate (plain) & +0.0250 ([+0.0081, +0.0435]) & 3/3 & higher \\
-Pure gate (\texttt{alpha = 1.0}) & cams16 & Learned additive \ensuremath{-} pure gate (full) & +0.0490 ([+0.0372, +0.0622]) & 3/3 & higher \\
-Pure gate (\texttt{alpha = 1.0}) & cams16 & Learned additive \ensuremath{-} pure gate (plain) & +0.0291 ([+0.0135, +0.0452]) & 3/3 & higher \\
-Symmetric \texttt{V} (\texttt{Add-Gate}) & cams11 & Additive(\texttt{V\_add}) \ensuremath{-} tuned gate(\texttt{V\_gate}, full) & \ensuremath{-}0.0048 ([\ensuremath{-}0.0205, +0.0102]) & 1/3 & interval contains 0 \\
-Symmetric \texttt{V} (\texttt{Add-Gate}) & cams16 & Additive(\texttt{V\_add}) \ensuremath{-} tuned gate(\texttt{V\_gate}, full) & +0.0418 ([+0.0231, +0.0620]) & 3/3 & higher \\
-Equal budget (\texttt{140} cells) & cams11 & Learned additive (140-cell) \ensuremath{-} A01 (full) & +0.0025 ([\ensuremath{-}0.0154, +0.0222]) & 2/3 & interval contains 0 \\
-Equal budget (\texttt{140} cells) & cams16 & Learned additive (140-cell) \ensuremath{-} A01 (full) & +0.0225 ([+0.0103, +0.0356]) & 3/3 & higher \\
-\texttt{Delta-1} window-tuned gate & cams11 & Learned additive \ensuremath{-} tuned-window gate (full) & \ensuremath{-}0.0096 ([\ensuremath{-}0.0229, +0.0037]) & 1/3 & mixed scenes, interval contains 0 \\
-\texttt{Delta-1} window-tuned gate & cams16 & Learned additive \ensuremath{-} tuned-window gate (full) & +0.0236 ([+0.0086, +0.0384]) & 3/3 & higher \\
-\texttt{Delta-2} \texttt{2x2} main effects & cams16 & Candidate expansion (\texttt{C\_all - C\_win}, full) & +0.0402 ([+0.0317, +0.0494]) & 3/3 & higher \\
-\texttt{Delta-2} \texttt{2x2} main effects & cams16 & Score form (\texttt{additive - convex}, fixed \texttt{C}, full) & +0.0096 ([+0.0010, +0.0177]) & 3/3 & higher \\
-\texttt{Delta-4} \texttt{LOSO-10} (10 scenes) & cams11 & LOSO-10: Learned additive (140) \ensuremath{-} A01 (full) & +0.0124 ([+0.0054, +0.0199]) & 9/10 & Wilcoxon p = 0.0059 \\
-\texttt{Delta-4} \texttt{LOSO-10} (10 scenes) & cams16 & LOSO-10: Learned additive (140) \ensuremath{-} A01 (full) & +0.0464 ([+0.0334, +0.0604]) & 10/10 & Wilcoxon p = 0.0020 \\
-\texttt{Delta-4} \texttt{LOSO-10} (10 scenes) & cams11 & LOSO-10: Learned additive (140) \ensuremath{-} window-tuned gate (full) & +0.0140 ([\ensuremath{-}0.0021, +0.0304]) & 7/10 & Wilcoxon p = 0.1055 \\
-\texttt{Delta-4} \texttt{LOSO-10} (10 scenes) & cams16 & LOSO-10: Learned additive (140) \ensuremath{-} window-tuned gate (full) & +0.0278 ([+0.0128, +0.0402]) & 9/10 & Wilcoxon p = 0.0098 \\
-\texttt{Delta-4} \texttt{LOSO-10} (10 scenes) & cams11 & LOSO-10: Learned additive (140) \ensuremath{-} window-tuned gate (plain) & +0.0190 ([+0.0143, +0.0247]) & 10/10 & Wilcoxon p = 0.0020 \\
-\texttt{Delta-4} \texttt{LOSO-10} (10 scenes) & cams16 & LOSO-10: Learned additive (140) \ensuremath{-} window-tuned gate (plain) & +0.0108 ([+0.0048, +0.0161]) & 9/10 & Wilcoxon p = 0.0195 \\
+Pure gate (\texttt{alpha = 1.0}) & cams11 & Learned additive \ensuremath{-} pure gate (full) & +0.0022 ([\ensuremath{-}0.0160, +0.0223]) & 2/\allowbreak{}3 & interval contains 0 \\
+Pure gate (\texttt{alpha = 1.0}) & cams11 & Learned additive \ensuremath{-} pure gate (plain) & +0.0250 ([+0.0081, +0.0435]) & 3/\allowbreak{}3 & higher \\
+Pure gate (\texttt{alpha = 1.0}) & cams16 & Learned additive \ensuremath{-} pure gate (full) & +0.0490 ([+0.0372, +0.0622]) & 3/\allowbreak{}3 & higher \\
+Pure gate (\texttt{alpha = 1.0}) & cams16 & Learned additive \ensuremath{-} pure gate (plain) & +0.0291 ([+0.0135, +0.0452]) & 3/\allowbreak{}3 & higher \\
+Symmetric \texttt{V} (\texttt{Add-Gate}) & cams11 & Additive(\texttt{V\_\allowbreak{}add}) \ensuremath{-} tuned gate(\texttt{V\_\allowbreak{}gate}, full) & \ensuremath{-}0.0048 ([\ensuremath{-}0.0205, +0.0102]) & 1/\allowbreak{}3 & interval contains 0 \\
+Symmetric \texttt{V} (\texttt{Add-Gate}) & cams16 & Additive(\texttt{V\_\allowbreak{}add}) \ensuremath{-} tuned gate(\texttt{V\_\allowbreak{}gate}, full) & +0.0418 ([+0.0231, +0.0620]) & 3/\allowbreak{}3 & higher \\
+Equal budget (\texttt{140} cells) & cams11 & Learned additive (140-cell) \ensuremath{-} A01 (full) & +0.0025 ([\ensuremath{-}0.0154, +0.0222]) & 2/\allowbreak{}3 & interval contains 0 \\
+Equal budget (\texttt{140} cells) & cams16 & Learned additive (140-cell) \ensuremath{-} A01 (full) & +0.0225 ([+0.0103, +0.0356]) & 3/\allowbreak{}3 & higher \\
+\texttt{Delta-1} window-tuned gate & cams11 & Learned additive \ensuremath{-} tuned-window gate (full) & \ensuremath{-}0.0096 ([\ensuremath{-}0.0229, +0.0037]) & 1/\allowbreak{}3 & mixed scenes, interval contains 0 \\
+\texttt{Delta-1} window-tuned gate & cams16 & Learned additive \ensuremath{-} tuned-window gate (full) & +0.0236 ([+0.0086, +0.0384]) & 3/\allowbreak{}3 & higher \\
+\texttt{Delta-2} \texttt{2x2} main effects & cams16 & Candidate expansion (\texttt{C\_\allowbreak{}all - C\_\allowbreak{}win}, full) & +0.0402 ([+0.0317, +0.0494]) & 3/\allowbreak{}3 & higher \\
+\texttt{Delta-2} \texttt{2x2} main effects & cams16 & Score form (\texttt{additive - convex}, fixed \texttt{C}, full) & +0.0096 ([+0.0010, +0.0177]) & 3/\allowbreak{}3 & higher \\
+\texttt{Delta-4} \texttt{LOSO-10} (10 scenes) & cams11 & LOSO-10: Learned additive (140) \ensuremath{-} A01 (full) & +0.0124 ([+0.0054, +0.0199]) & 9/\allowbreak{}10 & Wilcoxon p = 0.0059 \\
+\texttt{Delta-4} \texttt{LOSO-10} (10 scenes) & cams16 & LOSO-10: Learned additive (140) \ensuremath{-} A01 (full) & +0.0464 ([+0.0334, +0.0604]) & 10/\allowbreak{}10 & Wilcoxon p = 0.0020 \\
+\texttt{Delta-4} \texttt{LOSO-10} (10 scenes) & cams11 & LOSO-10: Learned additive (140) \ensuremath{-} window-tuned gate (full) & +0.0140 ([\ensuremath{-}0.0021, +0.0304]) & 7/\allowbreak{}10 & Wilcoxon p = 0.1055 \\
+\texttt{Delta-4} \texttt{LOSO-10} (10 scenes) & cams16 & LOSO-10: Learned additive (140) \ensuremath{-} window-tuned gate (full) & +0.0278 ([+0.0128, +0.0402]) & 9/\allowbreak{}10 & Wilcoxon p = 0.0098 \\
+\texttt{Delta-4} \texttt{LOSO-10} (10 scenes) & cams11 & LOSO-10: Learned additive (140) \ensuremath{-} window-tuned gate (plain) & +0.0190 ([+0.0143, +0.0247]) & 10/\allowbreak{}10 & Wilcoxon p = 0.0020 \\
+\texttt{Delta-4} \texttt{LOSO-10} (10 scenes) & cams16 & LOSO-10: Learned additive (140) \ensuremath{-} window-tuned gate (plain) & +0.0108 ([+0.0048, +0.0161]) & 9/\allowbreak{}10 & Wilcoxon p = 0.0195 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -1038,20 +1064,21 @@ Equal budget (\texttt{140} cells) & cams16 & Learned additive (140-cell) \ensure
 \label{sec:B.1}
 
 \begin{enumerate}
-\item \textbf{Unlabelled quantile transfer (\texttt{Regime S})}: Let $\mathcal{N}_d$ be the empirical cosine distribution of temporally overlapping ($\ge 2\text{ s}$) same-camera tracklet pairs on site $d$ (necessarily distinct workers; $615 / 5{,}498 / 467$ pairs on \texttt{site-SH / site-JN / site-XA}), and let $q_{\mathrm{MTMMC}}(\tau)$ be the tail exceedance rate of $\tau$ on the $N = 155{,}563$ MTMMC negative pairs. The calibrated site threshold is $\tau_{\mathrm{site}, d}(\tau) = \mathrm{clip}\!(Q_{\mathcal{N}_d}(1 - q_{\mathrm{MTMMC}}(\tau)),\; \tau,\; 0.95)$, giving shift $\Delta\tau_d = \tau_{\mathrm{site}, d}(0.85) - 0.85$ (\texttt{full}) or $\tau_{\mathrm{site}, d}(0.80) - 0.80$ (\texttt{plain}). \texttt{A01} adopts $\tau_{\mathrm{site}, d}$ directly; additive-prior arms and \texttt{Lin all} shift their MTMMC acceptance threshold by $+\Delta\tau_d$ (capped at \texttt{0.98}); \texttt{alpha}-gate arms shift by $+\alpha\,\Delta\tau_d$ (capped at \texttt{0.95}); and \texttt{Cho} thresholds map through Cho's score transform.
-\item \textbf{Outdoor horizon and EM guard}: Under \texttt{Regime S}, the E0 outdoor horizon is set to \texttt{180 s}, per-camera outgoing degree is capped at $K_{\max}(\mathrm{cam}) = 3$, minimum signed transitions per edge at \texttt{3}, minimum directional sample at $n_{\min} = 8$, and EM restarts when \texttt{self\_edge\_share >= 0.25}. For the self-edge isolation control (\texttt{em\_full\_iso}), self-edges are zeroed inside the column-stochastic normalization denominator so only cross-camera edges compete during association prior scoring.
+\item \textbf{Unlabelled quantile transfer (\texttt{Regime S})}: Let $\mathcal{N}_d$ be the empirical cosine distribution of temporally overlapping ($\ge 2\text{ s}$) same-camera tracklet pairs on site $d$ (necessarily distinct workers; $615 / 5{,}498 / 467$ pairs on \texttt{site-SH /\allowbreak{} site-JN /\allowbreak{} site-XA}), and let $q_{\mathrm{MTMMC}}(\tau)$ be the tail exceedance rate of $\tau$ on the $N = 155{,}563$ MTMMC negative pairs. The calibrated site threshold is $\tau_{\mathrm{site}, d}(\tau) = \mathrm{clip}\!(Q_{\mathcal{N}_d}(1 - q_{\mathrm{MTMMC}}(\tau)),\; \tau,\; 0.95)$, giving shift $\Delta\tau_d = \tau_{\mathrm{site}, d}(0.85) - 0.85$ (\texttt{full}) or $\tau_{\mathrm{site}, d}(0.80) - 0.80$ (\texttt{plain}). \texttt{A01} adopts $\tau_{\mathrm{site}, d}$ directly; additive-prior arms and \texttt{Lin all} shift their MTMMC acceptance threshold by $+\Delta\tau_d$ (capped at \texttt{0.98}); \texttt{alpha}-gate arms shift by $+\alpha\,\Delta\tau_d$ (capped at \texttt{0.95}); and \texttt{Cho} thresholds map through Cho's score transform.
+\item \textbf{Outdoor horizon and EM guard}: Under \texttt{Regime S}, the E0 outdoor horizon is set to \texttt{180 s}, per-camera outgoing degree is capped at $K_{\max}(\mathrm{cam}) = 3$, minimum signed transitions per edge at \texttt{3}, minimum directional sample at $n_{\min} = 8$, and EM restarts when \texttt{self\_\allowbreak{}edge\_\allowbreak{}share >= 0.25}. For the self-edge isolation control (\texttt{em\_\allowbreak{}full\_\allowbreak{}iso}), self-edges are zeroed inside the column-stochastic normalization denominator so only cross-camera edges compete during association prior scoring.
 \item \textbf{Protocol contrast (\texttt{W} vs \texttt{CF2})}: The whole-window protocol (\texttt{W}) learns topology and performs association over the full site recording; the two-fold temporal cross-fit (\texttt{CF2}) splits the recording chronologically into halves, fits topology on one half, and evaluates association on the held-out half.
 \end{enumerate}
 
 \begin{table*}[tbp]
 \centering
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{Active 25-camera clock alignment, same-camera negative pairs, and \texttt{Regime S} cluster bootstrap CIs (\texttt{B = 5,000} over cameras)}
 \label{tab:appB1}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
 \begin{tabular}{lrrrlllll}
 \toprule
-Site & Active cams ($G$) & Cleaned \texttt{keep} tracklets & Duration (min) & Wall-clock coverage min--max (\texttt{\%}) & Median grid error min--max (ms) & Same-cam neg pairs (95\% cluster CI) & Observed \texttt{tau\_site (0.75 / 0.80 / 0.85)} & \texttt{95\%} cluster CI on \texttt{tau\_site(0.85)} \\
+Site & Active cams ($G$) & Cleaned \texttt{keep} tracklets & Duration (min) & Wall-clock coverage min--max (\texttt{\%}) & Median grid error min--max (ms) & Same-cam neg pairs (95\% cluster CI) & Observed \texttt{tau\_\allowbreak{}site (0.75 /\allowbreak{} 0.80 /\allowbreak{} 0.85)} & \texttt{95\%} cluster CI on \texttt{tau\_\allowbreak{}site(0.85)} \\
 \midrule
 \texttt{site-SH} & 8 & 505 & 29.83 & 99.77--100.00 & 9.7--59.5 & 615 ([835, 1,291]) & 0.8433 / 0.8813 / 0.9098 & [0.9034, 0.9255] \\
 \texttt{site-JN} & 10 & 2,330 & 60.00 & 45.19--93.74 & 9.8--20.0 & 5,498 ([9,052, 10,491]) & 0.7837 / 0.8376 / 0.8867 & [0.8907, 0.9071] \\
@@ -1066,33 +1093,34 @@ Site & Active cams ($G$) & Cleaned \texttt{keep} tracklets & Duration (min) & Wa
 \begin{table*}[tbp]
 \centering
 \footnotesize
-\caption{Stage-1 raw vs Stage-2 cleaned baseline, \texttt{precise\_face\_ensemble\_v4} ReID invariance, and \texttt{60-300 s} horizon sweep (\texttt{Regime S / W})}
+\setlength{\tabcolsep}{4pt}
+\caption{Stage-1 raw vs Stage-2 cleaned baseline, \texttt{precise\_\allowbreak{}face\_\allowbreak{}ensemble\_\allowbreak{}v4} ReID invariance, and \texttt{60-300 s} horizon sweep (\texttt{Regime S /\allowbreak{} W})}
 \label{tab:appB2}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
 \begin{tabular}{llrlll}
 \toprule
-Site & Check / Variant & Tracklets (\texttt{keep}) & \texttt{em\_full} undir F1 / spec & \texttt{A01} / \texttt{Add} / \texttt{Gate} links & Extra metric (\texttt{self\_cos} / \texttt{Jaccard} vs raw / known TP:FP) \\
+Site & Check / Variant & Tracklets (\texttt{keep}) & \texttt{em\_\allowbreak{}full} undir F1 / spec & \texttt{A01} / \texttt{Add} / \texttt{Gate} links & Extra metric (\texttt{self\_\allowbreak{}cos} / \texttt{Jaccard} vs raw / known TP:FP) \\
 \midrule
 \texttt{site-SH} & Stage-1 raw tracklets (unedited) & 511 & 0.533 / 1.000 & 43 / 76 / 85 & neg pairs = 640, self edges = 21 \\
 \texttt{site-SH} & Stage-2 cleaned tracklets & 505 & 0.625 / 1.000 & 56 / 81 / 88 & neg pairs = 615, self edges = 24 \\
-\texttt{site-SH} & De-ID shift (\texttt{5pt\_yunet} vs raw) & 505 & 0.625 / 1.000 & 56 / 79 / 90 & self cos = 0.9979; Jaccard (Add/Gate) = 0.756/0.636 \\
-\texttt{site-SH} & De-ID shift (\texttt{precise\_face\_ensemble\_v4} vs raw) & 505 & 0.625 / 1.000 & 61 / 77 / 84 & self cos = 0.9968; Jaccard (Add/Gate) = 0.625/0.673 \\
+\texttt{site-SH} & De-ID shift (\texttt{5pt\_\allowbreak{}yunet} vs raw) & 505 & 0.625 / 1.000 & 56 / 79 / 90 & self cos = 0.9979; Jaccard (Add/\allowbreak{}Gate) = 0.756/\allowbreak{}0.636 \\
+\texttt{site-SH} & De-ID shift (\texttt{precise\_\allowbreak{}face\_\allowbreak{}ensemble\_\allowbreak{}v4} vs raw) & 505 & 0.625 / 1.000 & 61 / 77 / 84 & self cos = 0.9968; Jaccard (Add/\allowbreak{}Gate) = 0.625/\allowbreak{}0.673 \\
 \texttt{site-SH} & Physical horizon $T = 60\text{ s}$ & --- & 0.625 / 1.000 & 56 / 57 / 64 & recall = 0.455 \\
 \texttt{site-SH} & Physical horizon $T = 120\text{ s}$ & --- & 0.625 / 1.000 & 56 / 75 / 82 & recall = 0.455 \\
 \texttt{site-SH} & Physical horizon $T = 240\text{ s}$ & --- & 0.625 / 1.000 & 56 / 87 / 93 & recall = 0.455 \\
 \texttt{site-SH} & Physical horizon $T = 300\text{ s}$ & --- & 0.625 / 1.000 & 56 / 90 / 97 & recall = 0.455 \\
 \texttt{site-JN} & Stage-1 raw tracklets (unedited) & 2,389 & 0.000 / 0.921 & 27 / 14 / 24 & neg pairs = 5,710, self edges = 51 \\
 \texttt{site-JN} & Stage-2 cleaned tracklets & 2,330 & 0.000 / 0.895 & 25 / 14 / 24 & neg pairs = 5,498, self edges = 52 \\
-\texttt{site-JN} & De-ID shift (\texttt{5pt\_yunet} vs raw) & 2,330 & 0.000 / 0.921 & 22 / 7 / 15 & self cos = 0.9935; Jaccard (Add/Gate) = 0.167/0.308 \\
-\texttt{site-JN} & De-ID shift (\texttt{precise\_face\_ensemble\_v4} vs raw) & 2,330 & 0.000 / 0.895 & 24 / 12 / 25 & self cos = 0.9978; Jaccard (Add/Gate) = 0.357/0.517 \\
+\texttt{site-JN} & De-ID shift (\texttt{5pt\_\allowbreak{}yunet} vs raw) & 2,330 & 0.000 / 0.921 & 22 / 7 / 15 & self cos = 0.9935; Jaccard (Add/\allowbreak{}Gate) = 0.167/\allowbreak{}0.308 \\
+\texttt{site-JN} & De-ID shift (\texttt{precise\_\allowbreak{}face\_\allowbreak{}ensemble\_\allowbreak{}v4} vs raw) & 2,330 & 0.000 / 0.895 & 24 / 12 / 25 & self cos = 0.9978; Jaccard (Add/\allowbreak{}Gate) = 0.357/\allowbreak{}0.517 \\
 \texttt{site-JN} & Physical horizon $T = 60\text{ s}$ & --- & 0.000 / 0.947 & 25 / 8 / 12 & recall = 0.000 \\
 \texttt{site-JN} & Physical horizon $T = 120\text{ s}$ & --- & 0.000 / 0.921 & 25 / 11 / 24 & recall = 0.000 \\
 \texttt{site-JN} & Physical horizon $T = 240\text{ s}$ & --- & 0.000 / 0.921 & 25 / 12 / 22 & recall = 0.000 \\
 \texttt{site-JN} & Physical horizon $T = 300\text{ s}$ & --- & 0.000 / 0.921 & 25 / 10 / 10 & recall = 0.000 \\
 \texttt{site-XA} & Stage-1 raw tracklets (unedited) & 462 & 0.000 / 1.000 & 1 / 0 / 0 & neg pairs = 473, self edges = 20 \\
 \texttt{site-XA} & Stage-2 cleaned tracklets & 461 & 0.000 / 1.000 & 1 / 0 / 0 & neg pairs = 467, self edges = 21 \\
-\texttt{site-XA} & De-ID shift (\texttt{5pt\_yunet} vs raw) & 461 & 0.000 / 1.000 & 0 / 0 / 0 & self cos = 0.9966; Jaccard (Add/Gate) = 1.000/1.000 \\
-\texttt{site-XA} & De-ID shift (\texttt{precise\_face\_ensemble\_v4} vs raw) & 461 & 0.000 / 1.000 & 0 / 0 / 0 & self cos = 0.9991; Jaccard (Add/Gate) = 1.000/1.000 \\
+\texttt{site-XA} & De-ID shift (\texttt{5pt\_\allowbreak{}yunet} vs raw) & 461 & 0.000 / 1.000 & 0 / 0 / 0 & self cos = 0.9966; Jaccard (Add/\allowbreak{}Gate) = 1.000/\allowbreak{}1.000 \\
+\texttt{site-XA} & De-ID shift (\texttt{precise\_\allowbreak{}face\_\allowbreak{}ensemble\_\allowbreak{}v4} vs raw) & 461 & 0.000 / 1.000 & 0 / 0 / 0 & self cos = 0.9991; Jaccard (Add/\allowbreak{}Gate) = 1.000/\allowbreak{}1.000 \\
 \texttt{site-XA} & Physical horizon $T = 60\text{ s}$ & --- & 0.000 / 0.950 & 1 / 3 / 3 & recall = 0.000 \\
 \texttt{site-XA} & Physical horizon $T = 120\text{ s}$ & --- & 0.000 / 0.950 & 1 / 2 / 1 & recall = 0.000 \\
 \texttt{site-XA} & Physical horizon $T = 240\text{ s}$ & --- & 0.000 / 1.000 & 1 / 0 / 0 & recall = 0.000 \\
@@ -1105,84 +1133,86 @@ Site & Check / Variant & Tracklets (\texttt{keep}) & \texttt{em\_full} undir F1 
 \begin{table*}[tbp]
 \centering
 \footnotesize
-\caption{Additional site sensitivity controls: self-edge isolation (\texttt{em\_full\_iso}), pure gate (\texttt{alpha = 1.0}), \texttt{a01\_win180}, threshold-matched additive, \texttt{CF2} cross-fit, and post-hoc crop pruning (\texttt{29} tracklets)}
+\setlength{\tabcolsep}{4pt}
+\caption{Additional site sensitivity controls: self-edge isolation (\texttt{em\_\allowbreak{}full\_\allowbreak{}iso}), pure gate (\texttt{alpha = 1.0}), \texttt{a01\_\allowbreak{}win180}, threshold-matched additive, \texttt{CF2} cross-fit, and post-hoc crop pruning (\texttt{29} tracklets)}
 \label{tab:appB3}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
-\begin{tabular}{lllrrl}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
+\begin{tabular}{lL{0.140\linewidth}L{0.150\linewidth}R{0.132\linewidth}rL{0.272\linewidth}}
 \toprule
 Site & Control / Protocol & Arm & Undir F1 / Spec (topo) & Cross-cam links & Resolved known TP / FP (unsure; unseen) \\
 \midrule
-\texttt{site-SH} & \texttt{Regime S / W} & A01 (180 s horizon, full) & 0.625 / 1.000 & 34 & 28 / 4 (0 unsure; 2 unseen) \\
-\texttt{site-SH} & \texttt{Regime S / W} & Learned + pure gate (\ensuremath{\alpha} = 1.00, full) & 0.625 / 1.000 & 25 & 23 / 2 (0 unsure; 0 unseen) \\
-\texttt{site-SH} & \texttt{Regime S / W} & Learned + threshold-matched additive (full) & 0.625 / 1.000 & 105 & 68 / 30 (4 unsure; 3 unseen) \\
-\texttt{site-SH} & \texttt{Regime S / W} & em\_bonus\_full\_iso & 0.625 / 1.000 & 85 & 59 / 25 (1 unsure; 0 unseen) \\
-\texttt{site-SH} & \texttt{Regime S / W} & em\_gatea\_full\_iso & 0.625 / 1.000 & 94 & 61 / 29 (1 unsure; 3 unseen) \\
-\texttt{site-SH} & \texttt{Regime S / CF2} (2-fold split) & A01 (full) & --- & 41 & see \texttt{Supplementary S8} \\
-\texttt{site-SH} & \texttt{Regime S / CF2} (2-fold split) & Learned + additive (full) & --- & 54 & see \texttt{Supplementary S8} \\
-\texttt{site-SH} & \texttt{Regime S / CF2} (2-fold split) & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & --- & 66 & see \texttt{Supplementary S8} \\
-\texttt{site-SH} & Post-hoc crop pruning (\texttt{24} tr, \texttt{72} crops) & Learned \texttt{full} / \texttt{plain} (\texttt{after}) & 0.625 / 1.000 (\texttt{plain}: 0.600 / 0.824) & \texttt{A01/Add/Gate} = 57/87/101 & pooled \texttt{known\_only} \ensuremath{\Delta}TP/\ensuremath{\Delta}FP = \texttt{+21 / -8} (\texttt{Add-A01}), \texttt{+28 / +4} (\texttt{Gate-A01}), \texttt{-7 / -12} (\texttt{Add-Gate}; \texttt{0} unseen) \\
-\texttt{site-JN} & \texttt{Regime S / W} & A01 (180 s horizon, full) & 0.000 / 0.895 & 5 & 1 / 2 (2 unsure; 0 unseen) \\
-\texttt{site-JN} & \texttt{Regime S / W} & Learned + pure gate (\ensuremath{\alpha} = 1.00, full) & 0.000 / 0.895 & 0 & 0 / 0 (0 unsure; 0 unseen) \\
-\texttt{site-JN} & \texttt{Regime S / W} & Learned + threshold-matched additive (full) & 0.000 / 0.895 & 45 & 1 / 25 (17 unsure; 2 unseen) \\
-\texttt{site-JN} & \texttt{Regime S / W} & em\_bonus\_full\_iso & 0.000 / 0.868 & 59 & 0 / 25 (29 unsure; 5 unseen) \\
-\texttt{site-JN} & \texttt{Regime S / W} & em\_gatea\_full\_iso & 0.000 / 0.868 & 74 & 1 / 32 (32 unsure; 9 unseen) \\
-\texttt{site-JN} & \texttt{Regime S / CF2} (2-fold split) & A01 (full) & --- & 14 & see \texttt{Supplementary S8} \\
-\texttt{site-JN} & \texttt{Regime S / CF2} (2-fold split) & Learned + additive (full) & --- & 3 & see \texttt{Supplementary S8} \\
-\texttt{site-JN} & \texttt{Regime S / CF2} (2-fold split) & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & --- & 5 & see \texttt{Supplementary S8} \\
-\texttt{site-JN} & Post-hoc crop pruning (\texttt{5} tr, \texttt{5} crops) & Learned \texttt{full} / \texttt{plain} (\texttt{after}) & 0.000 / 0.895 (\texttt{plain}: 0.190 / 0.684) & \texttt{A01/Add/Gate} = 25/13/24 & pooled \texttt{known\_only} \ensuremath{\Delta}TP/\ensuremath{\Delta}FP = \texttt{+21 / -8} (\texttt{Add-A01}), \texttt{+28 / +4} (\texttt{Gate-A01}), \texttt{-7 / -12} (\texttt{Add-Gate}; \texttt{0} unseen) \\
-\texttt{site-XA} & \texttt{Regime S / W} & A01 (180 s horizon, full) & 0.000 / 1.000 & 1 & 0 / 1 (0 unsure; 0 unseen) \\
-\texttt{site-XA} & \texttt{Regime S / W} & Learned + pure gate (\ensuremath{\alpha} = 1.00, full) & 0.000 / 1.000 & 0 & 0 / 0 (0 unsure; 0 unseen) \\
-\texttt{site-XA} & \texttt{Regime S / W} & Learned + threshold-matched additive (full) & 0.000 / 1.000 & 2 & 0 / 2 (0 unsure; 0 unseen) \\
-\texttt{site-XA} & \texttt{Regime S / W} & em\_bonus\_full\_iso & 0.000 / 1.000 & 0 & 0 / 0 (0 unsure; 0 unseen) \\
-\texttt{site-XA} & \texttt{Regime S / W} & em\_gatea\_full\_iso & 0.000 / 1.000 & 0 & 0 / 0 (0 unsure; 0 unseen) \\
-\texttt{site-XA} & \texttt{Regime S / CF2} (2-fold split) & A01 (full) & --- & 1 & see \texttt{Supplementary S8} \\
-\texttt{site-XA} & \texttt{Regime S / CF2} (2-fold split) & Learned + additive (full) & --- & 0 & see \texttt{Supplementary S8} \\
-\texttt{site-XA} & \texttt{Regime S / CF2} (2-fold split) & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & --- & 0 & see \texttt{Supplementary S8} \\
-\texttt{site-XA} & Post-hoc crop pruning (\texttt{0} tr, \texttt{0} crops) & Learned \texttt{full} / \texttt{plain} (\texttt{after}) & 0.000 / 1.000 (\texttt{plain}: 0.333 / 0.800) & \texttt{A01/Add/Gate} = 1/0/0 & pooled \texttt{known\_only} \ensuremath{\Delta}TP/\ensuremath{\Delta}FP = \texttt{+21 / -8} (\texttt{Add-A01}), \texttt{+28 / +4} (\texttt{Gate-A01}), \texttt{-7 / -12} (\texttt{Add-Gate}; \texttt{0} unseen) \\
+\texttt{site-SH} & \texttt{Regime S /\allowbreak{} W} & A01 (180 s horizon, full) & 0.625 / 1.000 & 34 & 28 / 4 (0 unsure; 2 unseen) \\
+\texttt{site-SH} & \texttt{Regime S /\allowbreak{} W} & Learned + pure gate (\ensuremath{\alpha} = 1.00, full) & 0.625 / 1.000 & 25 & 23 / 2 (0 unsure; 0 unseen) \\
+\texttt{site-SH} & \texttt{Regime S /\allowbreak{} W} & Learned + threshold-matched additive (full) & 0.625 / 1.000 & 105 & 68 / 30 (4 unsure; 3 unseen) \\
+\texttt{site-SH} & \texttt{Regime S /\allowbreak{} W} & em\_bonus\_full\_iso & 0.625 / 1.000 & 85 & 59 / 25 (1 unsure; 0 unseen) \\
+\texttt{site-SH} & \texttt{Regime S /\allowbreak{} W} & em\_gatea\_full\_iso & 0.625 / 1.000 & 94 & 61 / 29 (1 unsure; 3 unseen) \\
+\texttt{site-SH} & \texttt{Regime S /\allowbreak{} CF2} (2-fold split) & A01 (full) & --- & 41 & see \texttt{Supplementary S8} \\
+\texttt{site-SH} & \texttt{Regime S /\allowbreak{} CF2} (2-fold split) & Learned + additive (full) & --- & 54 & see \texttt{Supplementary S8} \\
+\texttt{site-SH} & \texttt{Regime S /\allowbreak{} CF2} (2-fold split) & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & --- & 66 & see \texttt{Supplementary S8} \\
+\texttt{site-SH} & Post-hoc crop pruning (\texttt{24} tr, \texttt{72} crops) & Learned \texttt{full} / \texttt{plain} (\texttt{after}) & 0.625 / 1.000 (\texttt{plain}: 0.600 / 0.824) & \texttt{A01/\allowbreak{}Add/\allowbreak{}Gate} = 57/\allowbreak{}87/\allowbreak{}101 & pooled \texttt{known\_\allowbreak{}only} \ensuremath{\Delta}TP/\ensuremath{\Delta}FP = \texttt{+21 /\allowbreak{} -8} (\texttt{Add-A01}), \texttt{+28 /\allowbreak{} +4} (\texttt{Gate-A01}), \texttt{-7 /\allowbreak{} -12} (\texttt{Add-Gate}; \texttt{0} unseen) \\
+\texttt{site-JN} & \texttt{Regime S /\allowbreak{} W} & A01 (180 s horizon, full) & 0.000 / 0.895 & 5 & 1 / 2 (2 unsure; 0 unseen) \\
+\texttt{site-JN} & \texttt{Regime S /\allowbreak{} W} & Learned + pure gate (\ensuremath{\alpha} = 1.00, full) & 0.000 / 0.895 & 0 & 0 / 0 (0 unsure; 0 unseen) \\
+\texttt{site-JN} & \texttt{Regime S /\allowbreak{} W} & Learned + threshold-matched additive (full) & 0.000 / 0.895 & 45 & 1 / 25 (17 unsure; 2 unseen) \\
+\texttt{site-JN} & \texttt{Regime S /\allowbreak{} W} & em\_bonus\_full\_iso & 0.000 / 0.868 & 59 & 0 / 25 (29 unsure; 5 unseen) \\
+\texttt{site-JN} & \texttt{Regime S /\allowbreak{} W} & em\_gatea\_full\_iso & 0.000 / 0.868 & 74 & 1 / 32 (32 unsure; 9 unseen) \\
+\texttt{site-JN} & \texttt{Regime S /\allowbreak{} CF2} (2-fold split) & A01 (full) & --- & 14 & see \texttt{Supplementary S8} \\
+\texttt{site-JN} & \texttt{Regime S /\allowbreak{} CF2} (2-fold split) & Learned + additive (full) & --- & 3 & see \texttt{Supplementary S8} \\
+\texttt{site-JN} & \texttt{Regime S /\allowbreak{} CF2} (2-fold split) & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & --- & 5 & see \texttt{Supplementary S8} \\
+\texttt{site-JN} & Post-hoc crop pruning (\texttt{5} tr, \texttt{5} crops) & Learned \texttt{full} / \texttt{plain} (\texttt{after}) & 0.000 / 0.895 (\texttt{plain}: 0.190 / 0.684) & \texttt{A01/\allowbreak{}Add/\allowbreak{}Gate} = 25/\allowbreak{}13/\allowbreak{}24 & pooled \texttt{known\_\allowbreak{}only} \ensuremath{\Delta}TP/\ensuremath{\Delta}FP = \texttt{+21 /\allowbreak{} -8} (\texttt{Add-A01}), \texttt{+28 /\allowbreak{} +4} (\texttt{Gate-A01}), \texttt{-7 /\allowbreak{} -12} (\texttt{Add-Gate}; \texttt{0} unseen) \\
+\texttt{site-XA} & \texttt{Regime S /\allowbreak{} W} & A01 (180 s horizon, full) & 0.000 / 1.000 & 1 & 0 / 1 (0 unsure; 0 unseen) \\
+\texttt{site-XA} & \texttt{Regime S /\allowbreak{} W} & Learned + pure gate (\ensuremath{\alpha} = 1.00, full) & 0.000 / 1.000 & 0 & 0 / 0 (0 unsure; 0 unseen) \\
+\texttt{site-XA} & \texttt{Regime S /\allowbreak{} W} & Learned + threshold-matched additive (full) & 0.000 / 1.000 & 2 & 0 / 2 (0 unsure; 0 unseen) \\
+\texttt{site-XA} & \texttt{Regime S /\allowbreak{} W} & em\_bonus\_full\_iso & 0.000 / 1.000 & 0 & 0 / 0 (0 unsure; 0 unseen) \\
+\texttt{site-XA} & \texttt{Regime S /\allowbreak{} W} & em\_gatea\_full\_iso & 0.000 / 1.000 & 0 & 0 / 0 (0 unsure; 0 unseen) \\
+\texttt{site-XA} & \texttt{Regime S /\allowbreak{} CF2} (2-fold split) & A01 (full) & --- & 1 & see \texttt{Supplementary S8} \\
+\texttt{site-XA} & \texttt{Regime S /\allowbreak{} CF2} (2-fold split) & Learned + additive (full) & --- & 0 & see \texttt{Supplementary S8} \\
+\texttt{site-XA} & \texttt{Regime S /\allowbreak{} CF2} (2-fold split) & Learned + tuned gate (\ensuremath{\alpha} = 0.90, full) & --- & 0 & see \texttt{Supplementary S8} \\
+\texttt{site-XA} & Post-hoc crop pruning (\texttt{0} tr, \texttt{0} crops) & Learned \texttt{full} / \texttt{plain} (\texttt{after}) & 0.000 / 1.000 (\texttt{plain}: 0.333 / 0.800) & \texttt{A01/\allowbreak{}Add/\allowbreak{}Gate} = 1/\allowbreak{}0/\allowbreak{}0 & pooled \texttt{known\_\allowbreak{}only} \ensuremath{\Delta}TP/\ensuremath{\Delta}FP = \texttt{+21 /\allowbreak{} -8} (\texttt{Add-A01}), \texttt{+28 /\allowbreak{} +4} (\texttt{Gate-A01}), \texttt{-7 /\allowbreak{} -12} (\texttt{Add-Gate}; \texttt{0} unseen) \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table*}
 
-\textit{Note (post-hoc crop pruning)}: Re-running after deleting \texttt{77} background-contaminated crops from \texttt{29} tracklets spotted during blinded review changes \texttt{site-SH} learned \texttt{plain} undirected F1 from \texttt{0.667} to \texttt{0.600}. With all \texttt{35}, \texttt{41}, and \texttt{34} newly induced disagreements resolved in the Round-1 supplement (\texttt{0} unseen), pooled \texttt{known\_only} differences stand at \texttt{+21 / -8} (\texttt{Add-A01}, \texttt{p\_TP = 0.0170}), \texttt{+28 / +4} (\texttt{Gate-A01}, \texttt{p\_TP = 0.0018}), and \texttt{-7 / -12} (\texttt{Add-Gate}, \texttt{p\_FP = 0.0576}; strict \texttt{-7 / -18}, \texttt{p\_FP = 0.0096}; Table B.4).
+\textit{Note (post-hoc crop pruning)}: Re-running after deleting \texttt{77} background-contaminated crops from \texttt{29} tracklets spotted during blinded review changes \texttt{site-SH} learned \texttt{plain} undirected F1 from \texttt{0.667} to \texttt{0.600}. With all \texttt{35}, \texttt{41}, and \texttt{34} newly induced disagreements resolved in the Round-1 supplement (\texttt{0} unseen), pooled \texttt{known\_\allowbreak{}only} differences stand at \texttt{+21 /\allowbreak{} -8} (\texttt{Add-A01}, \texttt{p\_\allowbreak{}TP = 0.0170}), \texttt{+28 /\allowbreak{} +4} (\texttt{Gate-A01}, \texttt{p\_\allowbreak{}TP = 0.0018}), and \texttt{-7 /\allowbreak{} -12} (\texttt{Add-Gate}, \texttt{p\_\allowbreak{}FP = 0.0576}; strict \texttt{-7 /\allowbreak{} -18}, \texttt{p\_\allowbreak{}FP = 0.0096}; Table B.4).
 
 \begin{table*}[tbp]
 \centering
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{Stage-3 \texttt{2x2} discordant McNemar tests, \texttt{K}-matched / threshold-matched controls, and post-pruning blinded resolutions}
 \label{tab:appB4}
-\begin{adjustbox}{max width=\textwidth, max totalheight=0.82\textheight}
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}
 \begin{tabular}{lllrlll}
 \toprule
-Scope & Contrast / Stage & Treatment / Matching & Discordant (\texttt{only A} / \texttt{only B}, unseen) & \texttt{Delta TP} (\texttt{95\%} 5-min CI; jack SE) & \texttt{Delta FP} (\texttt{95\%} 5-min CI; jack SE) & Exact McNemar \texttt{p\_TP} / \texttt{p\_FP} \\
+Scope & Contrast / Stage & Treatment / Matching & Discordant (\texttt{only A} / \texttt{only B}, unseen) & \texttt{Delta TP} (\texttt{95\%} 5-min CI; jack SE) & \texttt{Delta FP} (\texttt{95\%} 5-min CI; jack SE) & Exact McNemar \texttt{p\_\allowbreak{}TP} / \texttt{p\_\allowbreak{}FP} \\
 \midrule
-Pooled: Learned + add \ensuremath{-} tuned gate & \texttt{em\_bonus\_full} \ensuremath{-} \texttt{em\_gatea\_full} & Stage-2 (\texttt{known\_only}, \texttt{95 vs 112}) & 17 / 34 (0) & +0 ([\ensuremath{-}5.0, +6.0]; SE 4.00) & \ensuremath{-}12 ([\ensuremath{-}22.0, \ensuremath{-}3.0]; SE 5.33) & 1.0000 / 0.0227 \\
-Pooled: Learned + add \ensuremath{-} A01 & \texttt{em\_bonus\_full} \ensuremath{-} \texttt{a01\_full} & Stage-2 (\texttt{known\_only}, \texttt{95 vs 82}) & 81 / 68 (0) & +17 ([+1.0, +32.0]; SE 24.40) & \ensuremath{-}6 ([\ensuremath{-}28.0, +15.0]; SE 9.85) & 0.0604 / 0.5190 \\
-Pooled: Learned + gate \ensuremath{-} A01 & \texttt{em\_gatea\_full} \ensuremath{-} \texttt{a01\_full} & Stage-2 (\texttt{known\_only}, \texttt{112 vs 82}) & 101 / 71 (0) & +17 ([+4.0, +30.0]; SE 22.21) & +6 ([\ensuremath{-}19.0, +30.0]; SE 15.03) & 0.0712 / 0.5560 \\
-\texttt{site-SH}: Learned + add \ensuremath{-} tuned gate & \texttt{em\_bonus\_full} \ensuremath{-} \texttt{em\_gatea\_full} & Stage-2 (\texttt{known\_only}, \texttt{81 vs 88}) & 13 / 20 (0) & +0 ([\ensuremath{-}5.0, +6.0]; SE 3.79) & \ensuremath{-}7 ([\ensuremath{-}14.0, \ensuremath{-}2.0]; SE 4.66) & 1.0000 / 0.1185 \\
-\texttt{site-JN}: Learned + add \ensuremath{-} tuned gate & \texttt{em\_bonus\_full} \ensuremath{-} \texttt{em\_gatea\_full} & Stage-2 (\texttt{known\_only}, \texttt{14 vs 24}) & 4 / 14 (0) & +0 ([+0.0, +0.0]; SE 0.00) & \ensuremath{-}5 ([\ensuremath{-}12.0, +1.0]; SE 1.89) & 1.0000 / 0.1797 \\
-Pooled: \texttt{Add\_K(Gate) - Gate} & \texttt{em\_bonus\_k\_gate\_full} \ensuremath{-} \texttt{em\_gatea\_full} & Stage-2 \texttt{K}-matched (\texttt{112 vs 112}) & 25 / 25 (0) & +1 ([\ensuremath{-}2.0, +4.0]; SE 4.12) & +0 ([\ensuremath{-}5.0, +5.0]; SE 1.90) & 1.0000 / 1.0000 \\
-Pooled: \texttt{Add - Gate\_K(Add)} & \texttt{em\_bonus\_full} \ensuremath{-} \texttt{em\_gatea\_k\_add\_full} & Stage-2 \texttt{K}-matched (\texttt{95 vs 95}) & 21 / 21 (0) & +3 ([\ensuremath{-}2.0, +8.0]; SE 3.48) & \ensuremath{-}4 ([\ensuremath{-}17.0, +6.0]; SE 4.77) & 0.5811 / 0.5235 \\
-\texttt{site-SH}: \texttt{Add\_K(Gate) - Gate} & \texttt{em\_bonus\_k\_gate\_full} \ensuremath{-} \texttt{em\_gatea\_full} & Stage-2 \texttt{K}-matched (\texttt{88 vs 88}) & 14 / 14 (0) & +1 ([\ensuremath{-}2.0, +4.0]; SE 3.88) & \ensuremath{-}1 ([\ensuremath{-}4.0, +2.0]; SE 0.80) & 1.0000 / 1.0000 \\
-\texttt{site-JN}: \texttt{Add\_K(Gate) - Gate} & \texttt{em\_bonus\_k\_gate\_full} \ensuremath{-} \texttt{em\_gatea\_full} & Stage-2 \texttt{K}-matched (\texttt{24 vs 24}) & 11 / 11 (0) & +0 ([+0.0, +0.0]; SE 0.00) & +1 ([\ensuremath{-}2.0, +4.0]; SE 1.50) & 1.0000 / 1.0000 \\
-Pooled: \texttt{Add\_matched - Gate} & \texttt{em\_bonus\_matched\_full} \ensuremath{-} \texttt{em\_gatea\_full} & Stage-2 threshold-matched (\texttt{152 vs 112}) & 80 / 40 (5) & +11 ([+5.0, +17.0]; SE 5.42) & +17 ([+6.0, +27.0]; SE 4.83) & 0.0347 / 0.0430 \\
-Pooled: \texttt{Add\_iso - Gate\_iso} & \texttt{em\_bonus\_full\_iso} \ensuremath{-} \texttt{em\_gatea\_full\_iso} & Stage-2 self-isolated (\texttt{144 vs 168}) & 36 / 60 (17) & \ensuremath{-}3 ([\ensuremath{-}10.0, +5.0]; SE 4.04) & \ensuremath{-}11 ([\ensuremath{-}27.0, +2.0]; SE 4.34) & 0.5078 / 0.1608 \\
-Pooled: \texttt{Add\_iso,K - Gate\_iso} & \texttt{em\_bonus\_iso\_k\_gateiso\_full} \ensuremath{-} \texttt{em\_gatea\_full\_iso} & Stage-2 \texttt{K}-matched isolated (\texttt{169 vs 168}) & 60 / 59 (12) & \ensuremath{-}2 ([\ensuremath{-}7.0, +5.0]; SE 1.85) & +11 ([\ensuremath{-}3.0, +23.0]; SE 6.49) & 0.7744 / 0.2215 \\
-\texttt{site-SH}: \texttt{Add\_iso,K - Gate\_iso} & \texttt{em\_bonus\_iso\_k\_gateiso\_full} \ensuremath{-} \texttt{em\_gatea\_full\_iso} & Stage-2 \texttt{K}-matched isolated (\texttt{94 vs 94}) & 20 / 20 (3) & \ensuremath{-}2 ([\ensuremath{-}8.0, +4.0]; SE 1.60) & +2 ([\ensuremath{-}4.0, +7.0]; SE 0.98) & 0.7744 / 0.8238 \\
-Pooled: Post-pruning \texttt{Add - A01} & \texttt{em\_bonus\_full} \ensuremath{-} \texttt{a01\_full} & Stage-3 post-pruning (\texttt{known\_only}) & 83 / 66 (0) & +21 ([+6.0, +37.0]; SE 26.15) & \ensuremath{-}8 ([\ensuremath{-}33.0, +19.0]; SE 8.08) & 0.0170 / 0.3742 \\
-Pooled: Post-pruning \texttt{Gate - A01} & \texttt{em\_gatea\_full} \ensuremath{-} \texttt{a01\_full} & Stage-3 post-pruning (\texttt{known\_only}) & 107 / 65 (0) & +28 ([+11.0, +45.0]; SE 30.01) & +4 ([\ensuremath{-}19.0, +26.0]; SE 11.00) & 0.0018 / 0.7275 \\
-Pooled: Post-pruning \texttt{Add - Gate} & \texttt{em\_bonus\_full} \ensuremath{-} \texttt{em\_gatea\_full} & Stage-3 post-pruning (\texttt{known\_only}) & 18 / 43 (0) & \ensuremath{-}7 ([\ensuremath{-}10.0, \ensuremath{-}4.0]; SE 3.47) & \ensuremath{-}12 ([\ensuremath{-}21.0, \ensuremath{-}2.0]; SE 2.67) & 0.1435 / 0.0576 \\
-Pooled: Post-pruning \texttt{Add - Gate} & \texttt{em\_bonus\_full} \ensuremath{-} \texttt{em\_gatea\_full} & Stage-3 post-pruning (\texttt{strict}) & 18 / 43 (0) & \ensuremath{-}7 ([\ensuremath{-}10.0, \ensuremath{-}4.0]; SE 3.47) & \ensuremath{-}18 ([\ensuremath{-}31.0, \ensuremath{-}5.0]; SE 4.42) & 0.1435 / 0.0096 \\
-Pooled: Post-pruning \texttt{Add\_K(Gate) - Gate} & \texttt{em\_bonus\_k\_gate\_full} \ensuremath{-} \texttt{em\_gatea\_full} & Stage-3 \texttt{K}-matched (\texttt{125 vs 125}) & 32 / 32 (0) & +0 ([\ensuremath{-}4.0, +4.0]; SE 1.35) & +4 ([\ensuremath{-}3.0, +12.0]; SE 3.10) & 1.0000 / 0.6076 \\
+Pooled: Learned + add \ensuremath{-} tuned gate & \texttt{em\_\allowbreak{}bonus\_\allowbreak{}full} \ensuremath{-} \texttt{em\_\allowbreak{}gatea\_\allowbreak{}full} & Stage-2 (\texttt{known\_\allowbreak{}only}, \texttt{95 vs 112}) & 17 / 34 (0) & +0 ([\ensuremath{-}5.0, +6.0]; SE 4.00) & \ensuremath{-}12 ([\ensuremath{-}22.0, \ensuremath{-}3.0]; SE 5.33) & 1.0000 / 0.0227 \\
+Pooled: Learned + add \ensuremath{-} A01 & \texttt{em\_\allowbreak{}bonus\_\allowbreak{}full} \ensuremath{-} \texttt{a01\_\allowbreak{}full} & Stage-2 (\texttt{known\_\allowbreak{}only}, \texttt{95 vs 82}) & 81 / 68 (0) & +17 ([+1.0, +32.0]; SE 24.40) & \ensuremath{-}6 ([\ensuremath{-}28.0, +15.0]; SE 9.85) & 0.0604 / 0.5190 \\
+Pooled: Learned + gate \ensuremath{-} A01 & \texttt{em\_\allowbreak{}gatea\_\allowbreak{}full} \ensuremath{-} \texttt{a01\_\allowbreak{}full} & Stage-2 (\texttt{known\_\allowbreak{}only}, \texttt{112 vs 82}) & 101 / 71 (0) & +17 ([+4.0, +30.0]; SE 22.21) & +6 ([\ensuremath{-}19.0, +30.0]; SE 15.03) & 0.0712 / 0.5560 \\
+\texttt{site-SH}: Learned + add \ensuremath{-} tuned gate & \texttt{em\_\allowbreak{}bonus\_\allowbreak{}full} \ensuremath{-} \texttt{em\_\allowbreak{}gatea\_\allowbreak{}full} & Stage-2 (\texttt{known\_\allowbreak{}only}, \texttt{81 vs 88}) & 13 / 20 (0) & +0 ([\ensuremath{-}5.0, +6.0]; SE 3.79) & \ensuremath{-}7 ([\ensuremath{-}14.0, \ensuremath{-}2.0]; SE 4.66) & 1.0000 / 0.1185 \\
+\texttt{site-JN}: Learned + add \ensuremath{-} tuned gate & \texttt{em\_\allowbreak{}bonus\_\allowbreak{}full} \ensuremath{-} \texttt{em\_\allowbreak{}gatea\_\allowbreak{}full} & Stage-2 (\texttt{known\_\allowbreak{}only}, \texttt{14 vs 24}) & 4 / 14 (0) & +0 ([+0.0, +0.0]; SE 0.00) & \ensuremath{-}5 ([\ensuremath{-}12.0, +1.0]; SE 1.89) & 1.0000 / 0.1797 \\
+Pooled: \texttt{Add\_\allowbreak{}K(Gate) - Gate} & \texttt{em\_\allowbreak{}bonus\_\allowbreak{}k\_\allowbreak{}gate\_\allowbreak{}full} \ensuremath{-} \texttt{em\_\allowbreak{}gatea\_\allowbreak{}full} & Stage-2 \texttt{K}-matched (\texttt{112 vs 112}) & 25 / 25 (0) & +1 ([\ensuremath{-}2.0, +4.0]; SE 4.12) & +0 ([\ensuremath{-}5.0, +5.0]; SE 1.90) & 1.0000 / 1.0000 \\
+Pooled: \texttt{Add - Gate\_\allowbreak{}K(Add)} & \texttt{em\_\allowbreak{}bonus\_\allowbreak{}full} \ensuremath{-} \texttt{em\_\allowbreak{}gatea\_\allowbreak{}k\_\allowbreak{}add\_\allowbreak{}full} & Stage-2 \texttt{K}-matched (\texttt{95 vs 95}) & 21 / 21 (0) & +3 ([\ensuremath{-}2.0, +8.0]; SE 3.48) & \ensuremath{-}4 ([\ensuremath{-}17.0, +6.0]; SE 4.77) & 0.5811 / 0.5235 \\
+\texttt{site-SH}: \texttt{Add\_\allowbreak{}K(Gate) - Gate} & \texttt{em\_\allowbreak{}bonus\_\allowbreak{}k\_\allowbreak{}gate\_\allowbreak{}full} \ensuremath{-} \texttt{em\_\allowbreak{}gatea\_\allowbreak{}full} & Stage-2 \texttt{K}-matched (\texttt{88 vs 88}) & 14 / 14 (0) & +1 ([\ensuremath{-}2.0, +4.0]; SE 3.88) & \ensuremath{-}1 ([\ensuremath{-}4.0, +2.0]; SE 0.80) & 1.0000 / 1.0000 \\
+\texttt{site-JN}: \texttt{Add\_\allowbreak{}K(Gate) - Gate} & \texttt{em\_\allowbreak{}bonus\_\allowbreak{}k\_\allowbreak{}gate\_\allowbreak{}full} \ensuremath{-} \texttt{em\_\allowbreak{}gatea\_\allowbreak{}full} & Stage-2 \texttt{K}-matched (\texttt{24 vs 24}) & 11 / 11 (0) & +0 ([+0.0, +0.0]; SE 0.00) & +1 ([\ensuremath{-}2.0, +4.0]; SE 1.50) & 1.0000 / 1.0000 \\
+Pooled: \texttt{Add\_\allowbreak{}matched - Gate} & \texttt{em\_\allowbreak{}bonus\_\allowbreak{}matched\_\allowbreak{}full} \ensuremath{-} \texttt{em\_\allowbreak{}gatea\_\allowbreak{}full} & Stage-2 threshold-matched (\texttt{152 vs 112}) & 80 / 40 (5) & +11 ([+5.0, +17.0]; SE 5.42) & +17 ([+6.0, +27.0]; SE 4.83) & 0.0347 / 0.0430 \\
+Pooled: \texttt{Add\_\allowbreak{}iso - Gate\_\allowbreak{}iso} & \texttt{em\_\allowbreak{}bonus\_\allowbreak{}full\_\allowbreak{}iso} \ensuremath{-} \texttt{em\_\allowbreak{}gatea\_\allowbreak{}full\_\allowbreak{}iso} & Stage-2 self-isolated (\texttt{144 vs 168}) & 36 / 60 (17) & \ensuremath{-}3 ([\ensuremath{-}10.0, +5.0]; SE 4.04) & \ensuremath{-}11 ([\ensuremath{-}27.0, +2.0]; SE 4.34) & 0.5078 / 0.1608 \\
+Pooled: \texttt{Add\_\allowbreak{}iso,K - Gate\_\allowbreak{}iso} & \texttt{em\_\allowbreak{}bonus\_\allowbreak{}iso\_\allowbreak{}k\_\allowbreak{}gateiso\_\allowbreak{}full} \ensuremath{-} \texttt{em\_\allowbreak{}gatea\_\allowbreak{}full\_\allowbreak{}iso} & Stage-2 \texttt{K}-matched isolated (\texttt{169 vs 168}) & 60 / 59 (12) & \ensuremath{-}2 ([\ensuremath{-}7.0, +5.0]; SE 1.85) & +11 ([\ensuremath{-}3.0, +23.0]; SE 6.49) & 0.7744 / 0.2215 \\
+\texttt{site-SH}: \texttt{Add\_\allowbreak{}iso,K - Gate\_\allowbreak{}iso} & \texttt{em\_\allowbreak{}bonus\_\allowbreak{}iso\_\allowbreak{}k\_\allowbreak{}gateiso\_\allowbreak{}full} \ensuremath{-} \texttt{em\_\allowbreak{}gatea\_\allowbreak{}full\_\allowbreak{}iso} & Stage-2 \texttt{K}-matched isolated (\texttt{94 vs 94}) & 20 / 20 (3) & \ensuremath{-}2 ([\ensuremath{-}8.0, +4.0]; SE 1.60) & +2 ([\ensuremath{-}4.0, +7.0]; SE 0.98) & 0.7744 / 0.8238 \\
+Pooled: Post-pruning \texttt{Add - A01} & \texttt{em\_\allowbreak{}bonus\_\allowbreak{}full} \ensuremath{-} \texttt{a01\_\allowbreak{}full} & Stage-3 post-pruning (\texttt{known\_\allowbreak{}only}) & 83 / 66 (0) & +21 ([+6.0, +37.0]; SE 26.15) & \ensuremath{-}8 ([\ensuremath{-}33.0, +19.0]; SE 8.08) & 0.0170 / 0.3742 \\
+Pooled: Post-pruning \texttt{Gate - A01} & \texttt{em\_\allowbreak{}gatea\_\allowbreak{}full} \ensuremath{-} \texttt{a01\_\allowbreak{}full} & Stage-3 post-pruning (\texttt{known\_\allowbreak{}only}) & 107 / 65 (0) & +28 ([+11.0, +45.0]; SE 30.01) & +4 ([\ensuremath{-}19.0, +26.0]; SE 11.00) & 0.0018 / 0.7275 \\
+Pooled: Post-pruning \texttt{Add - Gate} & \texttt{em\_\allowbreak{}bonus\_\allowbreak{}full} \ensuremath{-} \texttt{em\_\allowbreak{}gatea\_\allowbreak{}full} & Stage-3 post-pruning (\texttt{known\_\allowbreak{}only}) & 18 / 43 (0) & \ensuremath{-}7 ([\ensuremath{-}10.0, \ensuremath{-}4.0]; SE 3.47) & \ensuremath{-}12 ([\ensuremath{-}21.0, \ensuremath{-}2.0]; SE 2.67) & 0.1435 / 0.0576 \\
+Pooled: Post-pruning \texttt{Add - Gate} & \texttt{em\_\allowbreak{}bonus\_\allowbreak{}full} \ensuremath{-} \texttt{em\_\allowbreak{}gatea\_\allowbreak{}full} & Stage-3 post-pruning (\texttt{strict}) & 18 / 43 (0) & \ensuremath{-}7 ([\ensuremath{-}10.0, \ensuremath{-}4.0]; SE 3.47) & \ensuremath{-}18 ([\ensuremath{-}31.0, \ensuremath{-}5.0]; SE 4.42) & 0.1435 / 0.0096 \\
+Pooled: Post-pruning \texttt{Add\_\allowbreak{}K(Gate) - Gate} & \texttt{em\_\allowbreak{}bonus\_\allowbreak{}k\_\allowbreak{}gate\_\allowbreak{}full} \ensuremath{-} \texttt{em\_\allowbreak{}gatea\_\allowbreak{}full} & Stage-3 \texttt{K}-matched (\texttt{125 vs 125}) & 32 / 32 (0) & +0 ([\ensuremath{-}4.0, +4.0]; SE 1.35) & +4 ([\ensuremath{-}3.0, +12.0]; SE 3.10) & 1.0000 / 0.6076 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table*}
 
 \begin{itemize}
-\item \textbf{Blinded Round-1 supplementary verification summary (\texttt{285} new pairs + \texttt{30} re-test)}: Resolved \texttt{55/55} \texttt{postclean\_triad\_disc} (\texttt{17} same, \texttt{35} different, \texttt{3} unsure), \texttt{85/85} \texttt{kmatched\_disc} (\texttt{6} same, \texttt{52} different, \texttt{27} unsure; yielding \texttt{0} unseen in both \texttt{K}-matched pooled contrasts), \texttt{112} \texttt{new\_arm\_disc} (\texttt{12} same, \texttt{76} different, \texttt{24} unsure), \texttt{3/3} remaining \texttt{agreed\_triad} (\texttt{2} same, \texttt{1} different; total unanimous triad precision \texttt{10/11} Stage-2 and \texttt{15/16} post-pruning), and \texttt{30} stratified \texttt{unlinked\_high\_cos} candidates out of $N = 7,261$ (\texttt{1} same, \texttt{19} different, \texttt{10} unsure; Horvitz--Thompson $\widehat{N}_{\mathrm{same}} = 205.8$, \texttt{2.83\%}, SE \texttt{205.3}, 95\% CI \texttt{[0.0, 608.2]}).
-\item \textbf{Intra-rater repeatability audit}: Across \texttt{30} blinded re-sampled pairs (\texttt{15} prior-same, \texttt{15} prior-different), exact agreement was \texttt{96.7\%} (\texttt{29/30}; Cohen's $\kappa = 0.933$; \texttt{15/15} prior-same and \texttt{14/15} prior-different reproduced).
-\item \textbf{Face-redaction 120-crop human visual audit (\texttt{precise\_face\_ensemble\_v4})}: Across \texttt{120} stratified crops (\texttt{40} per site), identifiable face leaks were \texttt{0/120} (\texttt{0.00\%}, Wilson \texttt{95\%} CI \texttt{[0.00\%, 3.10\%]}; \texttt{0/30} visible-face leaks = \texttt{[0.00\%, 11.35\%]}), misplaced non-face blurs were \texttt{0/120} (\texttt{0.00\%}, CI \texttt{[0.00\%, 3.10\%]}), with \texttt{21} fully masked (\texttt{12 / 4 / 5} on \texttt{site-SH / site-JN / site-XA}), \texttt{9} minor non-identifiable edge exposure (\texttt{5 / 3 / 1}), and \texttt{90} rear/no-visible-face crops left unblurred (\texttt{23 / 33 / 34}).
+\item \textbf{Blinded Round-1 supplementary verification summary (\texttt{285} new pairs + \texttt{30} re-test)}: Resolved \texttt{55/\allowbreak{}55} \texttt{postclean\_\allowbreak{}triad\_\allowbreak{}disc} (\texttt{17} same, \texttt{35} different, \texttt{3} unsure), \texttt{85/\allowbreak{}85} \texttt{kmatched\_\allowbreak{}disc} (\texttt{6} same, \texttt{52} different, \texttt{27} unsure; yielding \texttt{0} unseen in both \texttt{K}-matched pooled contrasts), \texttt{112} \texttt{new\_\allowbreak{}arm\_\allowbreak{}disc} (\texttt{12} same, \texttt{76} different, \texttt{24} unsure), \texttt{3/\allowbreak{}3} remaining \texttt{agreed\_\allowbreak{}triad} (\texttt{2} same, \texttt{1} different; total unanimous triad precision \texttt{10/\allowbreak{}11} Stage-2 and \texttt{15/\allowbreak{}16} post-pruning), and \texttt{30} stratified \texttt{unlinked\_\allowbreak{}high\_\allowbreak{}cos} candidates out of $N = 7,261$ (\texttt{1} same, \texttt{19} different, \texttt{10} unsure; Horvitz--Thompson $\widehat{N}_{\mathrm{same}} = 205.8$, \texttt{2.83\%}, SE \texttt{205.3}, 95\% CI \texttt{[0.0, 608.2]}).
+\item \textbf{Intra-rater repeatability audit}: Across \texttt{30} blinded re-sampled pairs (\texttt{15} prior-same, \texttt{15} prior-different), exact agreement was \texttt{96.7\%} (\texttt{29/\allowbreak{}30}; Cohen's $\kappa = 0.933$; \texttt{15/\allowbreak{}15} prior-same and \texttt{14/\allowbreak{}15} prior-different reproduced).
+\item \textbf{Face-redaction 120-crop human visual audit (\texttt{precise\_\allowbreak{}face\_\allowbreak{}ensemble\_\allowbreak{}v4})}: Across \texttt{120} stratified crops (\texttt{40} per site), identifiable face leaks were \texttt{0/\allowbreak{}120} (\texttt{0.00\%}, Wilson \texttt{95\%} CI \texttt{[0.00\%, 3.10\%]}; \texttt{0/\allowbreak{}30} visible-face leaks = \texttt{[0.00\%, 11.35\%]}), misplaced non-face blurs were \texttt{0/\allowbreak{}120} (\texttt{0.00\%}, CI \texttt{[0.00\%, 3.10\%]}), with \texttt{21} fully masked (\texttt{12 /\allowbreak{} 4 /\allowbreak{} 5} on \texttt{site-SH /\allowbreak{} site-JN /\allowbreak{} site-XA}), \texttt{9} minor non-identifiable edge exposure (\texttt{5 /\allowbreak{} 3 /\allowbreak{} 1}), and \texttt{90} rear/\allowbreak{}no-visible-face crops left unblurred (\texttt{23 /\allowbreak{} 33 /\allowbreak{} 34}).
 \end{itemize}
 
 \end{document}

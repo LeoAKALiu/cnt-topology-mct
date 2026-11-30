@@ -8,8 +8,9 @@
   `site-study-v1: De-Identified Three-Site Construction Camera Network Audit Dataset (Derived Tracklets, Empirical Transition Graphs, Blinded Pairwise Verdicts, and Face-Redacted Verification Assets)`
 
 ## 2. Creators / Authors
-1. **Liu, Bo** — *School of Management Engineering, Shandong Jianzhu University; College of Civil Engineering, Tongji University* (ORCID: add if available)
-2. **Lu, Yujie** — *College of Civil Engineering, Tongji University; Shanghai Research Institute for Intelligent Autonomous Systems, Tongji University*
+1. **Liu, Bo** — *School of Management Engineering, Shandong Jianzhu University; College of Civil Engineering, Tongji University* (`liubo@sdjzu.edu.cn`)
+2. **Wei, Wei** — *College of Civil Engineering, Tongji University; School of Human Settlements and Civil Engineering, Xi'an Jiaotong University* (`weilucky@ust.hk`)
+3. **Lu, Yujie** — *College of Civil Engineering, Tongji University; Shanghai Research Institute for Intelligent Autonomous Systems, Tongji University* (`lu6@tongji.edu.cn`)
 
 ## 3. Description (Copy & Paste)
 ```text

@@ -207,15 +207,18 @@ def escape_tex_plain(s: str, *, for_tt: bool = False) -> str:
             for ch in s
         )
         s = s.replace('\\', r'\textbackslash{}')
-        for a, b in [('{', r'\{'), ('}', r'\}'), ('&', r'\&'), ('%', r'\%'),
-                     ('$', r'\$'), ('#', r'\#'), ('_', r'\_'), ('~', r'\~{}'), ('^', r'\^{}')]:
+        s = s.replace('{', r'\{').replace('}', r'\}')
+        for a, b in [('&', r'\&'), ('%', r'\%'), ('$', r'\$'), ('#', r'\#'),
+                     ('_', r'\_\allowbreak{}'), ('/', r'/\allowbreak{}'),
+                     ('~', r'\~{}'), ('^', r'\^{}')]:
             s = s.replace(a, b)
         return s
     s = s.replace('\\', r'\textbackslash{}')
     for a, b in [('&', r'\&'), ('%', r'\%'), ('$', r'\$'), ('#', r'\#'),
                  ('_', r'\_'), ('~', r'\~{}'), ('^', r'\^{}')]:
         s = s.replace(a, b)
-    return to_ascii_latex(s)
+    s = to_ascii_latex(s)
+    return re.sub(r'(?<=[A-Za-z0-9])/(?=[A-Za-z0-9])', lambda _: r'/\allowbreak{}', s)
 
 
 def convert_inline_tex(
@@ -247,8 +250,11 @@ def convert_inline_tex(
         return stash(f'${to_ascii_latex(m.group(1))}$')
     text = re.sub(r'\$([^$\n]+?)\$', _imath, text)
 
-    # 3. Inline code `...`
+    # 3. Inline code `...` (render clean HTTP/HTTPS URLs via breakable \url{...})
     def _code(m):
+        raw_c = m.group(1).strip()
+        if re.fullmatch(r'https?://[A-Za-z0-9._~:/?#\[\]@!()*+,;=-]+', raw_c):
+            return stash(r'\url{' + to_ascii_latex(raw_c) + '}')
         return stash(r'\texttt{' + escape_tex_plain(m.group(1), for_tt=True) + '}')
     text = re.sub(r'`([^`\n]+?)`', _code, text)
 
@@ -458,6 +464,12 @@ def parse_md_table(block_lines: list[str]) -> tuple[list[str], list[str], list[l
     return headers, aligns, body
 
 
+def _visible_md_len(cell: str) -> int:
+    s = re.sub(r'`([^`]*)`', r'\1', cell)
+    s = s.replace('**', '').replace('*', '').replace('$', '')
+    return len(s.strip())
+
+
 def render_tex_table(
     headers: list[str],
     aligns: list[str],
@@ -473,10 +485,29 @@ def render_tex_table(
 ) -> str:
     ncols = len(headers)
     is_wide = ncols >= 4
+    vis_lens = [
+        max([_visible_md_len(headers[c])] + [_visible_md_len(r[c]) if c < len(r) else 0 for r in body])
+        for c in range(ncols)
+    ]
+    align_col = {'l': 'L', 'c': 'C', 'r': 'R'}
     if ncols == 2:
-        colspec = r'p{0.31\columnwidth}p{0.57\columnwidth}'
+        colspec = r'L{0.28\linewidth}L{0.65\linewidth}'
     elif ncols == 3:
-        colspec = r'p{0.18\columnwidth}p{0.27\columnwidth}p{0.40\columnwidth}'
+        colspec = r'L{0.20\linewidth}L{0.28\linewidth}L{0.44\linewidth}'
+    elif max(vis_lens, default=0) > 55:
+        long_cols = {c for c in range(ncols) if vis_lens[c] > 32}
+        short_est = sum(
+            min(0.16, 0.0085 * max(vis_lens[c], 4) + 0.025)
+            for c in range(ncols) if c not in long_cols
+        )
+        avail = max(0.32, 0.94 - short_est)
+        weights = {c: max(20.0, min(float(vis_lens[c]), 140.0)) ** 0.72 for c in long_cols}
+        w_sum = sum(weights.values()) or 1.0
+        colspec = ''.join(
+            f'{align_col.get(aligns[c], "L")}{{{avail * weights[c] / w_sum:.3f}\\linewidth}}'
+            if c in long_cols else aligns[c]
+            for c in range(ncols)
+        )
     else:
         colspec = ''.join(aligns)
 
@@ -486,7 +517,6 @@ def render_tex_table(
     chunks = [body[j:j + max_rows_per_chunk] for j in range(0, len(body), max_rows_per_chunk)] if (standalone_env and len(body) > max_rows_per_chunk) else [body]
     envs_out: list[str] = []
     hdr_row = ' & '.join(_cell(h) for h in headers) + r' \\'
-    width_target = r'\textwidth' if is_wide else r'\columnwidth'
     env_name = 'table*' if is_wide else 'table'
     pos_spec = '[tbp]' if is_wide else '[htbp]'
 
@@ -501,13 +531,11 @@ def render_tex_table(
             padded = r + [''] * (ncols - len(r))
             tab_lines.append(' & '.join(_cell(c) for c in padded[:ncols]) + r' \\')
         tab_lines += [r'\bottomrule', r'\end{tabular}']
-        tab_code = '\n'.join(tab_lines)
-        if is_wide or len(chunk) > 12:
-            tab_code = '\n'.join([
-                rf'\begin{{adjustbox}}{{max width={width_target}, max totalheight=0.82\textheight}}',
-                tab_code,
-                r'\end{adjustbox}',
-            ])
+        tab_code = '\n'.join([
+            r'\begin{adjustbox}{max width=\linewidth, max totalheight=0.82\textheight}',
+            '\n'.join(tab_lines),
+            r'\end{adjustbox}',
+        ])
         if not standalone_env:
             hdr = f'\\textbf{{{panel_heading}}}\\par\\smallskip\n' if panel_heading else ''
             envs_out.append(hdr + tab_code)
@@ -523,10 +551,11 @@ def render_tex_table(
             rf'\begin{{{env_name}}}{pos_spec}',
             r'\centering',
             r'\footnotesize',
+            r'\setlength{\tabcolsep}{4pt}' if ncols >= 6 else '',
             cap_line,
             tab_code,
             rf'\end{{{env_name}}}',
-        ]))
+        ]).replace('\n\n', '\n'))
     return '\n\n'.join(envs_out)
 
 
@@ -967,8 +996,8 @@ def build_docx(out_path: str, sections_md: list[str], fm: dict, refs: list[str])
 
     # Title block
     add_p([(fm['title'], {'size': 32, 'bold': True})], align='center', space_after=160, line_spacing=280)
-    add_p([('Bo Liu (1,2), Yujie Lu (2,3*)  |  liubo@sdjzu.edu.cn; lu6@tongji.edu.cn (*corresponding author)', {'size': 22, 'bold': True})], align='center', space_after=80, line_spacing=260)
-    add_p([('1 School of Management Engineering, Shandong Jianzhu University, Jinan 250101, China;  2 College of Civil Engineering, Tongji University, Shanghai 200092, China;  3 Shanghai Research Institute for Intelligent Autonomous Systems, Tongji University, Shanghai 201210, China', {'size': 19, 'italic': True})], align='center', space_after=180, line_spacing=260)
+    add_p([('Bo Liu (a,b), Wei Wei (b,d), Yujie Lu (b,c,*)  |  liubo@sdjzu.edu.cn; weilucky@ust.hk; lu6@tongji.edu.cn (*corresponding author)', {'size': 22, 'bold': True})], align='center', space_after=80, line_spacing=260)
+    add_p([("(a) School of Management Engineering, Shandong Jianzhu University, Jinan 250101, China;  (b) College of Civil Engineering, Tongji University, Shanghai 200092, China;  (c) Shanghai Research Institute for Intelligent Autonomous Systems, Tongji University, Shanghai 201210, China;  (d) School of Human Settlements and Civil Engineering, Xi'an Jiaotong University, Xi'an 710049, China", {'size': 19, 'italic': True})], align='center', space_after=180, line_spacing=260)
     add_p([('Abstract', {'size': 26, 'bold': True})], style='Heading1', space_before=120, space_after=80)
     add_p(parse_runs(fm['abstract']), space_after=120)
     add_p([('Keywords: ', {'size': 22, 'bold': True}), ('; '.join(fm['keywords']), {'size': 22})], space_after=160)
@@ -1219,15 +1248,15 @@ def verify_tex_and_outputs(
 def build_tracked_changes_tex(main_tex: str) -> str:
     """Create a Round-1 highlighted LaTeX companion with zero brace/env drift."""
     banner = (
-        r'\par\medskip\noindent\fbox{\parbox{0.97\textwidth}{\small\textcolor{blue!65!black}{'
+        r'\par\medskip\noindent\fbox{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}{\small\textcolor{blue!65!black}{'
         r'\textbf{Round-1 Major Revision Tracked Changes Summary:} Blue highlights mark new Round-1 empirical subsections '
         r'(\textbf{Sections 6.7--6.8}, \textbf{Section 7}, \textbf{Appendix A}, \textbf{Appendix B}), new Evidence-Tier '
         r'isolation (\textbf{Table 3}), new \textbf{Tables 7--9}, re-indexed \textbf{Figs. 13--16}, and Ethics/Data Availability '
         r'revisions; archival tables moved to companion \textit{Supplementary Material S1--S8}.}}}\par\medskip'
     )
     tracked = main_tex.replace(
-        r'\hypersetup{pdfauthor={Bo Liu, Yujie Lu}}',
-        r'\hypersetup{pdfauthor={Bo Liu, Yujie Lu}}' + '\n' + r'\newcommand{\rOneNote}[1]{\textcolor{blue!65!black}{\textbf{[#1]}}}',
+        r'\hypersetup{pdfauthor={Bo Liu, Wei Wei, Yujie Lu}}',
+        r'\hypersetup{pdfauthor={Bo Liu, Wei Wei, Yujie Lu}}' + '\n' + r'\newcommand{\rOneNote}[1]{\textcolor{blue!65!black}{\textbf{[#1]}}}',
     )
     tracked = tracked.replace(r'\end{frontmatter}', banner + '\n' + r'\end{frontmatter}', 1)
     # Highlight major Round-1 sections cleanly via color switches outside inner groups
@@ -1336,6 +1365,7 @@ def main(check: bool = False) -> None:
         r'\usepackage[T1]{fontenc}',
         r'\usepackage[utf8]{inputenc}',
         r'\usepackage{amsmath,amssymb}',
+        r'\usepackage{array}',
         r'\usepackage{booktabs}',
         r'\usepackage{caption}',
         r'\usepackage{adjustbox}',
@@ -1343,10 +1373,16 @@ def main(check: bool = False) -> None:
         r'\usepackage{placeins}',
         r'\usepackage{chngcntr}',
         r'\usepackage{xcolor}',
+        r'\PassOptionsToPackage{hyphens}{url}',
         r'\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}',
-        r'\hypersetup{pdfauthor={Bo Liu, Yujie Lu}}',
+        r'\makeatletter\g@addto@macro{\UrlBreaks}{\do\_\do\/\do\-\do\.\do\:}\makeatother',
+        r'\setlength{\emergencystretch}{1.5em}',
+        r'\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}',
+        r'\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}',
+        r'\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}',
+        r'\hypersetup{pdfauthor={Bo Liu, Wei Wei, Yujie Lu}}',
         r'\newcommand{\authortoconfirm}[1]{\textcolor{red}{\textbf{#1}}}',
-        r'\pdfstringdefDisableCommands{\def\authortoconfirm#1{#1}}',
+        r'\pdfstringdefDisableCommands{\def\authortoconfirm#1{#1}\def\allowbreak{}}',
         r'\makeatletter\@ifundefined{highlights}{\newenvironment{highlights}{\section*{Highlights}\begin{itemize}}{\end{itemize}}}{}\makeatother',
         r'\journal{Automation in Construction}',
         '',
@@ -1356,6 +1392,8 @@ def main(check: bool = False) -> None:
         rf'\title{{{title_tex}}}',
         r'\author[inst1,inst2]{Bo Liu}',
         r'\ead{liubo@sdjzu.edu.cn}',
+        r'\author[inst2,inst4]{Wei Wei}',
+        r'\ead{weilucky@ust.hk}',
         r'\author[inst2,inst3]{Yujie Lu\corref{cor1}}',
         r'\cortext[cor1]{Corresponding author.}',
         r'\ead{lu6@tongji.edu.cn}',
@@ -1370,6 +1408,10 @@ def main(check: bool = False) -> None:
         r'\affiliation[inst3]{organization={Shanghai Research Institute for Intelligent Autonomous Systems, Tongji University},',
         r'  city={Shanghai},',
         r'  postcode={201210},',
+        r'  country={China}}',
+        r"\affiliation[inst4]{organization={School of Human Settlements and Civil Engineering, Xi'an Jiaotong University},",
+        r"  city={Xi'an},",
+        r'  postcode={710049},',
         r'  country={China}}',
         '',
         r'\begin{abstract}',
@@ -1406,20 +1448,27 @@ def main(check: bool = False) -> None:
         f.write(main_tex)
 
     supp_tex = '\n'.join([
-        r'\documentclass[final,5p,times,onecolumn,numbers,sort&compress]{elsarticle}',
+        r'\documentclass[final,3p,times,onecolumn,numbers,sort&compress]{elsarticle}',
         r'\usepackage[T1]{fontenc}',
         r'\usepackage[utf8]{inputenc}',
         r'\usepackage{amsmath,amssymb}',
+        r'\usepackage{array}',
         r'\usepackage{booktabs}',
         r'\usepackage{caption}',
         r'\usepackage{adjustbox}',
         r'\usepackage{placeins}',
         r'\usepackage{chngcntr}',
         r'\usepackage{xcolor}',
+        r'\PassOptionsToPackage{hyphens}{url}',
         r'\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}',
-        r'\hypersetup{pdfauthor={Bo Liu, Yujie Lu}}',
+        r'\makeatletter\g@addto@macro{\UrlBreaks}{\do\_\do\/\do\-\do\.\do\:}\makeatother',
+        r'\setlength{\emergencystretch}{1.5em}',
+        r'\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}',
+        r'\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}',
+        r'\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}',
+        r'\hypersetup{pdfauthor={Bo Liu, Wei Wei, Yujie Lu}}',
         r'\newcommand{\authortoconfirm}[1]{\textcolor{red}{\textbf{#1}}}',
-        r'\pdfstringdefDisableCommands{\def\authortoconfirm#1{#1}}',
+        r'\pdfstringdefDisableCommands{\def\authortoconfirm#1{#1}\def\allowbreak{}}',
         r'\journal{Automation in Construction (Supplementary Material)}',
         r'\renewcommand{\thesection}{S\arabic{section}}',
         r'\counterwithin{table}{section}',
@@ -1429,12 +1478,16 @@ def main(check: bool = False) -> None:
         r'\begin{frontmatter}',
         rf'\title{{Supplementary Material (S1--S8) for: {title_tex}}}',
         r'\author[inst1,inst2]{Bo Liu}',
+        r'\ead{liubo@sdjzu.edu.cn}',
+        r'\author[inst2,inst4]{Wei Wei}',
+        r'\ead{weilucky@ust.hk}',
         r'\author[inst2,inst3]{Yujie Lu\corref{cor1}}',
         r'\cortext[cor1]{Corresponding author.}',
         r'\ead{lu6@tongji.edu.cn}',
         r'\affiliation[inst1]{organization={School of Management Engineering, Shandong Jianzhu University}, city={Jinan}, postcode={250101}, country={China}}',
         r'\affiliation[inst2]{organization={College of Civil Engineering, Tongji University}, city={Shanghai}, postcode={200092}, country={China}}',
         r'\affiliation[inst3]{organization={Shanghai Research Institute for Intelligent Autonomous Systems, Tongji University}, city={Shanghai}, postcode={201210}, country={China}}',
+        r"\affiliation[inst4]{organization={School of Human Settlements and Civil Engineering, Xi'an Jiaotong University}, city={Xi'an}, postcode={710049}, country={China}}",
         r'\end{frontmatter}',
         '',
         tex_supp_body,
@@ -1493,9 +1546,9 @@ def main(check: bool = False) -> None:
     full_md = '\n\n'.join([
         f'# {fm["title"]}',
         '',
-        '**Authors:** Bo Liu^{1,2}, Yujie Lu^{2,3*}  ',
-        '**Emails:** liubo@sdjzu.edu.cn; lu6@tongji.edu.cn (corresponding author)  ',
-        '**Affiliations:** (1) School of Management Engineering, Shandong Jianzhu University, Jinan 250101, China; (2) College of Civil Engineering, Tongji University, Shanghai 200092, China; (3) Shanghai Research Institute for Intelligent Autonomous Systems, Tongji University, Shanghai 201210, China',
+        '**Authors:** Bo Liu^{a,b}, Wei Wei^{b,d}, Yujie Lu^{b,c,*}  ',
+        '**Emails:** liubo@sdjzu.edu.cn; weilucky@ust.hk; lu6@tongji.edu.cn (corresponding author)  ',
+        "**Affiliations:** (a) School of Management Engineering, Shandong Jianzhu University, Jinan 250101, China; (b) College of Civil Engineering, Tongji University, Shanghai 200092, China; (c) Shanghai Research Institute for Intelligent Autonomous Systems, Tongji University, Shanghai 201210, China; (d) School of Human Settlements and Civil Engineering, Xi'an Jiaotong University, Xi'an 710049, China",
         '',
         '## Abstract',
         fm['abstract'],

@@ -3,7 +3,7 @@
 Code and reproducibility package accompanying the manuscript:
 
 > **Full-Candidate Additive Priors or Tuned Window Gating? A Controlled Comparison of Camera-Network Topology Priors for Cross-Camera Worker Tracklet Association**  
-> Bo Liu, Yujie Lu  
+> Bo Liu, Wei Wei, Yujie Lu  
 > Target journal: *Automation in Construction*
 
 ## Overview

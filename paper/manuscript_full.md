@@ -2,11 +2,11 @@
 
 
 
-**Authors:** Bo Liu^{1,2}, Yujie Lu^{2,3*}  
+**Authors:** Bo Liu^{a,b}, Wei Wei^{b,d}, Yujie Lu^{b,c,*}  
 
-**Emails:** liubo@sdjzu.edu.cn; lu6@tongji.edu.cn (corresponding author)  
+**Emails:** liubo@sdjzu.edu.cn; weilucky@ust.hk; lu6@tongji.edu.cn (corresponding author)  
 
-**Affiliations:** (1) School of Management Engineering, Shandong Jianzhu University, Jinan 250101, China; (2) College of Civil Engineering, Tongji University, Shanghai 200092, China; (3) Shanghai Research Institute for Intelligent Autonomous Systems, Tongji University, Shanghai 201210, China
+**Affiliations:** (a) School of Management Engineering, Shandong Jianzhu University, Jinan 250101, China; (b) College of Civil Engineering, Tongji University, Shanghai 200092, China; (c) Shanghai Research Institute for Intelligent Autonomous Systems, Tongji University, Shanghai 201210, China; (d) School of Human Settlements and Civil Engineering, Xi'an Jiaotong University, Xi'an 710049, China
 
 
 
@@ -523,7 +523,7 @@ Across three working construction sites (25 active cameras, 3,296 cleaned trackl
 
 ### CRediT authorship contribution statement
 
-Bo Liu: Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Visualization, Writing – original draft, Writing – review & editing. Yujie Lu: Funding acquisition, Writing – review & editing.
+Bo Liu: Conceptualization, Methodology, Software, Formal analysis, Investigation, Data curation, Visualization, Writing – original draft, Writing – review & editing. Wei Wei: Data curation, Visualization, Writing – original draft, Writing – review & editing. Yujie Lu: Funding acquisition, Writing – review & editing.
 
 ### Declaration of competing interest
 
@@ -543,7 +543,7 @@ During the preparation of this work the authors used large language model assist
 
 ### Data and code availability
 
-The MTMMC factory benchmark [26] is available from its authors under a non-commercial academic license. Frozen pipeline code, configuration files (commit `4a3f458`), pre-specified rules (commit `b8ebe1d`, archived verbatim in `docs/analysis_spec_b8ebe1d.md` with SHA-256 provenance digests in `docs/FROZEN_PROVENANCE_SHA256.json`), and reproduction scripts are publicly archived at `https://github.com/LeoAKALiu/cnt-topology-mct` (release `v1.0.0`: `https://github.com/LeoAKALiu/cnt-topology-mct/releases/tag/v1.0.0`). For the three-site construction dataset (`site-study-v1`), derived trajectory embeddings, wall-clock alignment grids, cleaned tracklet geometry, Stage-2 empirical transition graphs, and Stage-3 blinded pairwise verification records are deposited alongside `precise_face_ensemble_v4` visual audit assets under Zenodo Restricted Academic Access (non-commercial + non-re-identification covenant; raw un-redacted facial images remain withheld locally) at `https://doi.org/10.5281/zenodo.24678082` (DOI: `10.5281/zenodo.24678082`).
+The MTMMC factory benchmark [26] is available from its authors under a non-commercial academic license. Frozen pipeline code, configuration files (commit `4a3f458`), pre-specified rules (commit `b8ebe1d`, archived verbatim in `docs/analysis_spec_b8ebe1d.md` with SHA-256 provenance digests in `docs/FROZEN_PROVENANCE_SHA256.json`), and reproduction scripts are publicly archived at `https://github.com/LeoAKALiu/cnt-topology-mct` (release `v1.0.0`). For the three-site construction dataset (`site-study-v1`), derived trajectory embeddings, wall-clock alignment grids, cleaned tracklet geometry, Stage-2 empirical transition graphs, and Stage-3 blinded pairwise verification records are deposited alongside `precise_face_ensemble_v4` visual audit assets under Zenodo Restricted Academic Access (non-commercial + non-re-identification covenant; raw un-redacted facial images remain withheld locally) at `https://doi.org/10.5281/zenodo.24678082`.
 
 
 ## References
